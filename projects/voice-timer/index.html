@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Voice Timer</title>
+  <meta name="description" content="A stopwatch you start and stop by saying those words.">
+  <meta name="theme-color" content="#14110e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Voice Timer">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <header>
+    <h1>Voice Timer</h1>
+    <p>Say start to run. Say stop to hold.</p>
+  </header>
+
+  <main>
+    <section class="panel timer-panel" id="timer-panel" aria-live="polite">
+      <p class="phase-label" id="state">Ready</p>
+      <p class="timer-display" id="time">00:00</p>
+      <p class="round-label" id="heard">Say start or stop.</p>
+    </section>
+
+    <section class="panel controls-panel">
+      <div class="actions">
+        <button type="button" class="primary" id="start">Start</button>
+        <button type="button" id="stop">Stop</button>
+        <button type="button" id="reset">Reset</button>
+      </div>
+    </section>
+
+    <section class="panel install-panel">
+      <h2>Phone</h2>
+      <p class="install-hint">
+        Use this link: <strong>www.denlockhart.com/projects/voice-timer/</strong>
+        (include <strong>www</strong>). On iPhone open it in <strong>Safari</strong>, allow the microphone, then Share → Add to Home Screen.
+      </p>
+      <div class="actions">
+        <button type="button" class="primary" id="btn-share">Share link</button>
+        <button type="button" id="btn-copy-link">Copy link</button>
+      </div>
+      <p class="install-status" id="install-status" role="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="/">denlockhart.com</a></p>
+  </footer>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>

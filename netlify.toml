@@ -23,6 +23,16 @@
   status = 301
 
 [[redirects]]
+  from = "/voice-timer/*"
+  to = "/projects/voice-timer/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/voice-timer"
+  to = "/voice-timer/"
+  status = 301
+
+[[redirects]]
   from = "/hiit-timer-30-40/*"
   to = "/projects/hiit-timer/"
   status = 302
