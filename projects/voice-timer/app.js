@@ -13,8 +13,10 @@ let running = false;
 let elapsed = 0;
 let startedAt = 0;
 let frame = 0;
-let recognition = null;
-let wantListen = false;
+let ear = null;
+let generation = 0;
+let listening = false;
+let live = false;
 let heardAt = 0;
 let pulse = 0;
 
@@ -83,7 +85,7 @@ function applyVoice(text) {
   const command = commandFrom(clean);
   if (!command) return;
   const now = performance.now();
-  if (now - heardAt < 500) return;
+  if (heardAt && now - heardAt < 500) return;
   heardAt = now;
   heardEl.textContent = command === "start" ? "Heard “start”" : "Heard “stop”";
   if (command === "start") startTimer();
@@ -99,29 +101,51 @@ function keepAwake() {
   navigator.wakeLock.request("screen").catch(() => {});
 }
 
-function stopEar() {
-  const ear = recognition;
-  recognition = null;
-  if (!ear) return;
-  ear.onend = null;
-  ear.onerror = null;
-  ear.onresult = null;
-  try { ear.abort(); } catch (error) { /* already stopped */ }
+function silence(old) {
+  if (!old) return;
+  old.onstart = null;
+  old.onaudiostart = null;
+  old.onresult = null;
+  old.onerror = null;
+  old.onend = null;
+  try { old.abort(); } catch (error) { /* already stopped */ }
 }
 
-function listenOnce() {
-  if (!wantListen) return;
+function openEar(force) {
+  if (ear && live && !force) return;
   const Api = SpeechApi();
-  if (!Api) return;
-  stopEar();
-  const ear = new Api();
-  recognition = ear;
-  ear.lang = "en-US";
-  ear.continuous = !iphone;
-  ear.interimResults = true;
-  ear.onstart = () => { pulse = performance.now(); };
-  ear.onaudiostart = () => { pulse = performance.now(); };
-  ear.onresult = (event) => {
+  if (!window.isSecureContext) {
+    heardEl.textContent = "Open this page in Safari at www.denlockhart.com/projects/voice-timer/.";
+    return;
+  }
+  if (!Api) {
+    heardEl.textContent = "This browser has no voice recognition. Use the Start and Stop buttons.";
+    return;
+  }
+  const previous = ear;
+  const mine = ++generation;
+  silence(previous);
+  const next = new Api();
+  ear = next;
+  live = false;
+  listening = true;
+  next.lang = "en-US";
+  next.continuous = !iphone;
+  next.interimResults = true;
+  next.onstart = () => {
+    if (mine !== generation) return;
+    live = true;
+    pulse = performance.now();
+    heardEl.textContent = "Listening. Say start or stop.";
+  };
+  next.onaudiostart = () => {
+    if (mine !== generation) return;
+    live = true;
+    pulse = performance.now();
+  };
+  next.onresult = (event) => {
+    if (mine !== generation) return;
+    live = true;
     pulse = performance.now();
     let latest = "";
     for (let i = event.resultIndex; i < event.results.length; i += 1) {
@@ -129,70 +153,53 @@ function listenOnce() {
     }
     applyVoice(latest);
   };
-  ear.onerror = (event) => {
+  next.onerror = (event) => {
+    if (mine !== generation) return;
     const code = event.error;
     if (code === "no-speech" || code === "aborted") return;
+    live = false;
     if (code === "not-allowed" || code === "service-not-allowed") {
-      wantListen = false;
-      stopEar();
-      heardEl.textContent = "Allow the microphone for this site, then tap the page.";
+      listening = false;
+      if (ear === next) ear = null;
+      heardEl.textContent = "Tap the page and allow the microphone. Then say start or stop.";
     }
   };
-  ear.onend = () => {
-    if (ear !== recognition || !wantListen) return;
-    recognition = null;
-    window.setTimeout(listenOnce, iphone ? 200 : 80);
+  next.onend = () => {
+    if (mine !== generation || !listening) return;
+    live = false;
+    window.setTimeout(() => {
+      if (mine !== generation || !listening || ear !== next) return;
+      try { next.start(); } catch (error) { /* the next tap starts a fresh listener */ }
+    }, iphone ? 300 : 100);
   };
   try {
-    ear.start();
+    next.start();
     pulse = performance.now();
+    keepAwake();
   } catch (error) {
-    window.setTimeout(() => {
-      if (ear === recognition && wantListen) listenOnce();
-    }, 400);
+    if (ear === next) ear = null;
+    live = false;
+    listening = false;
+    heardEl.textContent = "Tap the page and allow the microphone. Then say start or stop.";
   }
 }
 
 function watchEar() {
-  if (!wantListen) return;
-  if (iphone && pulse && performance.now() - pulse > 12000) {
-    pulse = performance.now();
-    listenOnce();
-  }
+  if (!listening) return;
+  if (!live && pulse && performance.now() - pulse > 8000) openEar(true);
   window.setTimeout(watchEar, 2000);
-}
-
-let watching = false;
-
-function turnOnVoice() {
-  if (!window.isSecureContext) {
-    heardEl.textContent = "The iPhone microphone works on the www.denlockhart.com link, opened in Safari.";
-    return;
-  }
-  if (!SpeechApi()) {
-    heardEl.textContent = "This browser has no voice recognition. Open the page in Safari.";
-    return;
-  }
-  if (wantListen && recognition) return;
-  wantListen = true;
-  heardEl.textContent = "Listening. Say start or stop.";
-  keepAwake();
-  listenOnce();
-  if (!watching) {
-    watching = true;
-    watchEar();
-  }
 }
 
 startBtn.addEventListener("click", startTimer);
 stopBtn.addEventListener("click", stopTimer);
-document.addEventListener("pointerdown", turnOnVoice);
 resetBtn.addEventListener("click", resetTimer);
-
+document.addEventListener("pointerdown", () => {
+  if (!live) openEar(true);
+});
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState !== "visible" || !wantListen) return;
+  if (document.visibilityState !== "visible" || !listening) return;
   keepAwake();
-  listenOnce();
+  if (!live) openEar(true);
 });
 
 const SHARE_URL = "https://www.denlockhart.com/projects/voice-timer/";
@@ -234,7 +241,8 @@ document.getElementById("btn-share").addEventListener("click", shareTimerLink);
 document.getElementById("btn-copy-link").addEventListener("click", copyTimerLink);
 
 paint();
-turnOnVoice();
+openEar(false);
+watchEar();
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
