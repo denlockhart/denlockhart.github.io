@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d0b09">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314110e'/%3E%3Cpath d='M16 3l11 4v8c0 7-4.5 12-11 14C9.5 27 5 22 5 15V7z' fill='%23c9a227'/%3E%3C/svg%3E">
+  <title>Skirmish TV — denlockhart.com</title>
+  <meta name="description" content="Spectator view for Skirmish. Shows HP, loadouts, and color-coded stamina only.">
+  <link rel="stylesheet" href="tv.css?v=2">
+</head>
+<body>
+  <header class="tv-top">
+    <div>
+      <p class="eyebrow">Skirmish · Monitor</p>
+      <h1 id="tv-title">Waiting for a bout</h1>
+    </div>
+    <div class="tv-meta">
+      <div>
+        <span class="label">Turn</span>
+        <strong id="tv-turn">—</strong>
+      </div>
+      <div>
+        <span class="label">Phase</span>
+        <strong id="tv-phase">Lobby</strong>
+      </div>
+      <div>
+        <span class="label">Room</span>
+        <strong id="tv-room">Local</strong>
+      </div>
+    </div>
+  </header>
+
+  <p id="tv-status" class="tv-status" role="status">Open a local bout on the table device, or join a room code.</p>
+
+  <section class="tv-join" id="tv-join">
+    <label>
+      Room code
+      <input id="tv-code" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off">
+    </label>
+    <button type="button" id="tv-join-btn">Join TV</button>
+    <button type="button" id="tv-local-btn" class="secondary">Watch local</button>
+  </section>
+
+  <main class="tv-stage" id="tv-stage" hidden>
+    <article class="tv-fighter" id="tv-red"></article>
+    <div class="tv-center">
+      <p class="tv-vs">versus</p>
+      <p id="tv-banner" class="tv-banner">Arm the warriors</p>
+    </div>
+    <article class="tv-fighter" id="tv-blue"></article>
+  </main>
+
+  <section class="tv-log-wrap" id="tv-log-wrap" hidden>
+    <h2>Action log</h2>
+    <ol id="tv-log" class="tv-log"></ol>
+  </section>
+
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="rules.js?v=8"></script>
+  <script src="tv.js?v=3"></script>
+</body>
+</html>
+
+

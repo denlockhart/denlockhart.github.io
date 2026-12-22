@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#14110e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314110e'/%3E%3Cpath d='M16 3l11 4v8c0 7-4.5 12-11 14C9.5 27 5 22 5 15V7z' fill='%23c9a227'/%3E%3C/svg%3E">
+  <title>Skirmish — denlockhart.com</title>
+  <meta name="description" content="Man-to-man medieval combat tracker for a physical hex grid. Hidden stamina and opposed d10 fights.">
+  <link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+  <header class="top">
+    <p class="eyebrow"><a href="/">denlockhart.com</a></p>
+    <div class="title-row">
+      <div>
+        <h1>Skirmish</h1>
+        <p class="tagline">Medieval man-to-man combat on a physical hex grid.</p>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="ghost" id="btn-tv">TV view</button>
+        <button type="button" class="ghost" id="btn-gm">GM</button>
+        <button type="button" class="ghost danger" id="btn-reset" hidden>Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <p id="sync-status" class="sync-status" role="status">Local table — no network needed.</p>
+
+  <main>
+    <section id="lobby" class="panel">
+      <h2>Open a bout</h2>
+      <p class="hint">Play on one phone at the table, or host a 4-letter room so a second phone and a TV can follow along.</p>
+      <div class="stack">
+        <button type="button" class="cta" id="btn-local">Local bout</button>
+        <button type="button" class="cta secondary" id="btn-host">Host two-phone room</button>
+        <div class="join-row">
+          <input id="join-code" type="text" maxlength="4" placeholder="CODE" aria-label="Room code" autocapitalize="characters" autocomplete="off">
+          <button type="button" class="cta secondary" id="btn-join">Join</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="waiting" class="panel hidden">
+      <h2>Waiting for the table</h2>
+      <p class="hint">The host is arming warriors. This screen updates when the next bout starts.</p>
+    </section>
+
+    <section id="setup" class="hidden">
+      <div class="setup-bar panel">
+        <div>
+          <h2>Arm the warriors</h2>
+          <p class="hint">Each fighter starts at 10 HP. Unarmored is reserved for a later list.</p>
+        </div>
+        <div class="room-chip hidden" id="setup-room">
+          <span class="label">Room</span>
+          <strong id="setup-code">----</strong>
+          <button type="button" class="ghost small" id="btn-copy-setup">Copy link</button>
+        </div>
+      </div>
+      <div class="warrior-setup" id="setup-cards"></div>
+      <div class="stack">
+        <button type="button" class="cta" id="btn-start">Start bout</button>
+        <button type="button" class="ghost" id="btn-back-lobby">Back</button>
+      </div>
+    </section>
+
+    <section id="play" class="hidden">
+      <div class="play-bar panel">
+        <div>
+          <p class="label">Turn</p>
+          <strong id="turn-label">1</strong>
+        </div>
+        <div>
+          <p class="label">Phase</p>
+          <strong id="phase-label">Initiative</strong>
+        </div>
+        <div class="room-chip hidden" id="play-room">
+          <span class="label">Room</span>
+          <strong id="play-code">----</strong>
+          <button type="button" class="ghost small" id="btn-copy-play">Copy link</button>
+        </div>
+      </div>
+
+      <div class="fighters" id="fighters"></div>
+
+      <section class="panel" id="action-panel">
+        <h2 id="action-title">Waiting</h2>
+        <p class="hint" id="action-hint"></p>
+        <div id="action-body"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Bout log</h2>
+        </div>
+        <ol class="log" id="bout-log"></ol>
+      </section>
+    </section>
+  </main>
+
+  <aside id="gm-drawer" class="gm-drawer" hidden>
+    <div class="gm-head">
+      <h2>GM tuning</h2>
+      <button type="button" class="ghost small" id="btn-gm-close">Close</button>
+    </div>
+    <p class="hint">These numbers stay on this device. Players never see exact Stamina or Initiative.</p>
+    <form id="gm-form" class="gm-form"></form>
+    <div class="stack">
+      <button type="submit" form="gm-form" class="cta">Save tuning</button>
+      <button type="button" class="ghost" id="btn-gm-reset">Reset to defaults</button>
+    </div>
+  </aside>
+  <div id="gm-veil" class="gm-veil" hidden></div>
+
+  <div id="reset-veil" class="reset-veil" hidden></div>
+  <div id="reset-modal" class="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-title" aria-describedby="reset-copy" hidden>
+    <h2 id="reset-title">Reset this bout?</h2>
+    <p id="reset-copy">This clears the current bout, fighters, HP, stamina, initiative, turn order, and combat log. Warrior creation starts over from a fresh setup. GM tuning stays as it is.</p>
+    <div class="reset-actions">
+      <button type="button" class="ghost" id="btn-reset-cancel">Cancel</button>
+      <button type="button" class="cta danger" id="btn-reset-confirm">Confirm Reset</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="rules.js?v=8"></script>
+  <script src="app.js?v=9"></script>
+</body>
+</html>
+
+
