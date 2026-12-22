@@ -1,0 +1,21 @@
+{
+  "disclaimer": "Artefact text from the Kings of War 4th Edition rulebook or Mantic Companion. Add entries by artefact name. Do not guess wording.",
+  "artefacts": {
+    "Blade of Slashing": {
+      "points": 5,
+      "text": "Whenever the unit rolls to hit in Combat, it can re-roll one of the dice that failed to hit."
+    },
+    "Fire-Oil": {
+      "points": 5,
+      "text": "The unit gains both the Crushing Strength special rule (+1 vs. units with Regeneration) and the Piercing special rule (+1 vs. units with Regeneration)."
+    },
+    "Healing Brew": {
+      "points": 5,
+      "text": "Once per game, when given a Movement order, the unit may roll a single die. On a 1-3 it regains one point of damage it previously suffered. On a result of 4-6 it regains two points of damage it previously suffered."
+    },
+    "Liliana's Tear": {
+      "points": 5,
+      "text": "The unit is not affected by the Dread, Shattering, or Brutal special rules."
+    }
+  }
+}

@@ -250,28 +250,28 @@
       "name": "Storm of Stone",
       "cast": "6+",
       "range": "30cm",
-      "text": "The ground erupts around the Mage, and a hail of stones, rocks, and dirt hurls itself upon his foes. This spell affects every enemy unit within range. Every enemy unit within range takes 3 Attacks worked out in the normal way. Unengaged units are not driven back by the Storm of Stone, because the assault comes from the ground beneath their feet. Engaged units carry over any hits scored into the first round of combat. Any hits scored count as having been struck in the combat itself."
+      "text": "Every enemy unit within 30cm takes 3 Attacks. Unengaged units are not driven back. Hits on engaged units carry into the first combat round and count as struck in that combat."
     },
     {
       "id": "light-of-battle",
       "name": "Light of Battle",
       "cast": "5+",
       "range": "30cm",
-      "text": "A radiant light shines forth upon the Mage's companions, filling them with magical vigour. This spell affects every friendly unit within range. The spell lasts for the duration of the following Combat phase. Every unit, and every character that has joined a unit, gains a bonus +1 Attack. These attacks can be allocated to any stand in the unit and can be allocated to a different stand in each combat round."
+      "text": "Lasts for the next Combat phase. Every friendly unit within 30cm, and any character who has joined it, gets +1 Attack. Put that attack on any stand, and you may change which stand each round."
     },
     {
       "id": "heavens-fire",
       "name": "Heaven's Fire",
       "cast": "4+",
       "range": "30cm",
-      "text": "The Mage imbues the Elven archers with an unearthly swiftness, enabling them to rain death upon the enemy. This spell can be cast upon a friendly unit of unengaged missile-armed infantry or cavalry within range. It cannot be cast on artillery. The Mage does not need to be able to see the friendly unit, nor their intended target. When Heaven's Fire is cast on a unit, it can shoot twice that turn instead of once. If it has already shot that turn it can shoot again immediately. If it has yet to shoot it can shoot twice. When a unit shoots twice due to Heaven's Fire, the second shot is always at a -1 penalty to hit."
+      "text": "One unengaged friendly missile infantry or cavalry unit within 30cm. Not artillery. No line of sight is needed. That unit shoots twice this turn. The second shot is at -1 to hit."
     },
     {
       "id": "hail-of-destruction",
       "name": "Hail of Destruction",
       "cast": "5+",
       "range": "30cm",
-      "text": "A hail of fiery arrows flies from the Mage's outstretched fingertips and strikes an enemy unit. This spell can be cast on an enemy unit. The Mage must be able to see his target to use this spell. The spell cannot be directed at a unit engaged in combat. The Hail of Destruction is treated like three ordinary shooting attacks, at 4+ to hit, except that armour has no effect: all targets count as having no armour. A unit can be driven back by a Hail of Destruction as with ordinary shooting."
+      "text": "One enemy unit the Mage can see, and not in combat. Three shooting attacks at 4+ to hit. Armour does not save. The unit can be driven back."
     }
   ]
 }

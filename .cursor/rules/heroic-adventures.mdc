@@ -1,0 +1,21 @@
+---
+description: Heroic Adventures printable session packet
+globs: projects/heroic-adventures/**
+alwaysApply: false
+---
+
+# The Midnight Conclave (`projects/heroic-adventures/`)
+
+Printable GM packet for Heroic Adventures 2e — one Level 5 adventure (village mystery → vampire conclave → fight).
+
+## Rules
+
+- Story and fan stats live in `adventure.json` (Cursed Spire manuscript format: read-aloud, rooms, HA stat blocks)
+- Packet PDF: `The-Midnight-Conclave.pdf` — rebuild with `npm run heroic-adventures:pdf`
+- Browser **Print** is a fallback; prefer the Download PDF link
+- Do not copy official rulebook text; stats are fan approximations
+- Local URL: **http://localhost:3000/projects/heroic-adventures/**
+
+## Working method
+
+Keep existing packet content. Build **one encounter at a time**: wait for the user's broad outline, write only that encounter, then stop so they can edit. Do not invent the next encounter, expand the outline, or propose a full adventure structure unless asked.

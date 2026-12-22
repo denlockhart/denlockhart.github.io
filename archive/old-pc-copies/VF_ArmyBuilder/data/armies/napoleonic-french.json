@@ -1,0 +1,413 @@
+{
+  "id": "napoleonic-french",
+  "name": "French",
+  "era": "Napoleonic",
+  "period": "1805-1815",
+  "sheetVersion": "v3.1",
+  "sourceUrl": "https://www.perry-miniatures.com/valour-fortitude/vf-army-sheets/",
+  "defaultPointsLimit": 800,
+  "units": [
+    {
+      "id": "old-guard",
+      "name": "Old Guard",
+      "type": "infantry",
+      "figuresMin": 24,
+      "figuresMax": 36,
+      "weapon": "Musket",
+      "rangeInches": 12,
+      "fire": 3,
+      "melee": 6,
+      "tenacity": 6,
+      "specialRules": [
+        "Elan",
+        "Skirmishers",
+        "Square"
+      ],
+      "points": 33
+    },
+    {
+      "id": "middle-guard",
+      "name": "Middle Guard",
+      "type": "infantry",
+      "figuresMin": 24,
+      "figuresMax": 36,
+      "weapon": "Musket",
+      "rangeInches": 12,
+      "fire": 3,
+      "melee": 5,
+      "tenacity": 6,
+      "specialRules": [
+        "Elan",
+        "Skirmishers",
+        "Square"
+      ],
+      "points": 31
+    },
+    {
+      "id": "young-guard",
+      "name": "Young Guard",
+      "type": "infantry",
+      "figuresMin": 24,
+      "figuresMax": 36,
+      "weapon": "Musket",
+      "rangeInches": 12,
+      "fire": 3,
+      "melee": 5,
+      "tenacity": 5,
+      "specialRules": [
+        "Elan",
+        "Skirmishers",
+        "Square"
+      ],
+      "points": 28
+    },
+    {
+      "id": "guard-marines",
+      "name": "Guard Marines",
+      "type": "infantry",
+      "figuresMin": 24,
+      "figuresMax": 36,
+      "weapon": "Musket",
+      "rangeInches": 12,
+      "fire": 4,
+      "melee": 4,
+      "tenacity": 4,
+      "specialRules": [
+        "Elan",
+        "Light Infantry",
+        "Square"
+      ],
+      "points": 27
+    },
+    {
+      "id": "grenadiers",
+      "name": "Grenadiers",
+      "type": "infantry",
+      "figuresMin": 24,
+      "figuresMax": 36,
+      "weapon": "Musket",
+      "rangeInches": 12,
+      "fire": 3,
+      "melee": 5,
+      "tenacity": 4,
+      "specialRules": [
+        "Elan",
+        "Skirmishers",
+        "Square"
+      ],
+      "points": 25
+    },
+    {
+      "id": "line-infantry",
+      "name": "Line Infantry",
+      "type": "infantry",
+      "figuresMin": 24,
+      "figuresMax": 36,
+      "weapon": "Musket",
+      "rangeInches": 12,
+      "fire": 3,
+      "melee": 4,
+      "tenacity": 4,
+      "specialRules": [
+        "Elan",
+        "Skirmishers",
+        "Square"
+      ],
+      "points": 23
+    },
+    {
+      "id": "light-infantry",
+      "name": "Light Infantry",
+      "type": "infantry",
+      "figuresMin": 24,
+      "figuresMax": 36,
+      "weapon": "Musket",
+      "rangeInches": 12,
+      "fire": 4,
+      "melee": 3,
+      "tenacity": 4,
+      "specialRules": [
+        "Elan",
+        "Light Infantry",
+        "Square"
+      ],
+      "points": 25
+    },
+    {
+      "id": "marie-louise",
+      "name": "Marie Louise",
+      "type": "infantry",
+      "figuresMin": 24,
+      "figuresMax": 36,
+      "weapon": "Musket",
+      "rangeInches": 12,
+      "fire": 2,
+      "melee": 3,
+      "tenacity": 3,
+      "specialRules": [
+        "Skirmishers",
+        "Square"
+      ],
+      "points": 15
+    },
+    {
+      "id": "national-guard",
+      "name": "National Guard",
+      "type": "infantry",
+      "figuresMin": 24,
+      "figuresMax": 36,
+      "weapon": "Musket",
+      "rangeInches": 12,
+      "fire": 2,
+      "melee": 3,
+      "tenacity": 2,
+      "specialRules": [
+        "Militia",
+        "Square"
+      ],
+      "points": 10
+    },
+    {
+      "id": "infantry-det",
+      "name": "Infantry Detachment",
+      "type": "infantry",
+      "figuresMin": 6,
+      "figuresMax": 8,
+      "weapon": "Musket",
+      "rangeInches": 12,
+      "fire": 2,
+      "melee": 2,
+      "tenacity": 2,
+      "specialRules": [
+        "Light Infantry"
+      ],
+      "points": 11
+    },
+    {
+      "id": "hussars-chasseurs",
+      "name": "Hussars and Chasseurs",
+      "type": "cavalry",
+      "figuresMin": 9,
+      "figuresMax": 14,
+      "weapon": "Sabre",
+      "rangeInches": null,
+      "fire": null,
+      "melee": 4,
+      "tenacity": 3,
+      "specialRules": [
+        "Carbines",
+        "Light Cavalry"
+      ],
+      "points": 22
+    },
+    {
+      "id": "lanciers",
+      "name": "Lanciers",
+      "type": "cavalry",
+      "figuresMin": 9,
+      "figuresMax": 14,
+      "weapon": "Lance",
+      "rangeInches": null,
+      "fire": null,
+      "melee": 4,
+      "tenacity": 3,
+      "specialRules": [
+        "Carbines",
+        "Light Cavalry"
+      ],
+      "points": 22
+    },
+    {
+      "id": "dragoons",
+      "name": "Dragoons",
+      "type": "cavalry",
+      "figuresMin": 9,
+      "figuresMax": 14,
+      "weapon": "Sabre",
+      "rangeInches": null,
+      "fire": null,
+      "melee": 5,
+      "tenacity": 3,
+      "specialRules": [
+        "Heavy Cavalry"
+      ],
+      "points": 22
+    },
+    {
+      "id": "cuirassiers",
+      "name": "Cuirassiers and Carabineers",
+      "type": "cavalry",
+      "figuresMin": 9,
+      "figuresMax": 14,
+      "weapon": "Sabre",
+      "rangeInches": null,
+      "fire": null,
+      "melee": 6,
+      "tenacity": 4,
+      "specialRules": [
+        "Heavy Cavalry"
+      ],
+      "points": 27
+    },
+    {
+      "id": "cavalry-det",
+      "name": "Cavalry Detachment",
+      "type": "cavalry",
+      "figuresMin": 3,
+      "figuresMax": 3,
+      "weapon": "Sabre",
+      "rangeInches": null,
+      "fire": null,
+      "melee": 2,
+      "tenacity": 1,
+      "specialRules": [
+        "Carbines",
+        "Light Cavalry"
+      ],
+      "points": 12
+    },
+    {
+      "id": "field-artillery",
+      "name": "Field Artillery",
+      "type": "artillery",
+      "figuresMin": 1,
+      "figuresMax": 1,
+      "weapon": "Cannon",
+      "rangeInches": 48,
+      "fire": 1,
+      "melee": 2,
+      "tenacity": 2,
+      "specialRules": [
+        "Cannister"
+      ],
+      "points": 20
+    },
+    {
+      "id": "heavy-artillery",
+      "name": "Heavy Artillery",
+      "type": "artillery",
+      "figuresMin": 1,
+      "figuresMax": 1,
+      "weapon": "Cannon",
+      "rangeInches": 54,
+      "fire": 2,
+      "melee": 2,
+      "tenacity": 2,
+      "specialRules": [
+        "Battery",
+        "Cannister",
+        "Slow"
+      ],
+      "points": 31
+    },
+    {
+      "id": "horse-artillery",
+      "name": "Horse Artillery",
+      "type": "artillery",
+      "figuresMin": 1,
+      "figuresMax": 1,
+      "weapon": "Cannon",
+      "rangeInches": 36,
+      "fire": 1,
+      "melee": 2,
+      "tenacity": 2,
+      "specialRules": [
+        "Cannister",
+        "Horse Artillery"
+      ],
+      "points": 20
+    }
+  ],
+  "eliteOptions": {
+    "fire": 3,
+    "melee": 2,
+    "tenacity": 4
+  },
+  "specialRuleText": {
+    "Battery": "Re-roll hit rolls of 1, before modifiers are applied, for fire\nattacks made by this unit if it is the main attacker and has\nno loss markers. In addition, up to 5 units can lend fire\nsupport to this unit as long as all the other units are artillery\nunits from this unit's brigade that are within 6\" of it.",
+    "Cannister": "A unit that has the canister special rule can either fire\nnormally or it can use the following special rules:\n• Add 2 to its fire or melee attack value if the range to\nthe target is up to 12\" and the target is at least partially\nin its front arc.\n• Count it as 2 units instead of 1 when it lends support if\nthe range to the target is up to 12\" and the target is at\nleast partially in its front arc.",
+    "Carbines": "This unit can use its carbines to skirmish (see the\nSkirmishers special rule). Carbines have a fire value of 1\nand a range of 12\" (which includes the modifiers for\nskirmishing).",
+    "Elan": "Reroll hit rolls of 1 for melee attacks made by this unit if it\nis the main attacker.",
+    "Heavy Cavalry": "Re-roll hit rolls of 1, before modifiers are applied, for melee\nattacks made by this unit if it is the main attacker and the\ntarget is not in cover.",
+    "Horse Artillery": "This unit has a move distance of 18\" when limbered. In\naddition, it can reform both before and after carrying out a\nmove or retreat, and can carry out an action even if it has\nfired in the same turn. Enemy infantry cannot use an\nassault to move into contact with horse artillery unless they\nstart within 6\" of it.",
+    "Light Cavalry": "This unit has the Open Order special rule. In addition, add\n2 to messenger tests for this unit.",
+    "Light Infantry": "The following rules apply to a Light Infantry unit:\n• It has the Open Order and Skirmishers special rules.\n• Add 2 to messenger tests for it if it is a detachment or\npart of a brigade that consists only of light infantry\nunits.\n• Its losses are halved in the fire phase if it is in\ndefendable terrain.\n• It can occupy defendable terrain after it has made a\nmove or retreat.",
+    "Militia": "This unit cannot move in the same action phase that it\nreforms. In addition, do not add half its fire value to its\nmelee value when it makes a melee attack while in line\nformation.",
+    "Open Order": "This unit can be set up in a deployed formation called open\norder. It must be set up in 1 to 4 ranks with a ¼\" to ½\" gap\nbetween ranks and files. The following rules apply to a unit\nin open order:\n• Halve the losses it suffers in the fire phase.\n• Halve its fire value if it has 3 or 4 ranks.\n• It has a move distance of 9\" if it is infantry, and of 18\" if\nit is cavalry.\n• If it is light infantry its movement is not affected by\nrough terrain.\n• Subtract 1 from its melee value unless it is in cover.\n• It only adds 1 to a unit’s melee value if it lends it melee\nsupport.\n• It can move across figures from a friendly unit that is\nalso in open order even if they are not from the same\nbrigade.",
+    "Skirmishers": "When this unit shoots, the commanding player can choose\nto use the unit’s skirmishers. If they do so, the unit’s fire\nvalue is halved and its range increased by 6\", and it can\ncarry out any action in the same turn apart from an assault.\nA unit can only use skirmishers to lend fire support if the\nattacking unit is also using skirmishers.",
+    "Square": "This unit can reform into a square formation, and from a\nsquare into any other formation, if it does not move or\nretreat as part of the same action. Set the unit up in a\nsquare or oblong shape with its figures facing outward.\nThe following rules apply to a unit in square formation:\n• It is a deployed unit that has a move distance of 3\".\n• It cannot assault.\n• Add 1 to the attack value of artillery that shoot at it.\n• Halve its fire attack value and add 1 to its melee attack\nvalue.\n• At the start of each melee phase, before fights take\nplace, roll 1 dice for each cavalry unit that is in contact\nwith 1 or more enemy squares. Add 2 to the dice roll\nfor a unit if all the squares it is in contact with are\nshaken. On a 1-3 the cavalry unit suffers 1 loss and\nmust immediately retreat; on a 4-5 the cavalry unit\nmust retreat but suffers no losses; on a 6+ it remains\nin contact with the square and fights at full effect.\n• A square that loses a melee automatically routs.",
+    "Slow": "This unit has a move distance of 6\" when limbered and 1\"\nwhen unlimbered."
+  },
+  "fateCards": [
+    {
+      "rank": "Any",
+      "name": "Act on Initiative",
+      "text": "You can play any card to allow 1 unit from a brigade that failed an activation test or that did not receive a message to take an action."
+    },
+    {
+      "rank": "King",
+      "name": "Vive L'Empereur!",
+      "text": "Play this card when a French brigade successfully activates. Add 6\" to the move distance of its units for the rest of the phase."
+    },
+    {
+      "rank": "Queen",
+      "name": "Attaque à Outrance",
+      "text": "Play this card in a melee phase. Pick 1 French brigade. For the rest of the phase add 1 to the melee value of units from that brigade that are in attack column formation."
+    },
+    {
+      "rank": "Jack",
+      "name": "Les Grognards",
+      "text": "Play this card in your fate phase. Pick 1 French unit that has suffered 1 or more losses. Add 1 to the unit's melee value and Tenacity for the rest of the game."
+    },
+    {
+      "rank": "10",
+      "name": "Capture",
+      "text": "Play this card in your fate phase. Pick 1 enemy controlled objective. If you control it at the end of the game, it counts as 2 objectives when determining the winner of the game."
+    },
+    {
+      "rank": "9",
+      "name": "Surprise Attack",
+      "text": "Play this card before a unit makes an assault. That unit can carry out 1 move before it assaults."
+    },
+    {
+      "rank": "8",
+      "name": "Inspiration",
+      "text": "Play this card after a friendly unit fails a valour test or brigade fails a fortitude test. The test is passed."
+    },
+    {
+      "rank": "7",
+      "name": "Directed Fire",
+      "text": "Play this card when an enemy unit is chosen as a target in the fire phase. Add 1 to the fire value of the attacking unit. In addition, artillery units on a hill can trace a line of sight to the target across units that are not on a hill."
+    },
+    {
+      "rank": "6",
+      "name": "Deadly Attack",
+      "text": "Play this card after a friendly unit fails 1 or more hit tests. Reroll the failed hit tests."
+    },
+    {
+      "rank": "5",
+      "name": "Stubborn",
+      "text": "Play this card before a unit carries out an action. Remove 1 loss marker from that unit (even if it has only 1 loss)."
+    },
+    {
+      "rank": "4",
+      "name": "Breakthrough",
+      "text": "Play this card at the end of your melee phase. Pick 1 brigade. Units from that brigade can make 1 move (they cannot assault, retreat or double)."
+    },
+    {
+      "rank": "3",
+      "name": "Confusion",
+      "text": "Play this card at the start of an enemy turn. The enemy cannot automatically activate a brigade that turn and any enemy reinforcements due to arrive that turn arrive 1 turn later."
+    },
+    {
+      "rank": "2",
+      "name": "Tide of Battle",
+      "text": "Play this card immediately. Shuffle all your discarded fate cards (including this one) back into your fate deck."
+    },
+    {
+      "rank": "Ace",
+      "name": "All Out Attack",
+      "text": "Play this card at the start of your melee phase. Pick 1 friendly leader. Add 1 to the melee value of friendly units that are within 12\" of that leader in that phase."
+    }
+  ]
+}

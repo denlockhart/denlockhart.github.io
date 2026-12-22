@@ -1,0 +1,15 @@
+{
+  "disclaimer": "Spell text from the Kings of War 4th Edition rulebook or Mantic Companion. Add entries by spell name. Do not guess wording.",
+  "spells": {
+    "Alchemist's Curse": {
+      "range": "12\"",
+      "targets": "Magical Missile",
+      "text": "Add the target's Defence value to the (n) value of this spell (e.g. Casting Alchemist's Curse (2) against a Defence 4+ unit, will result in Alchemist's Curse (6), rolling 6 dice for the spell). Piercing (4). Roll to damage as normal."
+    },
+    "Bane Chant": {
+      "range": "12\"",
+      "targets": "Friendly, CC",
+      "text": "If any hits are scored, instead of causing damage, for the rest of the Turn the unit gains Crushing Strength (+1). This effect only applies once — multiple castings on the same target have no additional effect."
+    }
+  }
+}

@@ -3,7 +3,9 @@
   "name": "Witch Hunters",
   "source": "Warmaster Armies v2.26, Witch Hunter army list",
   "sourceNote": "Profiles, min/max, special rules, and spells are from the Witch Hunter selector in Warmaster Armies v2.26. Warhounds are not a unit. Any infantry unit may add one Warhound stand for 20 points. Only a Warrior Priest may ride the War Altar. The army can include only one War Altar, and only if it includes at least one unit of Flagellants. One magic item per character and one magic standard per unit.",
-  "armyRules": ["chaos-and-undead"],
+  "armyRules": [
+    "chaos-and-undead"
+  ],
   "units": [
     {
       "id": "zealots",
@@ -18,13 +20,17 @@
       "points": 35,
       "min": 3,
       "max": null,
-      "rules": ["zealots"],
+      "rules": [
+        "zealots"
+      ],
       "bonuses": [
         {
           "id": "warhounds",
           "name": "Warhounds",
           "points": 20,
-          "rules": ["warhounds"]
+          "rules": [
+            "warhounds"
+          ]
         }
       ]
     },
@@ -47,7 +53,9 @@
           "id": "warhounds",
           "name": "Warhounds",
           "points": 20,
-          "rules": ["warhounds"]
+          "rules": [
+            "warhounds"
+          ]
         }
       ]
     },
@@ -70,7 +78,9 @@
           "id": "warhounds",
           "name": "Warhounds",
           "points": 20,
-          "rules": ["warhounds"]
+          "rules": [
+            "warhounds"
+          ]
         }
       ]
     },
@@ -87,13 +97,17 @@
       "points": 65,
       "min": null,
       "max": 4,
-      "rules": ["handgunners"],
+      "rules": [
+        "handgunners"
+      ],
       "bonuses": [
         {
           "id": "warhounds",
           "name": "Warhounds",
           "points": 20,
-          "rules": ["warhounds"]
+          "rules": [
+            "warhounds"
+          ]
         }
       ]
     },
@@ -110,13 +124,17 @@
       "points": 70,
       "min": null,
       "max": 4,
-      "rules": ["flagellants"],
+      "rules": [
+        "flagellants"
+      ],
       "bonuses": [
         {
           "id": "warhounds",
           "name": "Warhounds",
           "points": 20,
-          "rules": ["warhounds"]
+          "rules": [
+            "warhounds"
+          ]
         }
       ]
     },
@@ -148,7 +166,9 @@
       "points": 95,
       "min": null,
       "max": 1,
-      "rules": ["pistoliers"]
+      "rules": [
+        "pistoliers"
+      ]
     },
     {
       "id": "cannon",
@@ -163,7 +183,9 @@
       "points": 85,
       "min": null,
       "max": 1,
-      "rules": ["cannon"]
+      "rules": [
+        "cannon"
+      ]
     },
     {
       "id": "general",
@@ -209,7 +231,9 @@
       "points": 55,
       "min": null,
       "max": 1,
-      "mounts": ["war-altar"],
+      "mounts": [
+        "war-altar"
+      ],
       "rules": []
     }
   ],
@@ -224,7 +248,9 @@
       "max": 1,
       "armyMax": 1,
       "requiresUnit": "flagellants",
-      "rules": ["war-altar"]
+      "rules": [
+        "war-altar"
+      ]
     }
   ],
   "specialRules": [
@@ -275,28 +301,28 @@
       "name": "Sanctuary",
       "cast": "5+",
       "range": "N/A",
-      "text": "The Warrior Priest consecrates the ground before the troops, warding off evil. The Wizard must be with the unit to affect it. The unit counts as being defended, even if in the open. If the unit is already defended, it counts as fortified. This also affects Cavalry units, even though they are not normally able to receive this bonus. The effect lasts until the unit moves, the Warrior Priest leaves it, or he casts another spell."
+      "text": "The Priest must be with the unit. It counts as defended, or fortified if it was already defended. This includes cavalry. It lasts until the unit moves, the Priest leaves, or he casts another spell."
     },
     {
       "id": "doctrine-of-sigmar",
       "name": "Doctrine of Sigmar",
       "cast": "5+",
       "range": "30cm",
-      "text": "Through the rousing speech of Sigmar's chosen, troops are directed across the field of battle. The spell can be cast on any unengaged friendly unit within range regardless of whether the Warrior Priest can see it or not. The spell affects only a single unit, never a brigade, and no supporting charge is possible. The unit can be moved just as if it had received an order in the Command phase. Character stands that have joined the unit will not move with it: they remain where they are."
+      "text": "One unengaged friendly unit. No line of sight is needed. It is not a brigade order, and there is no supporting charge. Move it as if it had an order. Joined characters stay where they are."
     },
     {
       "id": "holy-fervour",
       "name": "Holy Fervour",
       "cast": "4+",
       "range": "N/A",
-      "text": "Enraged by their blasphemous enemies, the troops rush forward thirsty for blood. The Wizard must be with the unit to affect it. If successfully cast on a friendly unit, each stand, including character stands, gains +1 Attack during the following Combat phase."
+      "text": "The Priest must be with the unit. During the next Combat phase every stand, including characters, gets +1 Attack."
     },
     {
       "id": "divine-curse",
       "name": "Divine Curse",
       "cast": "4+",
       "range": "30cm",
-      "text": "Speaking the words of Magnus the Pious himself, the Warrior Priest smites his foes. This spell can be cast on any enemy unit within range regardless of whether the Priest can see it or not. The spell lasts until the end of the opposing player's following turn. The unit moves at half pace in all situations, even when charging. The unit counts all enemies as terrifying (-1 Attack penalty) even when it is otherwise immune to terror. If the unit would normally cause terror then it ceases to do so and counts all enemies as terrifying just like everyone else. If the target is Undead or a Daemon it will not count enemies as terrifying, although all other penalties apply as described. Undead and Daemons are hard to spook."
+      "text": "One enemy unit. No line of sight is needed. Until the end of the enemy's next turn it moves at half pace, even when charging. It treats all enemies as terrifying and stops causing terror. Undead and Daemons do not count enemies as terrifying, but they still move at half pace."
     }
   ]
 }

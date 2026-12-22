@@ -1,0 +1,310 @@
+{
+  "id": "elves",
+  "name": "Elves",
+  "sourceNote": "Partial Elves roster from public Kings of War 4th-edition Companion list exports (the September 2026 Fracture list, plus the Elves 4th export for Palace Guard regiments). Only sizes with a full printed profile are included. Command orders are not included. Arcane Library spells that were not printed on those lists are not included. Verify against Companion before play.",
+  "commandOrders": [],
+  "units": [
+    {
+      "id": "drakon-lord",
+      "name": "Drakon Lord",
+      "type": "hero-large-cavalry",
+      "typeLabel": "Hero (Lrg Cav)",
+      "role": "warlord",
+      "traits": [],
+      "special": [
+        "Crushing Strength (1)",
+        "Elite (Combat)",
+        "Fly",
+        "Inspiring",
+        "Thunderous Charge (1)"
+      ],
+      "sizes": [
+        {
+          "id": "hero",
+          "name": "Warlord",
+          "category": "commander",
+          "sp": 10,
+          "me": "3+",
+          "sh": "-",
+          "de": "5+",
+          "us": 2,
+          "att": 5,
+          "ne": "16+",
+          "ht": 4,
+          "points": 180
+        }
+      ]
+    },
+    {
+      "id": "mage",
+      "name": "Mage",
+      "type": "hero-infantry",
+      "typeLabel": "Hero (Inf)",
+      "role": "champion",
+      "limit": 2,
+      "traits": ["Spellcaster"],
+      "special": ["Elite (Spells)", "Individual", "Yielding"],
+      "options": [
+        { "id": "bane-chant-2", "name": "Bane Chant (2)", "points": 20 },
+        { "id": "heal-4", "name": "Heal (4)", "points": 20 },
+        { "id": "surge-5", "name": "Surge (5)", "points": 20 }
+      ],
+      "sizes": [
+        {
+          "id": "hero",
+          "name": "Champion",
+          "category": "commander",
+          "sp": 6,
+          "me": "5+",
+          "sh": "-",
+          "de": "4+",
+          "us": 1,
+          "att": 1,
+          "ne": "13+",
+          "ht": 2,
+          "points": 120
+        }
+      ]
+    },
+    {
+      "id": "forest-warden",
+      "name": "Forest Warden",
+      "type": "hero-large-infantry",
+      "typeLabel": "Hero (Lrg Inf)",
+      "role": "champion",
+      "limit": 2,
+      "traits": ["Spellcaster"],
+      "special": [
+        "Crushing Strength (2)",
+        "Inspiring (Sylvan Trait only)",
+        "Pathfinder",
+        "Scout",
+        "Strider"
+      ],
+      "options": [
+        { "id": "surge-5", "name": "Surge (5)", "points": 20 }
+      ],
+      "sizes": [
+        {
+          "id": "hero",
+          "name": "Champion",
+          "category": "commander",
+          "sp": 6,
+          "me": "3+",
+          "sh": "-",
+          "de": "5+",
+          "us": 1,
+          "att": "D6+3",
+          "ne": "13+",
+          "ht": 3,
+          "points": 170
+        }
+      ]
+    },
+    {
+      "id": "kindred-archers",
+      "name": "Kindred Archers",
+      "type": "infantry",
+      "typeLabel": "Inf",
+      "role": "unit",
+      "traits": ["Kindred"],
+      "special": ["Elite (Ranged)"],
+      "ranged": [{ "name": "Bows", "range": "24\"" }],
+      "sizes": [
+        {
+          "id": "regiment",
+          "name": "Regiment",
+          "category": "core",
+          "sp": 6,
+          "me": "5+",
+          "sh": "5+",
+          "de": "4+",
+          "us": 2,
+          "att": 10,
+          "ne": "16+",
+          "ht": 2,
+          "points": 130
+        }
+      ]
+    },
+    {
+      "id": "kindred-tallspears",
+      "name": "Kindred Tallspears",
+      "type": "infantry",
+      "typeLabel": "Inf",
+      "role": "unit",
+      "traits": ["Kindred"],
+      "special": ["Elite (Combat)", "Phalanx"],
+      "sizes": [
+        {
+          "id": "horde",
+          "name": "Horde",
+          "category": "core",
+          "sp": 6,
+          "me": "4+",
+          "sh": "-",
+          "de": "4+",
+          "us": 4,
+          "att": 30,
+          "ne": "25+",
+          "ht": 2,
+          "points": 205
+        }
+      ]
+    },
+    {
+      "id": "palace-guard",
+      "name": "Palace Guard",
+      "type": "infantry",
+      "typeLabel": "Inf",
+      "role": "unit",
+      "traits": ["Kindred"],
+      "special": ["Crushing Strength (1)", "Elite (Combat)"],
+      "sizes": [
+        {
+          "id": "regiment",
+          "name": "Regiment",
+          "category": "core",
+          "sp": 6,
+          "me": "3+",
+          "sh": "-",
+          "de": "5+",
+          "us": 2,
+          "att": 12,
+          "ne": "17+",
+          "ht": 2,
+          "points": 160
+        },
+        {
+          "id": "horde",
+          "name": "Horde",
+          "category": "core",
+          "sp": 6,
+          "me": "3+",
+          "sh": "-",
+          "de": "5+",
+          "us": 4,
+          "att": 25,
+          "ne": "25+",
+          "ht": 2,
+          "points": 265
+        }
+      ]
+    },
+    {
+      "id": "stormwind-cavalry",
+      "name": "Stormwind Cavalry",
+      "type": "cavalry",
+      "typeLabel": "Cav",
+      "role": "unit",
+      "traits": [],
+      "special": ["Elite (Combat)", "Thunderous Charge (3)"],
+      "sizes": [
+        {
+          "id": "regiment",
+          "name": "Regiment",
+          "category": "core",
+          "sp": 9,
+          "me": "3+",
+          "sh": "-",
+          "de": "5+",
+          "us": 2,
+          "att": 18,
+          "ne": "16+",
+          "ht": 3,
+          "points": 220
+        }
+      ]
+    },
+    {
+      "id": "therennian-sea-guard",
+      "name": "Therennian Sea Guard",
+      "type": "infantry",
+      "typeLabel": "Inf",
+      "role": "unit",
+      "traits": ["Kindred"],
+      "special": ["Elite (Combat)", "Phalanx"],
+      "ranged": [{ "name": "Bows", "range": "24\"" }],
+      "options": [
+        {
+          "id": "fire-oil",
+          "name": "Fire-Oil",
+          "points": 5,
+          "addSpecial": [
+            "Crushing Strength (+1 vs. units with Regeneration)",
+            "Piercing (+1 vs. units with Regeneration)"
+          ],
+          "ranged": [{ "name": "Fire-Oil Bows", "range": "24\"" }]
+        }
+      ],
+      "sizes": [
+        {
+          "id": "horde",
+          "name": "Horde",
+          "category": "specialist",
+          "sp": 6,
+          "me": "4+",
+          "sh": "5+",
+          "de": "4+",
+          "us": 4,
+          "att": 25,
+          "ne": "25+",
+          "ht": 2,
+          "points": 275
+        }
+      ]
+    },
+    {
+      "id": "air-elementals",
+      "name": "Air Elementals",
+      "type": "large-infantry",
+      "typeLabel": "Lrg Inf",
+      "role": "unit",
+      "limit": 2,
+      "traits": [],
+      "special": ["Fearless", "Fly", "Leaper", "Shambling"],
+      "sizes": [
+        {
+          "id": "regiment",
+          "name": "Regiment",
+          "category": "specialist",
+          "sp": 10,
+          "me": "3+",
+          "sh": "-",
+          "de": "4+",
+          "us": 2,
+          "att": 24,
+          "ne": "17+",
+          "ht": 3,
+          "points": 205
+        }
+      ]
+    },
+    {
+      "id": "critters",
+      "name": "Critters",
+      "type": "large-infantry",
+      "typeLabel": "Lrg Inf",
+      "role": "unit",
+      "limit": 2,
+      "traits": ["Sylvan"],
+      "special": ["Fly", "Height (1)", "Pathfinder", "Vicious (Combat)"],
+      "sizes": [
+        {
+          "id": "troop",
+          "name": "Troop",
+          "category": "auxiliary",
+          "sp": 6,
+          "me": "5+",
+          "sh": "-",
+          "de": "2+",
+          "us": 1,
+          "att": 12,
+          "ne": "11+",
+          "ht": 1,
+          "points": 65
+        }
+      ]
+    }
+  ]
+}

@@ -19,8 +19,19 @@ Static site hosting Dennis Lockhart's side projects. Not a single-app repo.
 |------|--------|-----|
 | army-builder | `projects/army-builder/` | `/projects/army-builder/` |
 | hiit-timer | `projects/hiit-timer/` | `/projects/hiit-timer/` |
+| voice-timer | `projects/voice-timer/` | `/projects/voice-timer/` |
+| stratagem-sleeves | `projects/stratagem-sleeves/` | `/projects/stratagem-sleeves/` |
 | tyranid-qrs | `projects/tyranid-qrs/` | `/projects/tyranid-qrs/` |
+| stock-game | `projects/stock-game/` | `/projects/stock-game/` |
+| addition-flashcards | `projects/addition-flashcards/` | `/projects/addition-flashcards/` |
+| multiplication-flashcards | `projects/multiplication-flashcards/` | `/projects/multiplication-flashcards/` |
+| viking-witch | `projects/viking-witch/` | `/projects/viking-witch/` |
+| heroic-adventures | `projects/heroic-adventures/` | `/projects/heroic-adventures/` |
+| kow-army-builder | `projects/kow-army-builder/` | `/projects/kow-army-builder/` |
 | warmaster-army-builder | `projects/warmaster-army-builder/` | `/projects/warmaster-army-builder/` |
+| warmaster-combat | `projects/warmaster-combat/` | `/projects/warmaster-combat/` |
+| player-screen | `projects/player-screen/` | `/projects/player-screen/` |
+| portrait | `projects/portrait/` | `/projects/portrait/` |
 
 ## Local development
 
@@ -38,8 +49,19 @@ npm start
 | Home | http://localhost:3000/ |
 | Army Builder | http://localhost:3000/projects/army-builder/ |
 | HIIT Timer | http://localhost:3000/projects/hiit-timer/ |
+| Voice Timer | http://localhost:3000/projects/voice-timer/ |
+| Stratagem Sleeves | http://localhost:3000/projects/stratagem-sleeves/ |
 | Tyranids QRS | http://localhost:3000/projects/tyranid-qrs/ |
+| Market Day | http://localhost:3000/projects/stock-game/ |
+| Plus Practice | http://localhost:3000/projects/addition-flashcards/ |
+| Times Practice | http://localhost:3000/projects/multiplication-flashcards/ |
+| The Viking Witch | http://localhost:3000/projects/viking-witch/ |
+| The Midnight Conclave | http://localhost:3000/projects/heroic-adventures/ |
+| Kings of War Army Builder | http://localhost:3000/projects/kow-army-builder/ |
 | Warmaster Army Builder | http://localhost:3000/projects/warmaster-army-builder/ |
+| Warmaster Combat | http://localhost:3000/projects/warmaster-combat/ |
+| Player Screen | http://localhost:3000/projects/player-screen/ |
+| Portrait | http://localhost:3000/projects/portrait/ |
 
 Short paths (`/army-builder/`, etc.) only work on Netlify — use `/projects/<slug>/` locally.
 

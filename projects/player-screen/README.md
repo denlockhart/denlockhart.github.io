@@ -6,7 +6,7 @@ This is the same Windows PC, not a game server and not a second computer. Open t
 
 ## Use it
 
-1. Open http://localhost:3000/projects/player-screen/ or https://www.denlockhart.com/projects/player-screen/
+1. Open http://localhost:3000/projects/player-screen/
 2. Choose a folder, or drop the folder on the page.
 3. Click **Open player screen**. The new window opens to the right of this one.
 4. Drag that window onto the other monitor and press **Full screen**.

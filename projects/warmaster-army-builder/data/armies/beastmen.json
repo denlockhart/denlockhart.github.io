@@ -3,7 +3,9 @@
   "name": "Beastmen",
   "source": "Warmaster Armies v2.26, Beastmen army list",
   "sourceNote": "Profiles, min/max, special rules, and spells are from the Beastmen selector in Warmaster Armies v2.26. Beastmen infantry ignore the usual command penalty in woodland. A Beastlord or Wargor may ride a Tuskgor Chariot. A Dragon Ogre Shaggoth cannot be brigaded. One magic item per character and one magic standard per unit.",
-  "armyRules": ["thing-in-the-woods"],
+  "armyRules": [
+    "thing-in-the-woods"
+  ],
   "units": [
     {
       "id": "gor",
@@ -18,7 +20,9 @@
       "points": 60,
       "min": 2,
       "max": null,
-      "rules": ["gor-ungor"]
+      "rules": [
+        "gor-ungor"
+      ]
     },
     {
       "id": "ungor",
@@ -33,7 +37,9 @@
       "points": 45,
       "min": 2,
       "max": null,
-      "rules": ["gor-ungor"]
+      "rules": [
+        "gor-ungor"
+      ]
     },
     {
       "id": "bestigors",
@@ -63,7 +69,9 @@
       "points": 80,
       "min": null,
       "max": 2,
-      "rules": ["minotaurs"]
+      "rules": [
+        "minotaurs"
+      ]
     },
     {
       "id": "centigors",
@@ -78,7 +86,9 @@
       "points": 75,
       "min": null,
       "max": 2,
-      "rules": ["centigors"]
+      "rules": [
+        "centigors"
+      ]
     },
     {
       "id": "chaos-hounds",
@@ -123,7 +133,9 @@
       "points": 230,
       "min": null,
       "max": 1,
-      "rules": ["dragon-ogres"]
+      "rules": [
+        "dragon-ogres"
+      ]
     },
     {
       "id": "chaos-spawn",
@@ -138,7 +150,9 @@
       "points": 110,
       "min": null,
       "max": 2,
-      "rules": ["chaos-spawn"]
+      "rules": [
+        "chaos-spawn"
+      ]
     },
     {
       "id": "dragon-ogre-shaggoth",
@@ -154,7 +168,9 @@
       "min": null,
       "max": 1,
       "brigade": "never",
-      "rules": ["dragon-ogre-shaggoth"]
+      "rules": [
+        "dragon-ogre-shaggoth"
+      ]
     },
     {
       "id": "beastlord",
@@ -170,7 +186,9 @@
       "min": 1,
       "max": 1,
       "fixed": true,
-      "mounts": ["tuskgor-chariot"],
+      "mounts": [
+        "tuskgor-chariot"
+      ],
       "rules": []
     },
     {
@@ -186,7 +204,9 @@
       "points": 80,
       "min": null,
       "max": 1,
-      "rules": ["doombull"]
+      "rules": [
+        "doombull"
+      ]
     },
     {
       "id": "wargor",
@@ -201,7 +221,9 @@
       "points": 80,
       "min": null,
       "max": 1,
-      "mounts": ["tuskgor-chariot"],
+      "mounts": [
+        "tuskgor-chariot"
+      ],
       "rules": []
     },
     {
@@ -229,7 +251,9 @@
       "points": 5,
       "min": null,
       "max": 1,
-      "rules": ["tuskgor-chariot"]
+      "rules": [
+        "tuskgor-chariot"
+      ]
     }
   ],
   "specialRules": [
@@ -285,28 +309,28 @@
       "name": "Traitor Kin",
       "cast": "4+",
       "range": "30cm",
-      "text": "The Shaman dominates the beasts used by the enemy, turning them on their masters. This spell can be cast on any enemy unit of Cavalry, Chariots, or Monsters within range, whether or not the Shaman can see it. The spell takes effect until the end of the opposing player's next turn. Whilst the spell lasts the unit cannot use its initiative. Any order given to the unit, or to any brigade of which the unit is a part, suffers a -1 Command penalty."
+      "text": "One enemy cavalry, chariot, or monster unit. No line of sight is needed. Until the end of the enemy's next turn it cannot use its initiative, and orders to it or its brigade are at -1 Command."
     },
     {
       "id": "hunting-for-gore",
       "name": "Hunting for Gore",
       "cast": "5+",
       "range": "30cm",
-      "text": "The Shaman's magic power arouses in the herd an uncontrollable desire to tear asunder any enemy and feast on their bloody remains. Rows of wild warriors charge headlong into their foes. The spell can be cast on an unengaged friendly unit within range, whether or not the Shaman can see it. The spell affects only a single unit, never a brigade. The unit can be moved just as if it had received an order in the Command phase. Character stands that have joined the unit will not move with it. They remain where they are."
+      "text": "One unengaged friendly unit. No line of sight is needed. It is not a brigade order, and there is no supporting charge. Move it as if it had an order. Joined characters stay where they are."
     },
     {
       "id": "chaos-bolt",
       "name": "Chaos Bolt",
       "cast": "5+",
       "range": "30cm",
-      "text": "The dark power of Chaos pulses through the Shaman. A foul incantation flows from his mouth and calls down a mighty lightning bolt from the heavens that strikes the enemy. This spell can be cast on an enemy unit. The Shaman must be able to see his target to use this spell. The spell cannot be directed at a unit engaged in combat. The Chaos Bolt is treated like three ordinary shooting attacks except that armour has no effect, so all targets count as having no armour. A unit can be driven back by a Chaos Bolt as with ordinary shooting."
+      "text": "One enemy unit the caster can see, and not in combat. Three shooting attacks. Armour does not save. The unit can be driven back."
     },
     {
       "id": "power-of-herd",
       "name": "Power of Herd",
       "cast": "6+",
       "range": "30cm",
-      "text": "The Beastman herd rises on the Shaman's command. Emboldened by his fervour they charge at the enemy with unbridled fury. This spell can be cast on all Gor, Ungor, and Centigor units engaged in close combat and within range, whether or not the Shaman can see them. When the spell is successfully cast, each affected unit receives an additional +1 Attack per stand, including character stands, for the duration of its first following combat engagement. The additional Attack bonus does not apply when these units advance into the next enemies."
+      "text": "Every Gor, Ungor, and Centigor unit in combat and within range. No line of sight is needed. Each gets +1 Attack per stand, including characters, for its first combat only. The bonus does not apply if they advance into a new enemy."
     }
   ]
 }

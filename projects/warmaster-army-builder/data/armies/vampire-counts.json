@@ -3,7 +3,9 @@
   "name": "Vampire Counts",
   "source": "Warmaster Armies v2.26, Vampire Counts army list",
   "sourceNote": "Profiles, min/max, special rules, and spells are from the Vampire Counts selector in Warmaster Armies v2.26. The Undead rules apply to every unit except Ghouls. Ethereal Hosts and Dire Wolves cannot be given magic items. The Vampire Lord can cast spells and may take one General or Wizard magic item. Any character may ride a Winged Nightmare. A Black Coach is for a Vampire Lord or Vampire. One magic item per character and one magic standard per unit.",
-  "armyRules": ["undead"],
+  "armyRules": [
+    "undead"
+  ],
   "units": [
     {
       "id": "skeletons",
@@ -79,7 +81,9 @@
       "min": null,
       "max": 2,
       "noMagic": true,
-      "rules": ["ethereal-host"]
+      "rules": [
+        "ethereal-host"
+      ]
     },
     {
       "id": "black-knights",
@@ -110,7 +114,9 @@
       "min": null,
       "max": 4,
       "noMagic": true,
-      "rules": ["dire-wolves"]
+      "rules": [
+        "dire-wolves"
+      ]
     },
     {
       "id": "fell-bats",
@@ -125,7 +131,9 @@
       "points": 65,
       "min": null,
       "max": 1,
-      "rules": ["fell-bats"]
+      "rules": [
+        "fell-bats"
+      ]
     },
     {
       "id": "vampire-lord",
@@ -142,9 +150,17 @@
       "max": 1,
       "fixed": true,
       "castsSpells": true,
-      "itemBearers": ["general", "wizard"],
-      "mounts": ["winged-nightmare", "black-coach"],
-      "rules": ["vampire-lord"]
+      "itemBearers": [
+        "general",
+        "wizard"
+      ],
+      "mounts": [
+        "winged-nightmare",
+        "black-coach"
+      ],
+      "rules": [
+        "vampire-lord"
+      ]
     },
     {
       "id": "vampire",
@@ -159,7 +175,10 @@
       "points": 80,
       "min": null,
       "max": 2,
-      "mounts": ["winged-nightmare", "black-coach"],
+      "mounts": [
+        "winged-nightmare",
+        "black-coach"
+      ],
       "rules": []
     },
     {
@@ -175,7 +194,9 @@
       "points": 45,
       "min": null,
       "max": 1,
-      "mounts": ["winged-nightmare"],
+      "mounts": [
+        "winged-nightmare"
+      ],
       "rules": []
     }
   ],
@@ -188,7 +209,9 @@
       "points": 80,
       "min": null,
       "max": 1,
-      "rules": ["winged-nightmare"]
+      "rules": [
+        "winged-nightmare"
+      ]
     },
     {
       "id": "black-coach",
@@ -198,7 +221,9 @@
       "points": 40,
       "min": null,
       "max": 1,
-      "rules": ["black-coach"]
+      "rules": [
+        "black-coach"
+      ]
     }
   ],
   "specialRules": [
@@ -244,28 +269,28 @@
       "name": "Raise Dead",
       "cast": "5+",
       "range": "30cm",
-      "text": "At the Wizard's beckoning the mangled corpses that litter the battleground rise from the dead to continue the slaughter. Cast on a combat engagement within 30cm. The Wizard does not have to see any unit in the engagement. A single engagement can be affected only once in a turn, however many units are involved. Whether a combat is a legal target is judged when the dice to cast the spell is rolled, so pursuit or an advance can later bring two units of raised dead into the same engagement. A Skeleton unit of three stands is created. Each stand must be placed so that its front edge contacts an enemy stand from the targeted engagement, or so that it supports a friendly stand from the same engagement, including raised stands. The placement may not split the engagement into smaller engagements. If raised stands come into contact with unengaged enemy units, those units join the engagement after the raised unit is placed, as with incidental contact during pursuit. If it is impossible to position every stand in combat or support, the unit is not deployed and the spell fails. Raised dead do not count as charging in the first round of combat. Raised dead are ignored when working out the break point and victory points at the end of the game."
+      "text": "One combat within 30cm. No line of sight is needed. Each combat can be raised only once this turn. Place 3 Skeleton stands. Each must touch an enemy in that combat with its front, or support a friendly stand there. The combat must stay one combat. Enemies they touch join it. If a stand cannot be placed, the spell fails. They do not count as charging, and they do not count for the break point or victory points."
     },
     {
       "id": "vanhels-danse-macabre",
       "name": "Vanhel's Danse Macabre",
       "cast": "5+",
       "range": "40cm",
-      "text": "The bodies of the dead move under the powerful influence of necromantic magic, renewing their vigour once more. Cast on any friendly unit apart from Ghouls, whether or not the Wizard can see it. The spell affects only a single unit, never a brigade, and no supporting charge is possible. The unit can be moved as if it had received an order in the Command phase. Characters who have joined the unit do not move with it."
+      "text": "One friendly unit except Ghouls. No line of sight is needed. It is not a brigade order, and there is no supporting charge. Move it as if it had an order. Joined characters stay where they are."
     },
     {
       "id": "death-bolt",
       "name": "Death Bolt",
       "cast": "5+",
       "range": "30cm",
-      "text": "A fearsome bolt of sorcerous lightning flies from the Wizard's outstretched fingertips and strikes an enemy unit. The Wizard must be able to see the target, and the spell cannot be directed against a unit in combat. It is treated like three ordinary shooting attacks except that armour has no effect: all targets count as having no armour. A unit can be driven back as with ordinary shooting."
+      "text": "One enemy unit the caster can see, and not in combat. Three shooting attacks. Armour does not save. The unit can be driven back."
     },
     {
       "id": "curse-of-years",
       "name": "Curse of Years",
       "cast": "6+",
       "range": "Joined unit",
-      "text": "The Wizard's enemies crumble to dust as he smites them with the corrupting Curse of Years. The Wizard can cast this spell if he has joined a unit in combat. Cast on any single enemy unit that is touching the unit the Wizard has joined. The target takes six attacks worked out in the usual way. Any hits scored are carried over into the first round of combat and count as having been struck in the first round for working out combat results."
+      "text": "The caster has joined a unit in combat. One enemy unit touching it takes 6 attacks. Hits carry into the first combat round."
     }
   ]
 }

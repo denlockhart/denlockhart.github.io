@@ -4,6 +4,9 @@ const state = {
   catalog: null,
   artefacts: [],
   spells: [],
+  coreSpecialRules: {},
+  spellText: {},
+  artefactText: {},
   army: null,
   filter: "all",
   search: "",
@@ -186,7 +189,6 @@ function resolveEntry(entry, battalion) {
     if (artefact.spMod) sp += artefact.spMod;
     if (artefact.addSpecial) special.push(...artefact.addSpecial);
   }
-  for (const spn of spells) points += spn.points;
   return {
     entry,
     unit,
@@ -212,6 +214,138 @@ function resolveEntry(entry, battalion) {
 
 function entryCost(entry, battalion) {
   return resolveEntry(entry, battalion).points;
+}
+
+function specialRuleCatalog() {
+  return { ...(state.coreSpecialRules || {}), ...(state.army?.specialRuleText || {}) };
+}
+
+function collectUsedSpecialRules() {
+  const used = new Set();
+  for (const b of state.battalions) {
+    for (const e of b.units) {
+      for (const name of resolveEntry(e, b).special || []) used.add(name);
+    }
+  }
+  const catalog = specialRuleCatalog();
+  const ordered = Object.keys(catalog).filter((name) => used.has(name));
+  for (const name of [...used].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }))) {
+    if (!ordered.includes(name)) ordered.push(name);
+  }
+  return ordered;
+}
+
+function specialRuleText(name) {
+  const text = specialRuleCatalog()[name];
+  return text && String(text).trim() ? String(text).trim() : "";
+}
+
+function esc(text) {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function collectUsedSpells() {
+  const byName = new Map();
+  for (const b of state.battalions) {
+    for (const e of b.units) {
+      const resolved = resolveEntry(e, b);
+      for (const spell of resolved.spells || []) byName.set(spell.name, spell);
+      for (const spell of resolved.unit.spells || []) {
+        if (spell && spell.name) byName.set(spell.name, spell);
+      }
+    }
+  }
+  return [...byName.values()].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }));
+}
+
+function spellDetails(spell) {
+  const extra = (state.spellText || {})[spell.name] || {};
+  return {
+    name: spell.name,
+    range: spell.range || extra.range || "",
+    targets: spell.targets || extra.targets || "",
+    uc: Boolean(spell.uc || extra.uc),
+    text: (extra.text && String(extra.text).trim()) || (spell.text && String(spell.text).trim()) || "",
+  };
+}
+
+function spellHeading(spell) {
+  const name = spell.uc ? spell.name + " (UC)" : spell.name;
+  const meta = [spell.range, spell.targets].filter(Boolean).join(", ");
+  return meta ? name + " — " + meta : name;
+}
+
+function collectUsedArtefacts() {
+  const byName = new Map();
+  for (const b of state.battalions) {
+    for (const e of b.units) {
+      const artefact = resolveEntry(e, b).artefact;
+      if (artefact && artefact.name) byName.set(artefact.name, artefact);
+    }
+  }
+  return [...byName.values()].sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }));
+}
+
+function artefactDetails(artefact) {
+  const extra = (state.artefactText || {})[artefact.name] || {};
+  return {
+    name: artefact.name,
+    points: artefact.points || extra.points || "",
+    text: (extra.text && String(extra.text).trim()) || (artefact.text && String(artefact.text).trim()) || "",
+  };
+}
+
+function artefactHeading(artefact) {
+  return artefact.points ? artefact.name + " (" + artefact.points + " pts)" : artefact.name;
+}
+
+function artefactsBlockHtml() {
+  const artefacts = collectUsedArtefacts();
+  if (!artefacts.length) return "";
+  return "<section class=\"list-artefacts\"><h3>Artefacts</h3>" +
+    artefacts.map((raw) => {
+      const artefact = artefactDetails(raw);
+      return "<div class=\"rule-item\"><strong>" + esc(artefactHeading(artefact)) + "</strong>" +
+        (artefact.text
+          ? "<div>" + esc(artefact.text) + "</div>"
+          : "<div class=\"meta\">Text not loaded — see Core Rulebook or Mantic Companion.</div>") +
+        "</div>";
+    }).join("") +
+    "</section>";
+}
+
+function spellsBlockHtml() {
+  const spells = collectUsedSpells();
+  if (!spells.length) return "";
+  return "<section class=\"list-spells\"><h3>Spells</h3>" +
+    spells.map((raw) => {
+      const spell = spellDetails(raw);
+      return "<div class=\"rule-item\"><strong>" + esc(spellHeading(spell)) + "</strong>" +
+        (spell.text
+          ? "<div>" + esc(spell.text) + "</div>"
+          : "<div class=\"meta\">Text not loaded — see Core Rulebook or Mantic Companion.</div>") +
+        "</div>";
+    }).join("") +
+    "</section>";
+}
+
+function specialRulesBlockHtml() {
+  const rules = collectUsedSpecialRules();
+  if (!rules.length) return "";
+  return "<section class=\"list-special-rules\"><h3>Special Rules</h3>" +
+    rules.map((name) => {
+      const text = specialRuleText(name);
+      return "<div class=\"rule-item\"><strong>" + esc(name) + "</strong>" +
+        (text
+          ? "<div>" + esc(text) + "</div>"
+          : "<div class=\"meta\">Text not loaded — see Core Rulebook or Mantic Companion.</div>") +
+        "</div>";
+    }).join("") +
+    "</section>";
 }
 
 function armyPoints() {
@@ -324,7 +458,7 @@ function armyIssues() {
     for (const sid of e.spellIds || []) {
       spells[sid] = (spells[sid] || 0) + 1;
       const sp = spellById(sid);
-      if (sp && sp.unique && spells[sid] > 1) issues.push(sp.name + " is Unique [U].");
+      if (sp && sp.uc && spells[sid] > 1) issues.push(sp.name + " is UC — only one per army.");
     }
   }
   if (!state.battalions.some((b) => b.units.length)) issues.push("Add at least one unit.");
@@ -453,11 +587,12 @@ function openAddDialog(unit, existing) {
   const isCaster = (unit.traits || []).includes("Spellcaster");
   $("spell-fieldset").classList.toggle("hidden", !isCaster);
   $("spell-list").innerHTML = isCaster ? state.spells.map((s) => {
-    const used = uniqueTaken("spell", s.id, existing && existing.id) > 0;
+    const used = s.uc && uniqueTaken("spell", s.id, existing && existing.id) > 0;
     const checked = existing && (existing.spellIds || []).includes(s.id) ? " checked" : "";
     const disabled = used && !checked ? " disabled" : "";
+    const meta = [s.range, s.targets].filter(Boolean).join(", ");
     return "<label><input type=\"checkbox\" value=\"" + s.id + "\"" + checked + disabled + "> " +
-      s.name + " (" + s.level + ") — " + s.points + " pts</label>";
+      s.name + (s.uc ? " (UC)" : "") + (meta ? " — " + meta : "") + "</label>";
   }).join("") : "";
 
   $("add-warn").textContent = unit.sourceNote || "";
@@ -521,13 +656,18 @@ function renderBattalions() {
         const extras = [];
         r.options.forEach((o) => extras.push(o.name));
         if (r.artefact) extras.push(r.artefact.name);
-        r.spells.forEach((s) => extras.push(s.name + " (" + s.level + ")"));
+        r.spells.forEach((s) => extras.push(s.name));
         const wasCore = r.category === "core" && r.size.category !== "core";
         return "<div class=\"unit-row\" data-id=\"" + e.id + "\">" +
           "<div><strong>" + entryTitle(r) + "</strong> " +
           "<span class=\"cat-pill " + r.category + (wasCore ? " was-core" : "") + "\">" + catLabel(r.category) + "</span>" +
           "<div class=\"stats\">" + fmtProfile(r.unit, { ...r.size, att: r.att, sp: r.sp, me: r.me, sh: r.sh, ne: r.ne, de: r.de }) + "</div>" +
           (extras.length ? "<div class=\"meta\">" + extras.join(" · ") + "</div>" : "") +
+          (r.special.length ? "<div class=\"unit-rules\">" + r.special.map((name) => {
+            const text = specialRuleText(name);
+            return "<p><strong>" + esc(name) + ".</strong> " +
+              (text ? esc(text) : "Text not loaded — verify in Mantic Companion.") + "</p>";
+          }).join("") + "</div>" : "") +
           "</div><div><div class=\"meta\" style=\"text-align:right\">" + r.points + " pts</div>" +
           "<div class=\"actions\" style=\"margin-top:.25rem;justify-content:flex-end\">" +
           "<button type=\"button\" class=\"tiny\" data-edit=\"" + e.id + "\">Edit</button>" +
@@ -558,6 +698,12 @@ function renderBattalions() {
   wrap.querySelectorAll("[data-rm-bat]").forEach((btn) => {
     btn.addEventListener("click", () => removeBattalion(Number(btn.getAttribute("data-rm-bat"))));
   });
+  const rules = $("list-special-rules");
+  if (rules) rules.innerHTML = specialRulesBlockHtml();
+  const spells = $("list-spells");
+  if (spells) spells.innerHTML = spellsBlockHtml();
+  const artefacts = $("list-artefacts");
+  if (artefacts) artefacts.innerHTML = artefactsBlockHtml();
 }
 
 function renderSummary() {
@@ -589,6 +735,96 @@ function renderOrders() {
   $("orders-list").innerHTML = orders.length
     ? orders.map((o) => "<div class=\"order-item\"><strong>" + o.name + "</strong> <span class=\"meta\">" + o.target + "</span><div>" + o.text + "</div></div>").join("")
     : "<p class=\"empty-hint\">No command orders listed for this army.</p>";
+}
+
+function appendCommandOrdersText(lines) {
+  const orders = state.army.commandOrders || [];
+  if (!orders.length) return;
+  lines.push("Command Orders");
+  for (const o of orders) {
+    lines.push("  " + o.name + " " + o.target);
+    lines.push("  " + o.text);
+    lines.push("");
+  }
+  lines.push("");
+}
+
+function appendSpecialRulesText(lines) {
+  const rules = collectUsedSpecialRules();
+  if (!rules.length) return;
+  lines.push("Special Rules");
+  for (const name of rules) {
+    const text = specialRuleText(name);
+    lines.push("  " + name);
+    lines.push("  " + (text || "(text not loaded)"));
+    lines.push("");
+  }
+  lines.push("");
+}
+
+function appendArtefactsText(lines) {
+  const artefacts = collectUsedArtefacts();
+  if (!artefacts.length) return;
+  lines.push("Artefacts");
+  for (const raw of artefacts) {
+    const artefact = artefactDetails(raw);
+    lines.push("  " + artefactHeading(artefact));
+    lines.push("  " + (artefact.text || "(text not loaded)"));
+    lines.push("");
+  }
+  lines.push("");
+}
+
+function appendArtefactsHtml(html) {
+  const artefacts = collectUsedArtefacts();
+  if (!artefacts.length) return html;
+  html += "<h2 class=\"after-gap\">Artefacts</h2>";
+  for (const raw of artefacts) {
+    const artefact = artefactDetails(raw);
+    html += "<div class=\"print-rule\"><strong>" + esc(artefactHeading(artefact)) + "</strong><p>" +
+      (artefact.text ? esc(artefact.text) : "Text not loaded — verify in Mantic Companion.") +
+      "</p></div>";
+  }
+  return html;
+}
+
+function appendSpellsText(lines) {
+  const spells = collectUsedSpells();
+  if (!spells.length) return;
+  lines.push("Spells");
+  for (const raw of spells) {
+    const spell = spellDetails(raw);
+    lines.push("  " + spellHeading(spell));
+    lines.push("  " + (spell.text || "(text not loaded)"));
+    lines.push("");
+  }
+  lines.push("");
+}
+
+function appendSpellsHtml(html) {
+  const spells = collectUsedSpells();
+  if (!spells.length) return html;
+  html += "<h2 class=\"after-gap\">Spells</h2>";
+  for (const raw of spells) {
+    const spell = spellDetails(raw);
+    html += "<div class=\"print-rule\"><strong>" + esc(spellHeading(spell)) + "</strong><p>" +
+      (spell.text ? esc(spell.text) : "Text not loaded — verify in Mantic Companion.") +
+      "</p></div>";
+  }
+  return html;
+}
+
+function appendSpecialRulesHtml(html) {
+  const rules = collectUsedSpecialRules();
+  if (!rules.length) return html;
+  html += "<h2 class=\"after-gap\">Special Rules</h2>";
+  for (const name of rules) {
+    const text = specialRuleText(name);
+    html += "<div class=\"print-rule\"><strong>" + esc(name) + "</strong><p>" +
+      (text ? esc(text) : "Text not loaded — verify in Mantic Companion.") +
+      "</p></div>";
+  }
+  return html;
 }
 
 function renderAll() {
@@ -630,6 +866,13 @@ function commitPending() {
     showError(unit.name + " is Unique [U] — already in the list.");
     return false;
   }
+  for (const sid of entry.spellIds || []) {
+    const spell = spellById(sid);
+    if (spell && spell.uc && uniqueTaken("spell", sid, state.editingId) > 0) {
+      showError(spell.name + " is UC — only one per army.");
+      return false;
+    }
+  }
   if (state.editingId) {
     for (const b of state.battalions) {
       const idx = b.units.findIndex((e) => e.id === state.editingId);
@@ -661,7 +904,7 @@ function listAsText() {
       const r = resolveEntry(e, b);
       const extras = r.options.map((o) => o.name)
         .concat(r.artefact ? [r.artefact.name] : [])
-        .concat(r.spells.map((s) => s.name + "(" + s.level + ")"));
+        .concat(r.spells.map((s) => s.name));
       lines.push("  " + entryTitle(r) + " [" + catLabel(r.category) + "]  " +
         fmtProfile(r.unit, { ...r.size, att: r.att, sp: r.sp, me: r.me, sh: r.sh, ne: r.ne, de: r.de }) + "  " + r.points + " pts");
       if (extras.length) lines.push("    " + extras.join(", "));
@@ -672,6 +915,11 @@ function listAsText() {
   const issues = armyIssues().concat(state.battalions.flatMap((b, i) => battalionIssues(b, i).issues));
   lines.push(issues.length ? "Status: INVALID — " + issues.join(" ") : "Status: Valid");
   lines.push("Unofficial fan list — verify against Mantic Companion.");
+  lines.push("");
+  appendCommandOrdersText(lines);
+  appendSpecialRulesText(lines);
+  appendSpellsText(lines);
+  appendArtefactsText(lines);
   return lines.join("\n");
 }
 
@@ -691,7 +939,7 @@ function renderPrint() {
       const r = resolveEntry(e, b);
       const extras = r.options.map((o) => o.name)
         .concat(r.artefact ? [r.artefact.name] : [])
-        .concat(r.spells.map((s) => s.name + " (" + s.level + ")"));
+        .concat(r.spells.map((s) => s.name));
       html += "<tr><td><strong>" + entryTitle(r) + "</strong> <span class=\"fine\">" + catLabel(r.category) + " " + r.unit.typeLabel + "</span>";
       if (extras.length) html += "<div class=\"fine\">" + extras.join(" · ") + "</div>";
       if (r.special.length) html += "<div class=\"fine\">" + r.special.join(", ") + "</div>";
@@ -702,8 +950,13 @@ function renderPrint() {
   });
   if ((state.army.commandOrders || []).length) {
     html += "<h2>Command Orders</h2>";
-    html += state.army.commandOrders.map((o) => "<p><strong>" + o.name + "</strong> " + o.target + " — " + o.text + "</p>").join("");
+    html += state.army.commandOrders.map((o) =>
+      "<div class=\"print-rule\"><strong>" + esc(o.name) + "</strong> <span class=\"fine\">" + esc(o.target) + "</span><p>" + esc(o.text) + "</p></div>"
+    ).join("");
   }
+  html = appendSpecialRulesHtml(html);
+  html = appendSpellsHtml(html);
+  html = appendArtefactsHtml(html);
   html += "<p class=\"fine\">Unofficial fan tool. Verify against the Mantic Companion before play.</p>";
   $("print-sheet").innerHTML = html;
 }
@@ -727,7 +980,7 @@ function startFromFaction(factionId, restore) {
   const item = state.catalog.armies.find((a) => a.id === factionId);
   if (!item) return;
   showError("");
-  fetch("data/armies/" + item.file + "?v=10")
+  fetch("data/armies/" + item.file + "?v=11")
     .then((r) => {
       if (!r.ok) throw new Error("Could not load " + item.name);
       return r.json();
@@ -836,8 +1089,28 @@ function bindUi() {
   });
   $("btn-print").addEventListener("click", () => {
     renderPrint();
-    window.print();
+    const sheet = $("print-sheet").innerHTML;
+    const w = window.open("", "_blank");
+    if (!w) {
+      window.print();
+      return;
+    }
+    w.document.open();
+    w.document.write("<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>Army list</title><style>" +
+      "body{font:11pt Georgia,serif;color:#111;margin:0.6in;background:#fff}" +
+      "h1{font-size:16pt;margin:0 0 0.25rem}h2{font-size:13pt;margin:1rem 0 0.4rem}" +
+      "h2.after-gap{margin-top:2.4em}" +
+      "table{width:100%;border-collapse:collapse;margin:0 0 0.75rem}" +
+      "th,td{border-bottom:1px solid #ccc;text-align:left;vertical-align:top;padding:0.2rem 0.3rem}" +
+      "th{font-size:9pt;text-transform:uppercase}.pts{text-align:right}" +
+      ".fine{font-size:9pt;color:#333}.print-rule{margin:0 0 1.15em}" +
+      ".print-rule p{margin:0.2rem 0 0;font-size:10pt;color:#111}" +
+      "</style></head><body>" + sheet + "</body></html>");
+    w.document.close();
+    w.focus();
+    setTimeout(() => w.print(), 250);
   });
+  window.addEventListener("beforeprint", renderPrint);
   $("filter-row").addEventListener("click", (ev) => {
     const btn = ev.target.closest("[data-cat]");
     if (!btn) return;
@@ -886,13 +1159,19 @@ function bindUi() {
 function init() {
   bindUi();
   Promise.all([
-    fetch("data/catalog.json?v=10").then((r) => r.json()),
-    fetch("data/artefacts.json").then((r) => r.json()),
-    fetch("data/spells.json").then((r) => r.json()),
-  ]).then(([catalog, artefacts, spells]) => {
+    fetch("data/catalog.json?v=11").then((r) => r.json()),
+    fetch("data/artefacts.json?v=14").then((r) => r.json()),
+    fetch("data/spells.json?v=16").then((r) => r.json()),
+    fetch("data/special-rules-core.json?v=13").then((r) => r.json()),
+    fetch("data/spell-text.json?v=15").then((r) => r.json()),
+    fetch("data/artefact-text.json?v=15").then((r) => r.json()),
+  ]).then(([catalog, artefacts, spells, coreRules, spellText, artefactText]) => {
     state.catalog = catalog;
     state.artefacts = artefacts.artefacts || [];
     state.spells = spells.spells || [];
+    state.coreSpecialRules = coreRules.rules || {};
+    state.spellText = spellText.spells || {};
+    state.artefactText = artefactText.artefacts || {};
     $("faction-select").innerHTML = catalog.armies.map((a) =>
       "<option value=\"" + a.id + "\">" + a.name + "</option>"
     ).join("");

@@ -10,6 +10,30 @@
       "text": "Whenever the unit rolls to hit in Combat, it can re-roll one of the dice that failed to hit."
     },
     {
+      "id": "fire-oil",
+      "name": "Fire-Oil",
+      "points": 5,
+      "unique": true,
+      "restriction": null,
+      "text": "The unit gains both the Crushing Strength special rule (+1 vs. units with Regeneration) and the Piercing special rule (+1 vs. units with Regeneration)."
+    },
+    {
+      "id": "healing-brew",
+      "name": "Healing Brew",
+      "points": 5,
+      "unique": true,
+      "restriction": null,
+      "text": "Once per game, when given a Movement order, the unit may roll a single die. On a 1-3 it regains one point of damage it previously suffered. On a result of 4-6 it regains two points of damage it previously suffered."
+    },
+    {
+      "id": "lilianas-tear",
+      "name": "Liliana's Tear",
+      "points": 5,
+      "unique": true,
+      "restriction": null,
+      "text": "The unit is not affected by the Dread, Shattering, or Brutal special rules."
+    },
+    {
       "id": "ej-periscope",
       "name": "Ej Periscope",
       "points": 5,

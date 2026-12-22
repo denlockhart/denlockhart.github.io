@@ -1,0 +1,9 @@
+{
+  "name": "Interrogation Conclave",
+  "factionUrl": "https://wahapedia.ru/wh40k10ed/factions/space-marines/",
+  "filterValue": "DA",
+  "detachmentName": "Interrogation Conclave",
+  "anchorHash": "Interrogation-Conclave",
+  "outputSlug": "interrogation-conclave",
+  "faction": "Dark Angels"
+}

@@ -3,7 +3,9 @@
   "name": "Cathay",
   "source": "Warmaster Armies v2.26, Cathay army list",
   "sourceNote": "Profiles, min/max, special rules, and spells are from the Cathay selector in Warmaster Armies v2.26. Brigades of six are allowed when they include at least two Bannermen and no chariots, cavalry, or Terracotta Warriors. The Chariot mount has no rider restriction in the list, so it is allowed on the General, a Hero, and the Sorcerer. A Tiger may be ridden by the General or a Hero. A Qilin may be ridden only by a Sorcerer. One Sorcerer in the army may ride a Celestial Dragon, which adds +1 Command. The Sorcerer's Attacks are +0. One magic item per character and one magic standard per unit.",
-  "armyRules": ["structure-and-discipline"],
+  "armyRules": [
+    "structure-and-discipline"
+  ],
   "units": [
     {
       "id": "bannermen",
@@ -48,7 +50,9 @@
       "points": 50,
       "min": null,
       "max": null,
-      "rules": ["handguns"]
+      "rules": [
+        "handguns"
+      ]
     },
     {
       "id": "terracotta-warriors",
@@ -64,7 +68,9 @@
       "min": null,
       "max": 6,
       "brigade": "own-only",
-      "rules": ["terracotta-warriors"]
+      "rules": [
+        "terracotta-warriors"
+      ]
     },
     {
       "id": "maneaters",
@@ -124,7 +130,9 @@
       "points": 60,
       "min": null,
       "max": 3,
-      "rules": ["hu-cavalry"]
+      "rules": [
+        "hu-cavalry"
+      ]
     },
     {
       "id": "rocket-launcher",
@@ -139,7 +147,9 @@
       "points": 55,
       "min": null,
       "max": 1,
-      "rules": ["rocket-launcher"]
+      "rules": [
+        "rocket-launcher"
+      ]
     },
     {
       "id": "triple-bows",
@@ -154,7 +164,9 @@
       "points": 65,
       "min": null,
       "max": 1,
-      "rules": ["triple-bows"]
+      "rules": [
+        "triple-bows"
+      ]
     },
     {
       "id": "general",
@@ -170,7 +182,10 @@
       "min": 1,
       "max": 1,
       "fixed": true,
-      "mounts": ["chariot", "tiger"],
+      "mounts": [
+        "chariot",
+        "tiger"
+      ],
       "rules": []
     },
     {
@@ -186,7 +201,10 @@
       "points": 80,
       "min": null,
       "max": 2,
-      "mounts": ["chariot", "tiger"],
+      "mounts": [
+        "chariot",
+        "tiger"
+      ],
       "rules": []
     },
     {
@@ -202,7 +220,11 @@
       "points": 45,
       "min": null,
       "max": 1,
-      "mounts": ["chariot", "celestial-dragon", "qilin"],
+      "mounts": [
+        "chariot",
+        "celestial-dragon",
+        "qilin"
+      ],
       "rules": []
     }
   ],
@@ -215,7 +237,9 @@
       "points": 5,
       "min": null,
       "max": 1,
-      "rules": ["chariot"]
+      "rules": [
+        "chariot"
+      ]
     },
     {
       "id": "celestial-dragon",
@@ -226,7 +250,9 @@
       "min": null,
       "max": 1,
       "armyMax": 1,
-      "rules": ["celestial-dragon"]
+      "rules": [
+        "celestial-dragon"
+      ]
     },
     {
       "id": "tiger",
@@ -236,7 +262,9 @@
       "points": 20,
       "min": null,
       "max": 1,
-      "rules": ["tiger"]
+      "rules": [
+        "tiger"
+      ]
     },
     {
       "id": "qilin",
@@ -246,7 +274,9 @@
       "points": 15,
       "min": null,
       "max": 1,
-      "rules": ["qilin"]
+      "rules": [
+        "qilin"
+      ]
     }
   ],
   "specialRules": [
@@ -307,28 +337,28 @@
       "name": "Glory of Cathay",
       "cast": "4+",
       "range": "30cm",
-      "text": "Channelling powerful lores, the sorcerer gifts remarkable accuracy and reloading dexterity to the empire's defenders. Their opponents are thereby subjected to ferocious shooting. This spell can be cast upon a friendly unit of unengaged missile-armed infantry or chariots within range. The Sorcerer does not need to be able to see the friendly unit or their intended target. When the spell is cast on a unit, it can shoot twice that turn instead of once. If it has already shot that turn it can therefore shoot again immediately. If it has yet to shoot it can shoot twice. When a unit shoots twice due to Glory of Cathay, the second shot is always at a -1 penalty and will therefore hit on a 5+."
+      "text": "One unengaged friendly missile infantry or chariot unit. No line of sight is needed. It shoots twice this turn. The second shot is at -1, so it hits on a 5+."
     },
     {
       "id": "lion-dogs-attack",
       "name": "Lion Dogs Attack",
       "cast": "4+",
       "range": "30cm",
-      "text": "Complex astromancy allows the sorcerer to surround enemies with bright and disorientating illusions in the form of terrible beasts. This spell can be cast on any enemy unit within range, whether or not the Sorcerer can see it. The spell takes effect until the end of the opposing player's next turn. Whilst the spell lasts the unit cannot charge, and if engaged in combat it will not pursue or advance. Even units that are otherwise obliged to charge, pursue, or advance will not do so if affected by this spell."
+      "text": "One enemy unit. No line of sight is needed. Until the end of the enemy's next turn it cannot charge, pursue, or advance, even if it normally must."
     },
     {
       "id": "ferocity-of-tigers",
       "name": "Ferocity of Tigers",
       "cast": "5+",
       "range": "30cm",
-      "text": "Opening a portal to the past, the sorcerer imbues Cathay's troops with the spirit and stoicism of their ancestors. Filled with an overwhelming resolve to protect the emperor, they surge forward to slay his foes. This spell can be cast on a friendly unit engaged in combat, whether or not the Sorcerer can see the target. The spell lasts for the duration of the following combat phase. Every stand in the unit adds +1 to its Attacks. The unit also becomes immune to terror."
+      "text": "One friendly unit in combat. No line of sight is needed. During the next Combat phase every stand gets +1 Attack, and the unit is immune to terror."
     },
     {
       "id": "tranquility-of-heaven",
       "name": "Tranquility of Heaven",
       "cast": "5+",
       "range": "15cm",
-      "text": "Bestilling the sound and fury of battle, the sorcerer magically deadens the fears of wavering soldiers, thus allowing the commands of their officers to be faithfully obeyed. All friendly units within 15cm of the Sorcerer count as immune to terror until the end of the enemy player's next turn."
+      "text": "Friendly units within 15cm are immune to terror until the end of the enemy's next turn."
     }
   ]
 }

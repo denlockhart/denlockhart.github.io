@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Odds — Mass Combat</title>
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <header>
+    <p class="eyebrow"><a href="/">denlockhart.com</a></p>
+    <h1>Odds</h1>
+    <p class="subtitle">Mass combat hit calculator — d20 vs Armour Class</p>
+  </header>
+
+  <main>
+    <section class="panel rules-panel">
+      <h2>Core rule</h2>
+      <p class="rules-text">
+        Roll <strong>d20</strong>. <strong>Hit</strong> when the roll is <strong>equal to or higher than</strong> the target’s
+        <strong>Armour Class (AC)</strong>.
+      </p>
+    </section>
+
+    <div class="grid-two">
+      <section class="panel">
+        <h2>Attacker</h2>
+        <label>
+          Unit type
+          <select id="attacker-preset">
+            <option value="custom">Custom</option>
+            <option value="line-infantry">Line infantry (1 stand)</option>
+            <option value="heavy-infantry">Heavy infantry (1 stand)</option>
+            <option value="elite-infantry">Elite infantry (1 stand)</option>
+            <option value="cavalry">Cavalry (2 stands)</option>
+            <option value="artillery-battery">Artillery battery (1 stand)</option>
+          </select>
+        </label>
+        <label>
+          Stands firing
+          <input id="stands" type="number" min="1" max="999" value="1" inputmode="numeric">
+        </label>
+        <label>
+          Attacks per stand
+          <input id="attacks-per-stand" type="number" min="1" max="99" value="1" inputmode="numeric">
+        </label>
+      </section>
+
+      <section class="panel">
+        <h2>Defender</h2>
+        <label>
+          Unit type
+          <select id="defender-preset">
+            <option value="custom">Custom AC</option>
+            <option value="12">Light infantry (AC 12)</option>
+            <option value="13" selected>Heavy infantry (AC 13)</option>
+            <option value="14">Medium vehicle / fortification (AC 14)</option>
+            <option value="15">Heavy vehicle (AC 15)</option>
+            <option value="18">Super-heavy (AC 18)</option>
+          </select>
+        </label>
+        <label>
+          Armour Class
+          <input id="target-ac" type="number" min="1" max="30" value="13" inputmode="numeric">
+        </label>
+        <label>
+          Target stands
+          <input id="target-stands" type="number" min="1" max="999" value="1" inputmode="numeric">
+        </label>
+      </section>
+    </div>
+
+    <section class="panel results-panel" aria-live="polite">
+      <h2>Odds</h2>
+      <div class="stat-grid">
+        <div class="stat">
+          <span class="stat-label">Hit on</span>
+          <span class="stat-value" id="need-roll">13+</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Per attack</span>
+          <span class="stat-value" id="hit-pct">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Expected hits</span>
+          <span class="stat-value" id="expected-hits">—</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Total attacks</span>
+          <span class="stat-value" id="total-attacks">1</span>
+        </div>
+      </div>
+      <p class="verdict" id="verdict"></p>
+      <div class="distribution" id="distribution"></div>
+    </section>
+
+    <section class="panel roller-panel">
+      <h2>Resolve volley</h2>
+      <div class="actions">
+        <button type="button" class="primary" id="btn-roll">Roll d20s</button>
+        <button type="button" id="btn-clear">Clear</button>
+      </div>
+      <p class="roll-summary" id="roll-summary">No rolls yet.</p>
+      <ul class="roll-list" id="roll-list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="/">Back to projects</a></p>
+  </footer>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>

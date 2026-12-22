@@ -3,7 +3,9 @@
   "name": "Lizardmen",
   "source": "Warmaster Armies v2.26, Lizardmen army list",
   "sourceNote": "Profiles, min/max, special rules, and spells are from the Lizardmen selector in Warmaster Armies v2.26. Born in Jungle applies to the whole army. A Salamander is an extra stand added to a Skink unit, not a separate troop. Only the Slann Mage may ride a Stegadon. Only a Saurus Hero may ride a Carnosaur. The Slann casts spells and may take one General or Wizard magic item. One magic item per character and one magic standard per unit.",
-  "armyRules": ["born-in-jungle"],
+  "armyRules": [
+    "born-in-jungle"
+  ],
   "units": [
     {
       "id": "skinks",
@@ -18,14 +20,18 @@
       "points": 35,
       "min": 2,
       "max": null,
-      "rules": ["skinks"],
+      "rules": [
+        "skinks"
+      ],
       "bonuses": [
         {
           "id": "salamander",
           "name": "Salamander",
           "points": 20,
           "max": 2,
-          "rules": ["salamander"]
+          "rules": [
+            "salamander"
+          ]
         }
       ]
     },
@@ -42,7 +48,9 @@
       "points": 80,
       "min": 2,
       "max": null,
-      "rules": ["reptilian"]
+      "rules": [
+        "reptilian"
+      ]
     },
     {
       "id": "temple-guard",
@@ -57,7 +65,9 @@
       "points": 110,
       "min": null,
       "max": 1,
-      "rules": ["reptilian"]
+      "rules": [
+        "reptilian"
+      ]
     },
     {
       "id": "kroxigor",
@@ -72,7 +82,9 @@
       "points": 135,
       "min": null,
       "max": 2,
-      "rules": ["reptilian"]
+      "rules": [
+        "reptilian"
+      ]
     },
     {
       "id": "cold-one-riders",
@@ -87,7 +99,9 @@
       "points": 140,
       "min": null,
       "max": 2,
-      "rules": ["reptilian"]
+      "rules": [
+        "reptilian"
+      ]
     },
     {
       "id": "terradons",
@@ -102,7 +116,9 @@
       "points": 85,
       "min": null,
       "max": 1,
-      "rules": ["terradons"]
+      "rules": [
+        "terradons"
+      ]
     },
     {
       "id": "stegadon",
@@ -117,7 +133,9 @@
       "points": 225,
       "min": null,
       "max": 1,
-      "rules": ["stegadon"]
+      "rules": [
+        "stegadon"
+      ]
     },
     {
       "id": "slann-mage",
@@ -134,9 +152,16 @@
       "max": 1,
       "fixed": true,
       "castsSpells": true,
-      "itemBearers": ["general", "wizard"],
-      "mounts": ["stegadon-mount"],
-      "rules": ["slann-mage"]
+      "itemBearers": [
+        "general",
+        "wizard"
+      ],
+      "mounts": [
+        "stegadon-mount"
+      ],
+      "rules": [
+        "slann-mage"
+      ]
     },
     {
       "id": "saurus-hero",
@@ -151,7 +176,9 @@
       "points": 45,
       "min": null,
       "max": 1,
-      "mounts": ["carnosaur"],
+      "mounts": [
+        "carnosaur"
+      ],
       "rules": []
     },
     {
@@ -194,7 +221,9 @@
       "points": 90,
       "min": null,
       "max": 1,
-      "rules": ["stegadon-mount"]
+      "rules": [
+        "stegadon-mount"
+      ]
     },
     {
       "id": "carnosaur",
@@ -204,7 +233,9 @@
       "points": 65,
       "min": null,
       "max": 1,
-      "rules": ["carnosaur"]
+      "rules": [
+        "carnosaur"
+      ]
     }
   ],
   "specialRules": [
@@ -260,28 +291,28 @@
       "name": "Gaze of Sotek",
       "cast": "5+",
       "range": "30cm",
-      "text": "Burning jade-coloured rays leap from the Wizard's lidded eyes, enshrouding and choking his enemies in writhing coils of magic. This spell can be cast on an enemy unit. The Wizard must be able to see his target. The spell cannot be directed at a unit engaged in combat. The Gaze of Sotek is treated like three ordinary shooting attacks except that armour has no effect: all targets count as having no armour. A unit can be driven back by the Gaze of Sotek as with ordinary shooting."
+      "text": "One enemy unit the caster can see, and not in combat. Three shooting attacks. Armour does not save. The unit can be driven back."
     },
     {
       "id": "mazdamundis-revenge",
       "name": "Mazdamundi's Revenge",
       "cast": "4+",
       "range": "60cm",
-      "text": "The Wizard's foes' bowels melt with dread, or possibly something much worse, hindering their movement as if hobbled. This spell can be cast on any enemy unit within range, whether or not the Wizard can see it. The spell lasts until the end of the opposing player's next turn. Whilst the spell lasts the unit cannot charge, and if engaged in combat it will not pursue or advance. Even units that are otherwise obliged to charge, pursue, or advance will not do so."
+      "text": "One enemy unit. No line of sight is needed. Until the end of the enemy's next turn it cannot charge, pursue, or advance, even if it normally must."
     },
     {
       "id": "wings-of-the-jungle",
       "name": "Wings of the Jungle",
       "cast": "5+",
       "range": "N/A",
-      "text": "An eerie aura surrounds the Wizard and his companions, lifting them into the air and transporting them from one place to another. The spell can be cast on any unengaged friendly unit that the Wizard has joined. The spell affects only a single unit, never a brigade, and no supporting charge is possible. The unit can be moved just as if it had received an order in the Command phase. The Wizard moves together with the unit and remains joined with it. Other character stands that have joined the unit do not move with it: they remain where they are."
+      "text": "One unengaged friendly unit the Wizard has joined. It is not a brigade order, and there is no supporting charge. Move it as if it had an order. The Wizard moves with it. Other joined characters stay where they are."
     },
     {
       "id": "shield-of-the-old-ones",
       "name": "Shield of the Old Ones",
       "cast": "5+",
       "range": "30cm",
-      "text": "The enemy's blows are magically turned aside by the power of the Old Ones. This spell can be cast upon a friendly unit that is engaged in combat and within range. The Wizard does not have to be able to see the target. The effect lasts for the duration of the following Combat phase. The unit's armour value counts as one better, up to a maximum of 4+. Armour 0 counts as 6+, 6+ as 5+, and 5+ as 4+. If the unit's armour value is already 4+, or another bonus brings it to 4+, this spell has no effect."
+      "text": "One friendly unit in combat. No line of sight is needed. During the next Combat phase its armour improves by one step, to a maximum of 4+. Armour 0 becomes 6+, 6+ becomes 5+, and 5+ becomes 4+. No effect if it is already 4+."
     }
   ]
 }

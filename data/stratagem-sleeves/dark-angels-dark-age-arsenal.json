@@ -1,0 +1,9 @@
+{
+  "name": "Dark Age Arsenal",
+  "factionUrl": "https://wahapedia.ru/wh40k10ed/factions/space-marines/",
+  "filterValue": "DA",
+  "detachmentName": "Dark Age Arsenal",
+  "anchorHash": "Dark-Age-Arsenal",
+  "outputSlug": "dark-age-arsenal",
+  "faction": "Dark Angels"
+}

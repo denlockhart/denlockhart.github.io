@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>40K Stratagem Sleeves — denlockhart.com</title>
+  <meta name="description" content="Build MTG sleeve-sized Warhammer 40,000 stratagem print sheets from a local PDF or images.">
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+  <header>
+    <p class="eyebrow"><a href="/">denlockhart.com</a></p>
+    <h1>Stratagem Sleeves</h1>
+    <p>Choose a PDF or images on your computer, then build a letter-size print sheet — 2.5″ × 3.5″ per card.</p>
+  </header>
+
+  <main>
+    <div id="status-banner" class="status-banner hidden" role="status"></div>
+
+    <section class="panel panel-primary" aria-labelledby="quick-heading">
+      <h2 id="quick-heading">Build from your files</h2>
+      <p class="hint">One stratagem per PDF page, or one PNG/JPG per stratagem. Files stay on your device — nothing is uploaded.</p>
+
+      <label class="drop-zone" id="drop-zone">
+        <input type="file" id="quick-files" accept=".pdf,.png,.jpg,.jpeg,image/png,image/jpeg,application/pdf" multiple hidden>
+        <span class="drop-icon" aria-hidden="true">📄</span>
+        <span class="drop-label">Choose PDF or images</span>
+        <span class="drop-sub">or drag and drop here</span>
+      </label>
+
+      <p class="hint file-summary hidden" id="file-summary"></p>
+
+      <div class="actions">
+        <button type="button" class="primary" id="btn-quick" disabled>Build print PDF</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="print-heading">
+      <h2 id="print-heading">Print settings</h2>
+      <ul class="print-tips">
+        <li>Paper: US Letter</li>
+        <li>Scale: 100% / Actual size (not “Fit to page”)</li>
+        <li>Enable background graphics</li>
+        <li>Cut along the gaps between cards, then sleeve</li>
+      </ul>
+    </section>
+
+    <details class="panel details-panel">
+      <summary>Tyranids detachments (pre-made)</summary>
+      <p class="hint">Already captured from Wahapedia — no file needed.</p>
+      <div class="form-grid">
+        <label>
+          Faction
+          <select id="faction-select">
+            <option value="">All factions</option>
+          </select>
+        </label>
+        <label>
+          Detachment
+          <select id="preset-select">
+            <option value="">Choose a detachment…</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint" id="preset-meta"></p>
+      <div class="actions">
+        <button type="button" id="btn-generate" disabled>Build &amp; Download PDF</button>
+      </div>
+    </details>
+  </main>
+
+  <footer>
+    <p>Not affiliated with Games Workshop</p>
+  </footer>
+
+  <script type="module" src="app.js?v=3"></script>
+</body>
+</html>

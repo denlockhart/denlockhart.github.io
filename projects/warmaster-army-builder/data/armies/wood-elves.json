@@ -3,7 +3,9 @@
   "name": "Wood Elves",
   "source": "Warmaster Armies v2.26, Wood Elf army list",
   "sourceNote": "Profiles, min/max, special rules, and spells are from the Wood Elf selector in Warmaster Armies v2.26. Wood Elf infantry ignore the usual command penalty in woodland. A Wardancer stand is added to a Glade Guard or Eternal Guard unit and is not fielded alone. A Giant Stag, Warhawk, or Forest Dragon may be ridden by the General, a Noble, or a Spellweaver. A Unicorn is for a Spellweaver only, and the army includes only one. The Treeman Ancient is once per army, can cast Tree Singing, and cannot take magic items. A Branchwraith can cast Tree Singing and cannot take magic items. One magic item per character and one magic standard per unit.",
-  "armyRules": ["woodland-folk"],
+  "armyRules": [
+    "woodland-folk"
+  ],
   "units": [
     {
       "id": "glade-guard",
@@ -18,14 +20,18 @@
       "points": 65,
       "min": 2,
       "max": 4,
-      "rules": ["glade-guard"],
+      "rules": [
+        "glade-guard"
+      ],
       "bonuses": [
         {
           "id": "wardancers",
           "name": "Wardancers",
           "points": 25,
           "max": 4,
-          "rules": ["wardancers"]
+          "rules": [
+            "wardancers"
+          ]
         }
       ]
     },
@@ -49,7 +55,9 @@
           "name": "Wardancers",
           "points": 25,
           "max": 4,
-          "rules": ["wardancers"]
+          "rules": [
+            "wardancers"
+          ]
         }
       ]
     },
@@ -66,7 +74,9 @@
       "points": 60,
       "min": null,
       "max": 1,
-      "rules": ["waywatchers"]
+      "rules": [
+        "waywatchers"
+      ]
     },
     {
       "id": "dryads",
@@ -81,7 +91,9 @@
       "points": 60,
       "min": 1,
       "max": null,
-      "rules": ["forest-spirits"]
+      "rules": [
+        "forest-spirits"
+      ]
     },
     {
       "id": "treekin",
@@ -96,7 +108,9 @@
       "points": 110,
       "min": null,
       "max": 2,
-      "rules": ["forest-spirits"]
+      "rules": [
+        "forest-spirits"
+      ]
     },
     {
       "id": "glade-riders",
@@ -126,7 +140,10 @@
       "points": 110,
       "min": null,
       "max": 2,
-      "rules": ["forest-spirits", "wild-riders"]
+      "rules": [
+        "forest-spirits",
+        "wild-riders"
+      ]
     },
     {
       "id": "warhawk-riders",
@@ -141,7 +158,9 @@
       "points": 85,
       "min": null,
       "max": 1,
-      "rules": ["warhawk-riders"]
+      "rules": [
+        "warhawk-riders"
+      ]
     },
     {
       "id": "treeman",
@@ -156,7 +175,10 @@
       "points": 130,
       "min": null,
       "max": 1,
-      "rules": ["forest-spirits", "treeman"]
+      "rules": [
+        "forest-spirits",
+        "treeman"
+      ]
     },
     {
       "id": "general",
@@ -172,7 +194,11 @@
       "min": 1,
       "max": 1,
       "fixed": true,
-      "mounts": ["giant-stag", "warhawk", "forest-dragon"],
+      "mounts": [
+        "giant-stag",
+        "warhawk",
+        "forest-dragon"
+      ],
       "rules": []
     },
     {
@@ -188,7 +214,11 @@
       "points": 80,
       "min": null,
       "max": 1,
-      "mounts": ["giant-stag", "warhawk", "forest-dragon"],
+      "mounts": [
+        "giant-stag",
+        "warhawk",
+        "forest-dragon"
+      ],
       "rules": []
     },
     {
@@ -206,7 +236,9 @@
       "max": 1,
       "armyMax": 1,
       "noMagic": true,
-      "rules": ["treeman-ancient"]
+      "rules": [
+        "treeman-ancient"
+      ]
     },
     {
       "id": "branchwraith",
@@ -222,7 +254,9 @@
       "min": null,
       "max": 1,
       "noMagic": true,
-      "rules": ["branchwraith"]
+      "rules": [
+        "branchwraith"
+      ]
     },
     {
       "id": "spellweaver",
@@ -237,7 +271,12 @@
       "points": 80,
       "min": null,
       "max": 1,
-      "mounts": ["giant-stag", "unicorn", "warhawk", "forest-dragon"],
+      "mounts": [
+        "giant-stag",
+        "unicorn",
+        "warhawk",
+        "forest-dragon"
+      ],
       "rules": []
     }
   ],
@@ -250,7 +289,9 @@
       "points": 10,
       "min": null,
       "max": 1,
-      "rules": ["giant-stag"]
+      "rules": [
+        "giant-stag"
+      ]
     },
     {
       "id": "unicorn",
@@ -261,7 +302,9 @@
       "min": null,
       "max": 1,
       "armyMax": 1,
-      "rules": ["unicorn"]
+      "rules": [
+        "unicorn"
+      ]
     },
     {
       "id": "warhawk",
@@ -271,7 +314,9 @@
       "points": 15,
       "min": null,
       "max": 1,
-      "rules": ["warhawk"]
+      "rules": [
+        "warhawk"
+      ]
     },
     {
       "id": "forest-dragon",
@@ -281,7 +326,9 @@
       "points": 100,
       "min": null,
       "max": 1,
-      "rules": ["forest-dragon"]
+      "rules": [
+        "forest-dragon"
+      ]
     }
   ],
   "specialRules": [
@@ -362,28 +409,28 @@
       "name": "Tree Singing",
       "cast": "5+",
       "range": "30cm",
-      "text": "The Spellweaver calls forth a mass of tangling branches to surround their troops, protecting them from harm. This spell may be cast upon a single unengaged friendly Infantry unit within range, whether or not the caster can see it. The spell lasts until the start of the caster's next turn, or until the target unit moves in any way. The target Infantry unit counts as defended, even if it is in open terrain."
+      "text": "One unengaged friendly infantry unit. No line of sight is needed. Until your next turn, or until the unit moves, it counts as defended."
     },
     {
       "id": "twilight-host",
       "name": "Twilight Host",
       "cast": "4+",
       "range": "30cm",
-      "text": "The Spellweaver shrouds a friendly unit in nightmarish shadows, filling the enemy with fear. This spell can be cast on a friendly unit within range, whether or not the Spellweaver can see it. The unit counts as causing terror for the duration of the Combat phase."
+      "text": "One friendly unit. No line of sight is needed. It causes terror during the Combat phase."
     },
     {
       "id": "call-of-the-hunt",
       "name": "Call of the Hunt",
       "cast": "5+",
       "range": "30cm",
-      "text": "The Spellweaver's voice sings out across the battlefield, directing troops above the tumult of combat with the magical Call of the Hunt. The spell can be cast on any unengaged friendly unit within range, whether or not the Spellweaver can see it. The spell affects only a single unit, never a brigade, and no supporting charge is possible. The target unit must make a charge move into base contact with the nearest visible enemy unit in the same way as when charging, so all normal charge rules apply. A unit moved by means of the spell cannot be affected by stand and shoot attacks until the end of the shooting phase. Character stands that have joined the affected unit will not move with it. They remain where they are."
+      "text": "One unengaged friendly unit. No line of sight is needed. It is not a brigade order, and there is no supporting charge. It must charge the nearest visible enemy, using the normal charge rules. It cannot be shot at with stand and shoot this phase. Joined characters stay where they are."
     },
     {
       "id": "fury-of-the-forest",
       "name": "Fury of the Forest",
       "cast": "6+",
       "range": "60cm",
-      "text": "The Spellweaver awakens the fury of the forest to purge the enemy from their soil. The spell can be cast upon any terrain piece in range that is designated as woods. All enemy units within 10cm of the chosen wooded terrain piece take 3 shooting attacks worked out in the normal way. Affected units get no armour save if at least one of their stands is completely within the chosen terrain. Unengaged units are not driven back by this spell, because the assault comes from the ground beneath their feet. Engaged units carry over any hits scored into the first round of combat. Any hits scored count as having been struck in the combat itself."
+      "text": "One wood within 60cm. Every enemy unit within 10cm takes 3 shooting attacks. A unit with a stand wholly in that wood gets no armour save. No drive back. Hits on engaged units carry into the first combat round."
     }
   ]
 }

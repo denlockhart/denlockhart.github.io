@@ -236,11 +236,8 @@ function troopTitle(entry) {
   return unitById(entry.unitId)?.name || "Unit";
 }
 
-function armyHasCaster() {
-  return state.list.characters.some((entry) => {
-    const unit = unitById(entry.unitId);
-    return unit?.castsSpells || unit?.type === "Wizard" || bonusesFor(entry).some((bonus) => bonus.castsSpells);
-  });
+function armyHasSpells() {
+  return (state.army?.spells || []).length > 0;
 }
 
 function usedRuleIds() {
@@ -522,7 +519,7 @@ function renderMagicItems() {
 }
 function renderSpells() {
   const host = $("list-spells");
-  if (!armyHasCaster()) {
+  if (!armyHasSpells()) {
     host.innerHTML = "";
     return;
   }
@@ -812,7 +809,7 @@ function listAsText() {
       lines.push(`${found.label}: ${found.description}`);
     }
   }
-  if (armyHasCaster()) {
+  if (armyHasSpells()) {
     lines.push("", "Spells");
     for (const spell of state.army.spells) {
       lines.push(`${spell.name} (${spell.cast}, ${spell.range})`);
@@ -875,7 +872,7 @@ function renderPrint() {
   const rules = usedRuleIds().map(ruleById).filter(Boolean).map((rule) =>
     `<article class="print-rule"><strong>${esc(rule.name)}</strong><p>${esc(rule.text)}</p></article>`
   ).join("");
-  const spells = armyHasCaster()
+  const spells = armyHasSpells()
     ? state.army.spells.map((spell) =>
       `<article class="print-rule"><strong>${esc(spell.name)} — ${esc(spell.cast)} · ${esc(spell.range)}</strong><p>${esc(spell.text)}</p></article>`
     ).join("")

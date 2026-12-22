@@ -1,0 +1,46 @@
+{
+  "detachmentName": "Lion’s Blade Task Force",
+  "outputSlug": "lions-blade-task-force",
+  "factionUrl": "https://wahapedia.ru/wh40k10ed/factions/space-marines/",
+  "filterValue": "DA",
+  "anchorHash": "Lion-s-Blade-Task-Force",
+  "capturedAt": "2026-06-27T14:18:31.276Z",
+  "cards": [
+    {
+      "name": "OVERPOWERING EXACTION",
+      "file": "overpowering-exaction.png",
+      "namePx": 42,
+      "bodyPx": 30
+    },
+    {
+      "name": "ARMOUR OF CONTEMPT",
+      "file": "armour-of-contempt.png",
+      "namePx": 42,
+      "bodyPx": 32
+    },
+    {
+      "name": "STRENGTH IN UNITY",
+      "file": "strength-in-unity.png",
+      "namePx": 42,
+      "bodyPx": 24
+    },
+    {
+      "name": "KNIGHTS OF IRON",
+      "file": "knights-of-iron.png",
+      "namePx": 42,
+      "bodyPx": 32
+    },
+    {
+      "name": "ILLUMINATING FIRE",
+      "file": "illuminating-fire.png",
+      "namePx": 42,
+      "bodyPx": 29
+    },
+    {
+      "name": "INESCAPABLE WRATH",
+      "file": "inescapable-wrath.png",
+      "namePx": 42,
+      "bodyPx": 28
+    }
+  ]
+}

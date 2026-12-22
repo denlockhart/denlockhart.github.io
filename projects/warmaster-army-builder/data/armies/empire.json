@@ -24,7 +24,9 @@
           "id": "skirmishers",
           "name": "Skirmishers",
           "points": 20,
-          "rules": ["skirmishers"]
+          "rules": [
+            "skirmishers"
+          ]
         }
       ]
     },
@@ -47,7 +49,9 @@
           "id": "skirmishers",
           "name": "Skirmishers",
           "points": 20,
-          "rules": ["skirmishers"]
+          "rules": [
+            "skirmishers"
+          ]
         }
       ]
     },
@@ -64,13 +68,17 @@
       "points": 65,
       "min": null,
       "max": 3,
-      "rules": ["handgunners"],
+      "rules": [
+        "handgunners"
+      ],
       "bonuses": [
         {
           "id": "skirmishers",
           "name": "Skirmishers",
           "points": 20,
-          "rules": ["skirmishers"]
+          "rules": [
+            "skirmishers"
+          ]
         }
       ]
     },
@@ -87,7 +95,9 @@
       "points": 70,
       "min": null,
       "max": 1,
-      "rules": ["flagellants"]
+      "rules": [
+        "flagellants"
+      ]
     },
     {
       "id": "knights",
@@ -117,7 +127,9 @@
       "points": 95,
       "min": null,
       "max": 4,
-      "rules": ["pistoliers"]
+      "rules": [
+        "pistoliers"
+      ]
     },
     {
       "id": "helblaster",
@@ -132,7 +144,9 @@
       "points": 50,
       "min": null,
       "max": 1,
-      "rules": ["helblaster"]
+      "rules": [
+        "helblaster"
+      ]
     },
     {
       "id": "cannon",
@@ -163,7 +177,9 @@
       "min": null,
       "max": 1,
       "brigade": "never",
-      "rules": ["steam-tank"]
+      "rules": [
+        "steam-tank"
+      ]
     },
     {
       "id": "general",
@@ -179,7 +195,9 @@
       "min": 1,
       "max": 1,
       "fixed": true,
-      "mounts": ["griffon"],
+      "mounts": [
+        "griffon"
+      ],
       "rules": []
     },
     {
@@ -195,7 +213,9 @@
       "points": 80,
       "min": null,
       "max": 2,
-      "mounts": ["griffon"],
+      "mounts": [
+        "griffon"
+      ],
       "rules": []
     },
     {
@@ -211,7 +231,10 @@
       "points": 45,
       "min": null,
       "max": 1,
-      "mounts": ["griffon", "war-altar"],
+      "mounts": [
+        "griffon",
+        "war-altar"
+      ],
       "rules": []
     }
   ],
@@ -224,7 +247,9 @@
       "points": 80,
       "min": null,
       "max": 1,
-      "rules": ["griffon"]
+      "rules": [
+        "griffon"
+      ]
     },
     {
       "id": "war-altar",
@@ -236,7 +261,9 @@
       "max": 1,
       "armyMax": 1,
       "requiresUnit": "flagellants",
-      "rules": ["war-altar"]
+      "rules": [
+        "war-altar"
+      ]
     }
   ],
   "specialRules": [
@@ -287,28 +314,28 @@
       "name": "Ball of Flame",
       "cast": "5+",
       "range": "30cm",
-      "text": "A ball of flame shoots from the Wizard's outstretched arm, burning all in its path. Draw an imaginary line 30cm long from the Wizard's stand in any direction. The line passes through any intervening units but not beyond terrain that would normally stop a missile shot, for example over the crest of a hill, more than 2cm of woodland, and so forth. Each unit under the line takes three shooting attacks worked out in the usual way. The spell can affect several units and will affect all units that fall beneath the line, including your own. Unengaged units can be driven back by a Ball of Flame as with ordinary shooting, even including friends. Engaged units cannot be driven back by the Ball of Flame but carry over any hits scored into the first round of combat. Any hits scored count as having been struck in the combat itself."
+      "text": "A 30cm line from the caster. It stops at terrain that blocks shooting. Each unit under the line, friend or foe, takes 3 shooting attacks. Unengaged units can be driven back. Hits on engaged units carry into the first combat round."
     },
     {
       "id": "voice-of-command",
       "name": "Voice of Command",
       "cast": "5+",
       "range": "30cm",
-      "text": "The Wizard's voice booms out across the battlefield, directing troops above the tumult of combat with the magical Voice of Command. The spell can be cast on any unengaged friendly unit within range, whether or not the Wizard can see it. The spell affects only a single unit, never a brigade, and there is no supporting charge possible. The unit can be moved just as if it had received an order in the Command phase. Character stands that have joined the unit will not move with it: they remain where they are."
+      "text": "One unengaged friendly unit. No line of sight is needed. It is not a brigade order, and there is no supporting charge. Move it as if it had an order. Joined characters stay where they are."
     },
     {
       "id": "weird-enchantment",
       "name": "Weird Enchantment",
       "cast": "4+",
       "range": "30cm",
-      "text": "A weird enchantment forms around the target unit and engulfs it in strange lights, scary nightmares, and disorientating effects. This spell can be cast on any enemy unit within range, whether or not the Wizard can see it. The spell lasts until the end of the opposing player's following turn. The unit moves at half pace in all situations, even when charging. The unit counts all enemies as terrifying, a -1 Attack penalty, even when it is otherwise immune to terror. If the unit would normally cause terror then it ceases to do so and counts all enemies as terrifying just like everyone else. If the target is Undead or a Daemon it will not count enemies as terrifying, although all other penalties apply. Undead and Daemons are hard to spook."
+      "text": "One enemy unit. No line of sight is needed. Until the end of the enemy's next turn it moves at half pace, even when charging. It treats all enemies as terrifying and stops causing terror. Undead and Daemons do not count enemies as terrifying, but they still move at half pace."
     },
     {
       "id": "teleport",
       "name": "Teleport",
       "cast": "2+",
       "range": "Anywhere",
-      "text": "With a swirl of his cloak, a crack of thunder, and just a hint of maniacal laughter, the Wizard vanishes to reappear anywhere on the battlefield. The Wizard is moved to a new position anywhere on the table. He can leave or join a unit if he wishes, enabling a Wizard to move into or out of combat, for example. Once the Wizard has moved he can cast a second spell, but this must be a different spell and not a further Teleport. Roll to cast the second spell as normal. A Wizard that Teleports successfully can therefore potentially cast two spells that turn."
+      "text": "Move the Wizard anywhere, including into or out of a unit and into or out of combat. He may then cast a different spell. He cannot Teleport again."
     }
   ]
 }

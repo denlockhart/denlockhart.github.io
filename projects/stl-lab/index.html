@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STL Lab — denlockhart.com</title>
+  <meta name="description" content="Generate and download printable STL models — starting with a low-poly dwarf warrior.">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <header class="top">
+    <p class="eyebrow"><a href="/">denlockhart.com</a></p>
+    <h1>STL Lab</h1>
+    <p class="tagline">Parametric printable models — view in the browser, download the STL.</p>
+  </header>
+
+  <main>
+    <section class="panel hero-panel">
+      <div class="copy">
+        <p class="kicker">Model 01</p>
+        <h2>Dwarf Warrior</h2>
+        <p>
+          Detailed heroic dwarf miniature (~40&nbsp;mm tall) with layered beard, horned helm,
+          plate and chainmail, curved axe, and round shield. Generated procedurally for printing.
+        </p>
+        <div class="actions">
+          <a class="cta" id="btn-download" href="models/dwarf-warrior.stl" download="dwarf-warrior.stl">Download STL</a>
+          <button type="button" class="cta secondary" id="btn-reset">Reset view</button>
+        </div>
+        <ul class="meta">
+          <li>Units: millimeters</li>
+          <li>Orientation: standing on XY, Z up</li>
+          <li>Style: detailed procedural miniature</li>
+        </ul>
+      </div>
+      <div class="viewer-wrap" aria-label="3D preview">
+        <canvas id="viewer"></canvas>
+        <p id="viewer-status" class="status" role="status">Loading model…</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Print tips</h2>
+      <ul>
+        <li>Import into Cura, PrusaSlicer, Bambu Studio, etc.</li>
+        <li>Scale if you want a larger miniature (model is ~32&nbsp;mm tall).</li>
+        <li>No supports needed for the stock pose if printed upright on the base.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="app.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+:root {
+  --ink: #1a1612;
+  --muted: #5a4a40;
+  --accent: #6b1c24;
+  --line: #c9b8a4;
+  --bg: #f7f1e6;
+  --read: #f3ead8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #1a1214;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 11pt;
+  line-height: 1.38;
+}
+
+.no-print.toolbar {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: #1a1214;
+  color: #f0e4d4;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 10pt;
+}
+
+.no-print.toolbar a { color: #e8c9a0; }
+
+.no-print.toolbar a.cta {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid #5c4a32;
+  background: #c9a227;
+  color: #1a1612;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.no-print button {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid #5c4a32;
+  background: #c9a227;
+  color: #1a1612;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.sheet {
+  max-width: 8.5in;
+  margin: 1rem auto;
+  background: var(--bg);
+  padding: 0.55in 0.65in 0.7in;
+}
+
+.masthead {
+  border-bottom: 2px solid var(--accent);
+  margin-bottom: 0.22in;
+  padding-bottom: 0.1in;
+}
+
+.masthead h1 {
+  margin: 0 0 0.08rem;
+  font-size: 22pt;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.subtitle,
+.disclaimer {
+  margin: 0 0 0.08rem;
+  font-size: 10pt;
+  color: var(--muted);
+}
+
+.disclaimer { font-style: italic; }
+
+.section {
+  margin: 0 0 0.2in;
+  break-inside: avoid;
+}
+
+.section.page-break {
+  break-before: page;
+  page-break-before: always;
+}
+
+.section h2 {
+  margin: 0.16in 0 0.08in;
+  font-size: 14pt;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.section h4 {
+  margin: 0.14in 0 0.06in;
+  font-size: 12pt;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.section p {
+  margin: 0 0 0.08in;
+}
+
+.read {
+  margin: 0 0 0.1in;
+  padding: 0.08in 0.12in;
+  background: var(--read);
+  border-left: 4px solid var(--accent);
+}
+
+.read .tag {
+  display: block;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.04in;
+}
+
+.read p {
+  margin: 0 0 0.06in;
+  font-style: italic;
+}
+
+.read p:last-child { margin-bottom: 0; }
+
+.npc {
+  margin: 0 0 0.1in;
+}
+
+.npc .line {
+  font-weight: 700;
+  margin: 0 0 0.02in;
+}
+
+.npc p { margin: 0; }
+
+.encounter {
+  margin: 0.08in 0 0.1in;
+  padding: 0.06in 0.1in;
+  border: 1px solid var(--line);
+  background: #fffdf8;
+}
+
+.encounter h3 {
+  margin: 0 0 0.04in;
+  font-size: 11pt;
+  color: var(--accent);
+}
+
+.encounter p,
+.encounter li {
+  margin: 0 0 0.04in;
+  font-size: 10.5pt;
+}
+
+.encounter ul {
+  margin: 0.04in 0 0;
+  padding-left: 1.1em;
+}
+
+.stat {
+  margin: 0 0 0.1in;
+}
+
+.stat .name {
+  font-weight: 700;
+}
+
+.monster-block {
+  margin: 0.12in 0 0.1in;
+}
+
+.monster-block h3 {
+  margin: 0 0 0.04in;
+  font-size: 12pt;
+  color: var(--accent);
+}
+
+.monster-block > p {
+  margin: 0 0 0.08in;
+  font-size: 10.5pt;
+}
+
+.monster-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.5pt;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.monster-table th,
+.monster-table td {
+  border: 1px solid var(--line);
+  padding: 0.04in 0.05in;
+  text-align: center;
+}
+
+.monster-table thead th {
+  background: #efe4d0;
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.monster-table tbody th {
+  text-align: left;
+  font-weight: 700;
+  background: #fffdf8;
+  white-space: nowrap;
+}
+
+.monster-table tr.notes td {
+  text-align: left;
+  background: #fffdf8;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10pt;
+  padding: 0.05in 0.1in 0.08in;
+}
+
+.monster-table tr.notes ul {
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.monster-table tr.notes li {
+  margin: 0 0 0.02in;
+}
+
+.item {
+  margin: 0 0 0.08in;
+}
+
+.item .name {
+  font-weight: 700;
+}
+
+@media print {
+  body { background: white; }
+  .no-print { display: none !important; }
+  .sheet {
+    margin: 0;
+    max-width: none;
+    padding: 0;
+  }
+  .section.page-break { padding-top: 0; }
+  @page { size: letter; margin: 0.7in; }
+}
+
+@media screen and (max-width: 720px) {
+  .sheet { margin: 0; padding: 0.4in 0.35in; }
+}

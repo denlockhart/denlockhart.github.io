@@ -17,7 +17,9 @@
       "points": 105,
       "min": 2,
       "max": null,
-      "rules": ["bull-ogres"]
+      "rules": [
+        "bull-ogres"
+      ]
     },
     {
       "id": "leadbelchers",
@@ -32,7 +34,9 @@
       "points": 90,
       "min": null,
       "max": 2,
-      "rules": ["leadbelchers"]
+      "rules": [
+        "leadbelchers"
+      ]
     },
     {
       "id": "ironguts",
@@ -62,7 +66,9 @@
       "points": 90,
       "min": null,
       "max": 2,
-      "rules": ["yhetees"]
+      "rules": [
+        "yhetees"
+      ]
     },
     {
       "id": "gnoblars",
@@ -78,7 +84,9 @@
       "min": null,
       "max": 4,
       "noMagic": true,
-      "rules": ["gnoblars"]
+      "rules": [
+        "gnoblars"
+      ]
     },
     {
       "id": "gorgers",
@@ -93,7 +101,9 @@
       "points": 110,
       "min": null,
       "max": 1,
-      "rules": ["gorgers"]
+      "rules": [
+        "gorgers"
+      ]
     },
     {
       "id": "rhinox-riders",
@@ -108,7 +118,9 @@
       "points": 200,
       "min": null,
       "max": 1,
-      "rules": ["rhinox-riders"]
+      "rules": [
+        "rhinox-riders"
+      ]
     },
     {
       "id": "sabretusks",
@@ -139,7 +151,9 @@
       "min": null,
       "max": 1,
       "brigade": "own-only",
-      "rules": ["slave-giant"]
+      "rules": [
+        "slave-giant"
+      ]
     },
     {
       "id": "scrap-launcher",
@@ -154,7 +168,9 @@
       "points": 75,
       "min": null,
       "max": 1,
-      "rules": ["scrap-launcher"]
+      "rules": [
+        "scrap-launcher"
+      ]
     },
     {
       "id": "tyrant",
@@ -170,7 +186,9 @@
       "min": 1,
       "max": 1,
       "fixed": true,
-      "mounts": ["bull-rhinox"],
+      "mounts": [
+        "bull-rhinox"
+      ],
       "rules": []
     },
     {
@@ -186,7 +204,9 @@
       "points": 80,
       "min": null,
       "max": 1,
-      "mounts": ["bull-rhinox"],
+      "mounts": [
+        "bull-rhinox"
+      ],
       "rules": []
     },
     {
@@ -202,7 +222,9 @@
       "points": 90,
       "min": null,
       "max": 1,
-      "mounts": ["bull-rhinox"],
+      "mounts": [
+        "bull-rhinox"
+      ],
       "rules": []
     }
   ],
@@ -215,7 +237,9 @@
       "points": 65,
       "min": null,
       "max": 1,
-      "rules": ["bull-rhinox"]
+      "rules": [
+        "bull-rhinox"
+      ]
     }
   ],
   "specialRules": [
@@ -271,28 +295,28 @@
       "name": "Tooth Cracker",
       "cast": "3+",
       "range": "30cm",
-      "text": "The Butcher grinds his way through a lump of earth-encrusted bedrock taken from the peak of a mountain, imbuing himself and his fellows with supernatural resilience. This often costs the Butcher more than a couple of teeth. This spell can only be cast on an unengaged friendly unit within range, whether or not the Butcher can see it. The target cannot be driven back by enemy shooting until your next turn. In addition the unit cannot become confused for any reason until the end of your next Command phase."
+      "text": "One unengaged friendly unit. No line of sight is needed. Until your next turn it cannot be driven back by shooting. Until the end of your next Command phase it cannot become confused."
     },
     {
       "id": "bone-cruncher",
       "name": "Bone Cruncher",
       "cast": "5+",
       "range": "30cm",
-      "text": "Shovelling dry bones into his mouth, the Butcher crunches his way through femurs, ribs, and skulls. As he points at his foes and spits his bloody curse, the enemy find their own bones breaking within their bodies. Cast on an enemy unit the Butcher can see that is not engaged in combat. Bone Cruncher is treated like three ordinary shooting attacks except that armour has no effect: all targets count as having no armour. A unit can be driven back by Bone Cruncher as with ordinary shooting."
+      "text": "One enemy unit the caster can see, and not in combat. Three shooting attacks. Armour does not save. The unit can be driven back."
     },
     {
       "id": "bull-gorger",
       "name": "Bull Gorger",
       "cast": "4+",
       "range": "Joined unit",
-      "text": "The Butcher devours the heart of a Bull Rhinox and imbues himself and his charges with the strength of a charging Rhinox. This spell can be cast if the Butcher has joined a unit in combat. It affects the unit he has joined, and lasts for the duration of the following Combat phase. Every stand in the unit, including characters that have joined it, adds +1 to its Attacks. The Butcher himself is included. Other characters who have also joined the unit receive the +1 on whichever character fights."
+      "text": "The caster has joined a unit in combat. During the next Combat phase, every stand in that unit, including characters, gets +1 Attack."
     },
     {
       "id": "troll-guts",
       "name": "Troll Guts",
       "cast": "5+",
       "range": "30cm",
-      "text": "The Butcher forces down the toxic guts of a Stone Troll and transfers the troll's supernatural abilities onto himself and his companions. Cast on one friendly unit within range that is engaged in combat. The unit's Hits value increases by +1 until the end of the following Combat phase. At the end of that phase the Hits value returns to normal, so any outstanding hits are applied and can cause the loss of stands."
+      "text": "One friendly unit in combat. Its Hits increase by 1 until the end of the next Combat phase. Then Hits return to normal, and any hits still on it can remove stands."
     }
   ]
 }

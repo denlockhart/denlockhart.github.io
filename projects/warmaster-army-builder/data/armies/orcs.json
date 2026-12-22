@@ -33,7 +33,9 @@
       "points": 30,
       "min": 2,
       "max": null,
-      "rules": ["goblins"]
+      "rules": [
+        "goblins"
+      ]
     },
     {
       "id": "black-orcs",
@@ -63,7 +65,9 @@
       "points": 110,
       "min": null,
       "max": 3,
-      "rules": ["trolls"]
+      "rules": [
+        "trolls"
+      ]
     },
     {
       "id": "ogres",
@@ -78,7 +82,9 @@
       "points": 105,
       "min": null,
       "max": 1,
-      "rules": ["ogres"]
+      "rules": [
+        "ogres"
+      ]
     },
     {
       "id": "boar-riders",
@@ -108,7 +114,9 @@
       "points": 60,
       "min": null,
       "max": null,
-      "rules": ["wolf-riders"]
+      "rules": [
+        "wolf-riders"
+      ]
     },
     {
       "id": "wolf-chariots",
@@ -139,7 +147,9 @@
       "min": null,
       "max": 1,
       "brigade": "own-only",
-      "rules": ["giant"]
+      "rules": [
+        "giant"
+      ]
     },
     {
       "id": "rock-lobber",
@@ -154,7 +164,9 @@
       "points": 75,
       "min": null,
       "max": 1,
-      "rules": ["rock-lobber"]
+      "rules": [
+        "rock-lobber"
+      ]
     },
     {
       "id": "orc-general",
@@ -170,8 +182,13 @@
       "min": 1,
       "max": 1,
       "fixed": true,
-      "mounts": ["wyvern", "chariot"],
-      "rules": ["orc-general"]
+      "mounts": [
+        "wyvern",
+        "chariot"
+      ],
+      "rules": [
+        "orc-general"
+      ]
     },
     {
       "id": "orc-hero",
@@ -186,7 +203,10 @@
       "points": 80,
       "min": null,
       "max": 2,
-      "mounts": ["wyvern", "chariot"],
+      "mounts": [
+        "wyvern",
+        "chariot"
+      ],
       "rules": []
     },
     {
@@ -202,7 +222,10 @@
       "points": 45,
       "min": null,
       "max": 1,
-      "mounts": ["wyvern", "chariot"],
+      "mounts": [
+        "wyvern",
+        "chariot"
+      ],
       "rules": []
     },
     {
@@ -218,7 +241,10 @@
       "points": 45,
       "min": null,
       "max": 2,
-      "mounts": ["wyvern", "chariot"],
+      "mounts": [
+        "wyvern",
+        "chariot"
+      ],
       "rules": []
     },
     {
@@ -234,7 +260,10 @@
       "points": 30,
       "min": null,
       "max": 1,
-      "mounts": ["wyvern", "chariot"],
+      "mounts": [
+        "wyvern",
+        "chariot"
+      ],
       "rules": []
     }
   ],
@@ -247,7 +276,9 @@
       "points": 80,
       "min": null,
       "max": 1,
-      "rules": ["wyvern"]
+      "rules": [
+        "wyvern"
+      ]
     },
     {
       "id": "chariot",
@@ -257,7 +288,9 @@
       "points": 5,
       "min": null,
       "max": 1,
-      "rules": ["chariot"]
+      "rules": [
+        "chariot"
+      ]
     }
   ],
   "specialRules": [
@@ -313,28 +346,28 @@
       "name": "Foot of Gork",
       "cast": "6+",
       "range": "50cm",
-      "text": "A gigantic spectral green foot descends from the heavens with a mighty thunk, crushing the enemy to pulp and grinding their bones into the dirt. This spell can be cast on any unengaged enemy unit within range, whether or not the Shaman can see it. The spell cannot be cast on a unit engaged in combat. The unit suffers six attacks worked out in the usual way. A unit cannot be driven back by the Foot of Gork, because Gork's foot descends from above."
+      "text": "One unengaged enemy unit. No line of sight is needed. It takes 6 attacks. No drive back."
     },
     {
       "id": "gotcha",
       "name": "Gotcha",
       "cast": "5+",
       "range": "30cm",
-      "text": "With a mighty heave, a huge green fist erupts from the Shaman's gaping mouth and strikes all within its path. Draw an imaginary line 30cm long from the Shaman's stand in any direction. The line passes through any intervening units but not beyond terrain that would normally stop a missile shot, for example over the crest of a hill, more than 2cm of woodland, and so forth. Each unit under the line takes three shooting attacks worked out in the usual way. The spell can easily affect several units and will affect all units that fall beneath the line, including your own. Unengaged units can be driven back by a Gotcha as with ordinary shooting, even including friends. Engaged units cannot be driven back by the Gotcha but carry over any hits scored into the first round of combat. Any hits scored count as having been struck in the combat itself."
+      "text": "A 30cm line from the caster. It stops at terrain that blocks shooting. Each unit under the line, friend or foe, takes 3 shooting attacks. Unengaged units can be driven back. Hits on engaged units carry into the first combat round."
     },
     {
       "id": "gerroff",
       "name": "Gerroff!",
       "cast": "5+",
       "range": "60cm",
-      "text": "The voice of Gork booms out across the battlefield, driving back his foes with a rancid gale-force yell. This spell can be cast on any unengaged enemy unit within range, whether or not the Shaman can see it. The spell cannot be cast on a unit engaged in combat. The enemy unit is driven back 1D6×5cm towards its own table edge. This is treated in the same way as a drive back from shooting, except that the direction is the shortest route to the table edge. A unit cannot be routed by a drive back from a Gerroff spell. If the unit leaves the table edge it must roll as described in the main Warmaster rules."
+      "text": "One unengaged enemy unit. No line of sight is needed. Drive it back 1D6 x 5cm toward its own table edge, by the shortest route. This cannot rout it. If it leaves the table, roll as usual."
     },
     {
       "id": "waaagh",
       "name": "Waaagh!",
       "cast": "4+",
       "range": "30cm",
-      "text": "The Shaman summons the power of the mighty Waaagh! to invigorate the greenskins. This spell can be cast on a friendly unit of Orcs or Goblins engaged in combat, including Black Orcs, Wolf Riders, Boar Riders, and any type of Orc or Goblin troops, but not Trolls, Ogres, Giants, or other non-greenskins. The spell can be cast whether or not the Shaman can see the target. The spell lasts for the duration of the following Combat phase. Every stand in the unit, including characters that have joined the unit, adds +1 to its Attacks value."
+      "text": "One friendly Orc or Goblin unit in combat, including Black Orcs, Wolf Riders, and Boar Riders. Not Trolls, Ogres, Giants, or other non-greenskins. No line of sight is needed. During the next Combat phase every stand, including characters, gets +1 Attack."
     }
   ]
 }

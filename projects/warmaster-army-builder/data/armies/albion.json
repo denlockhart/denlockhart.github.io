@@ -47,7 +47,9 @@
       "points": 105,
       "min": null,
       "max": 2,
-      "rules": ["ogres"]
+      "rules": [
+        "ogres"
+      ]
     },
     {
       "id": "wolfhounds",
@@ -108,7 +110,9 @@
       "min": null,
       "max": 1,
       "brigade": "own-only",
-      "rules": ["giant"]
+      "rules": [
+        "giant"
+      ]
     },
     {
       "id": "giant-eagles",
@@ -123,7 +127,9 @@
       "points": 70,
       "min": null,
       "max": 1,
-      "rules": ["giant-eagles"]
+      "rules": [
+        "giant-eagles"
+      ]
     },
     {
       "id": "general",
@@ -139,7 +145,9 @@
       "min": 1,
       "max": 1,
       "fixed": true,
-      "mounts": ["chariot"],
+      "mounts": [
+        "chariot"
+      ],
       "rules": []
     },
     {
@@ -155,7 +163,9 @@
       "points": 80,
       "min": null,
       "max": 2,
-      "mounts": ["chariot"],
+      "mounts": [
+        "chariot"
+      ],
       "rules": []
     },
     {
@@ -171,7 +181,10 @@
       "points": 45,
       "min": null,
       "max": 1,
-      "mounts": ["giant-eagle", "chariot"],
+      "mounts": [
+        "giant-eagle",
+        "chariot"
+      ],
       "rules": []
     },
     {
@@ -188,7 +201,9 @@
       "min": null,
       "max": 1,
       "brigade": "never",
-      "rules": ["fenbeast"]
+      "rules": [
+        "fenbeast"
+      ]
     }
   ],
   "mounts": [
@@ -200,7 +215,9 @@
       "points": 20,
       "min": null,
       "max": 1,
-      "rules": ["giant-eagle"]
+      "rules": [
+        "giant-eagle"
+      ]
     },
     {
       "id": "chariot",
@@ -210,7 +227,9 @@
       "points": 5,
       "min": null,
       "max": 1,
-      "rules": ["chariot"]
+      "rules": [
+        "chariot"
+      ]
     }
   ],
   "specialRules": [
@@ -251,28 +270,28 @@
       "name": "Downpour",
       "cast": "4+",
       "range": "30cm",
-      "text": "The Druid brings down a localised shower of fine, freezing rain upon his foes. The spell is cast upon the Druid himself and affects all enemy units within 30cm of the stand. The spell lasts until the end of the opposing player's following turn. The spell affects the opposing army's ability to issue commands. All enemy units within 30cm of the Druid suffer a -1 Command penalty. This penalty is applied when each order is issued: a unit might therefore be within 30cm of the Druid for one order but not for a second, for example."
+      "text": "Until the end of the enemy's next turn, enemy units within 30cm are at -1 Command. Check the distance when each order is issued."
     },
     {
       "id": "storm-of-hail",
       "name": "Storm of Hail",
       "cast": "5+",
       "range": "30cm",
-      "text": "The Druid harnesses the power of the weather to attack his enemies with enormous hailstones. The Druid targets a single enemy unit within range and that he can see. This has the effect of three shooting attacks except that it ignores any armour save the target may have. The target unit may be driven back in the same way as for shooting."
+      "text": "One enemy unit the Druid can see. Three shooting attacks. Armour does not save. The unit can be driven back."
     },
     {
       "id": "mists-of-albion",
       "name": "Mists of Albion",
       "cast": "5+",
       "range": "30cm",
-      "text": "The Druid breathes out some of the mystical mist that surrounds his enigmatic homeland and envelops his compatriots, making them hard to target by enemy troops. This spell may be cast upon a single unengaged friendly Infantry unit within range, regardless of whether the caster can see them or not. The spell lasts until the start of the caster's next turn, or until the target unit moves in any way. The target Infantry unit counts as Defended, even if in open terrain."
+      "text": "One unengaged friendly infantry unit. No line of sight is needed. Until your next turn, or until the unit moves, it counts as defended."
     },
     {
       "id": "summon-fenbeast",
       "name": "Summon Fenbeast",
       "cast": "6+",
       "range": "30cm",
-      "text": "The Druid performs one of the most arcane rituals known to his order, using his power over the elements to bind together the horrific creature known as the Fenbeast. The Druid summons forth a Fenbeast. Once summoned, the Fenbeast is under the control of the summoning player. Since it is summoned in the Shooting phase it cannot be given orders until the following turn. It may be summoned into contact with an enemy unit only if that unit is already in combat. It may be removed from play if destroyed (like any other unit) or if the loss of a Druid character reduces the number of Druids to less than the number of Fenbeasts. The owning player chooses a Fenbeast and removes it from play. Summoning a Fenbeast unit does not influence army withdrawal calculation in any way and it does not have a points value. Fenbeasts may only be given orders by Druids. Fenbeasts may not be brigaded with other troops, not even other Fenbeasts. An army cannot have more summoned Fenbeasts in play than it has Druids."
+      "text": "Summon a Fenbeast within 30cm. It cannot be ordered until next turn, and it may touch an enemy only if that enemy is already in combat. It has no points and does not count toward withdrawal. Only a Druid can order it, and it cannot brigade. If you ever have more Fenbeasts than Druids, remove one."
     }
   ]
 }

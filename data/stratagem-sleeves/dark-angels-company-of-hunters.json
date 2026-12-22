@@ -1,0 +1,9 @@
+{
+  "name": "Company Of Hunters",
+  "factionUrl": "https://wahapedia.ru/wh40k10ed/factions/space-marines/",
+  "filterValue": "DA",
+  "detachmentName": "Company Of Hunters",
+  "anchorHash": "Company-of-Hunters",
+  "outputSlug": "company-of-hunters",
+  "faction": "Dark Angels"
+}

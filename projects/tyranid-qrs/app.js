@@ -73,18 +73,27 @@ function renderDetachment(d, options = {}) {
     block.appendChild(src);
   }
 
-  const ruleSec = el("div", "section");
-  ruleSec.appendChild(el("h3", null, `Detachment rule — ${d.detachmentRule.name}`));
-  ruleSec.appendChild(el("p", null, d.detachmentRule.text));
-  const ul = el("ul");
-  for (const b of d.detachmentRule.bullets) ul.appendChild(el("li", null, b));
-  ruleSec.appendChild(ul);
+  if (d.detachmentRule) {
+    const ruleSec = el("div", "section");
+    ruleSec.appendChild(el("h3", null, `Detachment rule — ${d.detachmentRule.name}`));
+    ruleSec.appendChild(el("p", null, d.detachmentRule.text));
+    const ul = el("ul");
+    for (const b of d.detachmentRule.bullets) ul.appendChild(el("li", null, b));
+    ruleSec.appendChild(ul);
+    block.appendChild(ruleSec);
+  }
 
-  const grid = el("div", "grid-two");
-  grid.appendChild(renderEnhancements(d.enhancements));
-  grid.appendChild(renderStratagems(d.stratagems));
-  block.appendChild(ruleSec);
-  block.appendChild(grid);
+  const hasEnhancements = d.enhancements?.length;
+  const hasStratagems = d.stratagems?.length;
+  if (hasEnhancements && hasStratagems) {
+    const grid = el("div", "grid-two");
+    grid.appendChild(renderEnhancements(d.enhancements));
+    grid.appendChild(renderStratagems(d.stratagems));
+    block.appendChild(grid);
+  } else {
+    if (hasEnhancements) block.appendChild(renderEnhancements(d.enhancements));
+    if (hasStratagems) block.appendChild(renderStratagems(d.stratagems));
+  }
 
   if (d.notes?.length) {
     const note = el("div", "ref-box");
@@ -98,11 +107,15 @@ function renderDetachment(d, options = {}) {
     block.appendChild(ref);
   }
 
+  if (d.currentList) {
+    block.appendChild(renderNoteBox(d.currentList));
+  }
+
   return block;
 }
 
 async function init() {
-  const res = await fetch("rules.json?v=5");
+  const res = await fetch("rules.json?v=10");
   const data = await res.json();
 
   const header = el("header", "sheet-header");

@@ -1,0 +1,492 @@
+{
+  "title": "The Midnight Conclave",
+  "subtitle": "A Heroic Adventures 2nd Edition session · Level 5 · ~4 heroes",
+  "disclaimer": "Fan adventure. Monster numbers are table shorthand — check the 2e book before play.",
+  "sections": [
+    {
+      "heading": "The Conclave’s background",
+      "level": 2,
+      "hidden": true,
+      "paragraphs": [
+        "Lady Sereth Vane was not always a hunter of mill villages. A century ago she was a lesser seat at a greater table: the Conclave of Nine, a court of vampires that meets when a hunting ground must be granted, moved, or made permanent. Ashwick was never meant to be more than a season’s feeding — a quiet brook, a reeve who could be bought, and no road that kings bother to patrol.",
+        "Sereth offered Reeve Halder Crowe one season of “protection” in exchange for silence and a tithe of livestock. She intends tonight’s vote to make that tithe forever. Lord Corvin Marsh wants the hunt moved to a fatter town. Dame Isolde Crowe, turned from Halder’s own bloodline, wants a lighter tithe that will not draw priests and heroes.",
+        "Three chairs are filled. Six stand empty. The Conclave still calls itself nine. The empty seats are a warning as much as a count: someone more dangerous did not sit tonight.",
+        "The party can uncover this in play. A sealed letter on the crypt table names the vote. Isolde may bargain. Appealing to her lingering kinship with Halder is an opposed Willpower roll vs. DC 15 to stall combat for a round. Killing her enrages the reeve if he learns of it. Defeating Sereth does not end the Conclave — only this sitting."
+      ]
+    },
+    {
+      "heading": "Ashwick village",
+      "level": 2,
+      "hidden": true,
+      "readAloud": [
+        "You approach the mill village of Ashwick, expecting the knock of the mill-wheel, children in the lane, the occasional barking dog. Instead: shutters. A large flock of crows takes to the sky, croaking as they fly over you.",
+        "The Pale Hart’s chimney still smokes. A notice is nailed to the well: Private gathering — do not approach the old manor. Three farmhands have been missing since a closed coach of visiting lords arrived five nights ago."
+      ],
+      "paragraphs": [
+        "The party is already lodging at the Pale Hart, healing after the Ghost Castle. Reeve Halder Crowe may find them there (20 gold now, 20 when the guests leave without scandal) to keep the peace and find the missing. He insists the guests are private, generous, and not to be disturbed."
+      ],
+      "npcs": [
+        {
+          "line": "Marta Venn, Innkeeper, 50s",
+          "text": "Keeps the Pale Hart. She will trade truth for a promise the party will not name her to Steward Vale. “They pay in old coin. He takes a room key and never uses the bed. I’ve counted four extra retainers who never speak.”"
+        },
+        {
+          "line": "Reeve Halder Crowe, Village reeve, 60s",
+          "text": "Sold Ashwick as a hunting ground for one season. He wants the party to scare the guests off without exposing him. He knows the meeting is in St. Aldric’s crypt. He does not know they are voting to make the tithe permanent. Dame Isolde shares his surname — he will not explain why."
+        },
+        {
+          "line": "Tam Lin, Miller’s apprentice, 16",
+          "text": "Hides in the grain loft. He will guide the party to the crypt if they get him out of the mill. He saw covered stretchers carried from the mill path toward the chapel after the second night-bell. He heard one lord argue about “wasting a whole village.”"
+        },
+        {
+          "line": "Steward Vale, Manor steward, appears 30s",
+          "text": "Conclave herald. Charm first, then feed. If exposed, he delays the party until the third bell. He will not admit the word vampire unless forced. If a hero watches the copper kettle behind Marta’s bar when Vale passes, he casts no reflection."
+        }
+      ]
+    },
+    {
+      "heading": "Prelude",
+      "level": 2,
+      "readAloud": [
+        "You came to Ashwick to heal after the Ghost Castle. The castle has not finished with you. Thoughts fog and slip. Afterimages hang a breath too long — a torch where none is lit, a doorway that was never there. Your eyes wander to the edge of the room, where things that should not be there twitch in the periphery and vanish when you turn. Sleep will not stay; you wake with the sheet twisted and no rest in it. Food sits untouched. The inn’s bread goes cold on the plate."
+      ],
+      "reads": [
+        {
+          "tag": "Read to Ragana’s player",
+          "lines": [
+            "In the restless sleep that will not stay, you are not the Ragana you were. The old path — the quiet step, the knife, the Rogue’s craft — sits behind you like a coat you no longer put on. Something else has been waiting. Abilities you left untouched press forward in the dream: root and weather, the patience of growing things, a pull toward green life that knows you whether you have named it or not. You wake knowing the truth you have been stepping around. Your path is not the Rogue’s. It is a nature Druid’s. Your empathy with the living world cannot be ignored any longer. A door has been unlocked. The Wolf calls."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Ashwick",
+      "level": 2,
+      "readAloud": [
+        "You have been in Ashwick long enough to feel the hush settle with the light. It is a somber place. Before the sun goes down the shopkeepers drag in their boards and bar the doors, and lanes that should still hold evening talk fall quiet. Crows roost on the well even at noon. Shutters stay shut. No one calls across a yard after dusk if they can help it.",
+        "There have been many reports of the missing — not only farmhands, but children, women, men, and livestock besides. Cottages stand empty. A child’s doll was found in the mud by the well, two small punctures in the cloth neck. Sheep and goats turn up in the fields with no butcher’s cut, only that they are empty. Some of the townsfolk have packed carts and traveled north to another town, and they do not write back.",
+        "The pale guests who kept rooms at the Pale Hart have stopped coming. They paid in coin so old the mint was worn smooth. They took keys and never used the beds. Then, one night, they simply did not return. A notice is still nailed by the well: Private gathering — do not approach the old manor. Folk say a closed coach of visiting lords arrived some nights ago, and that three farmhands vanished after. The mill-wheel still turns. The rest of the village does not.",
+        "A rumor has it that a conclave of vampires meets each night to choose their next victims, and that the Pale Hart itself will be the target. Other talk is looser and no kinder: that the well sings at midnight; that stretchers went covered down the mill path after the second night-bell; that a pale steward still speaks for the house though he never sleeps in it; that what walks after dark does not blink. A warning reaches you: prepare."
+      ]
+    },
+    {
+      "heading": "Encounter 1: The Pale Hart",
+      "level": 2,
+      "readAloud": [
+        "Night at the Pale Hart. You have had the day. Boards, watches, the stair, the kettle, whoever you sent away or told to hide — the house is as you left it. The mill-wheel is a distant knock. Ashwick is shuttered. Nothing moves in the lane.",
+        "It does not come from one place. The front door takes a hit that shakes the latch. Glass goes inward on the ground floor — a common-room window, wood splitting, cold air. Above you a second window gives, and something is already in the house."
+      ],
+      "paragraphs": [
+        "The party has had all day to prepare. Honor it. Barred doors, covered windows, oil, holy signs, the copper kettle dragged into a room, NPCs sent north or packed into the cellar — if they did it, it holds until this fight tests it. Pause after the first read-aloud to place heroes and anyone still in the house, then read the crash.",
+        "Three mid vampires and three thralls hit the inn at once, downstairs and up. They are Vale, not the conclave at the table. They have come to take the Hart.",
+        "Play this raid to kill them. It is not real — a false vision from the Ghost Castle’s hold. When the last hero falls, read the after text. They wake in an unbroken Pale Hart."
+      ],
+      "staff": [
+        {
+          "line": "Marta Venn, Innkeeper and owner, 50s",
+          "text": "Runs the house. She will trade what she knows for a promise the party will not name her to The Vale. The pale guests used to take two keys and never use the beds; they have stopped coming. A steward spoke for them and never gave a surname. They paid in coin so old the mint is worn smooth. Four silent retainers sat without eating. If pressed: the steward passed the copper kettle and she saw only her own face. Given the day, she will board a window, hide Brenna, or put the cellar key in a hero’s hand."
+        },
+        {
+          "line": "Brenna Venn, Cook, late 20s",
+          "text": "Marta’s niece. Stew, bread, and the locked “wine” cellar. The cellar key hangs at her belt unless the party takes it. She will not go down after dusk on her own. If pressed in private: she heard a cask set itself upright, and the stairs were already wet. If still in the kitchen when the windows go, she drops and crawls for the cellar."
+        },
+        {
+          "line": "Cole Harte, Tapster, 30s",
+          "text": "Pours, banks the fire, sleeps by the hearth. He hushes Perrin when the miller talks. He saw one of The Vale take a key from the board and never go upstairs. He will fight to hold the front door. He will not follow anyone up the stair or into the cellar."
+        }
+      ],
+      "patrons": [
+        {
+          "line": "Perrin Holt, Miller, 40s",
+          "text": "Drunk by the fire unless the party moved him. Slurs that “the well sings at midnight,” then looks at Cole and shuts up. He knows Tam is hiding in the grain loft. He will not walk the mill path after dark."
+        },
+        {
+          "line": "Sera Dunn, Farmwife, 30s",
+          "text": "Husband is one of the three missing farmhands. She will talk if the party looks able to fight. She took a cheap room on the second story because she will not sleep in an empty cottage — she is in the path of the upper window unless the party moved her during the day."
+        },
+        {
+          "line": "Alden Crook, Drover, 50s",
+          "text": "Passing through. A pale retainer paid him in old coin to haul casks to the old manor and not ask questions. He still has two coins. He meant to leave at first light; if the party did not stop him, he is already gone."
+        }
+      ],
+      "encounter": {
+        "title": "Encounter: They come for the Hart",
+        "foes": "Steward Vale, Rook Harrow, Willa Shade, 3 Thralls",
+        "notes": "Three entries at once. If the party stacked one floor, the other floor is a hole. Thralls break if all three vampires are down. A vampire who is alone and badly hurt will try the dark outside, not a last stand.",
+        "terrain": [
+          "Front door: Vale and one thrall. If the party barred it, the thrall spends its first major smashing the latch (door opens at the end of that turn). Vale talks through the wood until it gives — charm, not a plea.",
+          "First-floor window (common room): Rook Harrow and one thrall crash in on round 1. Shattered glass is difficult ground in a 1-square spray. If this window was boarded, they need a round to stave it in; they then enter on round 2.",
+          "Second-story window (upper rooms / gallery): Willa Shade and one thrall enter on round 1. If heroes are all downstairs, she takes the stair behind them. If someone watches the upper floor, they meet her in a doorway. Sera’s cheap room is the default window unless the party nailed it shut — then Willa uses the gallery window instead.",
+          "Stair: narrow. A hero who holds it splits the fight. Vale wants that stair once the door is open.",
+          "Copper kettle: still behind the bar unless moved. No vampire reflects in it.",
+          "Cellar: a hiding place, not a kill-box, unless the party laid it that way."
+        ],
+        "tactics": "Vale (front door) charms the loudest hero or Cole, then dumps the common room into near-dark if lamps were the party’s plan. Rook (first-floor window) hits whoever clustered downstairs; he does not climb. Willa (second-story window) cuts the stair or drops on anyone who stayed up to rest. Each thrall stays with its vampire. 2 vs 1, +2 to hit. They came to feed and to break the house, not to parley."
+      },
+      "monsterBlock": {
+        "title": "The Vale — the raid",
+        "intro": "Three mid vampires and three thralls. Marta’s name for all of them. They used to keep rooms here. Tonight they come through the wood and the glass.",
+        "monsters": [
+          {
+            "name": "Steward Vale",
+            "skill": 5,
+            "damage": "d8+4",
+            "toughness": 4,
+            "block": 2,
+            "health": 30,
+            "arcana": 2,
+            "agility": 5,
+            "willpower": 5,
+            "init": 5,
+            "notes": [
+              "Front door. Appears 30s. Never gives a surname.",
+              "Charm first, then the blade.",
+              "No reflection in the copper kettle.",
+              "Can dump a room into near-dark."
+            ]
+          },
+          {
+            "name": "Rook Harrow",
+            "skill": 5,
+            "damage": "d8+4",
+            "toughness": 4,
+            "block": 2,
+            "health": 30,
+            "arcana": 0,
+            "agility": 5,
+            "willpower": 3,
+            "init": 5,
+            "notes": [
+              "First-floor window. Appears 40s. The crash.",
+              "Goes for clustered heroes downstairs.",
+              "Will not take the stair."
+            ]
+          },
+          {
+            "name": "Willa Shade",
+            "skill": 5,
+            "damage": "d8+4",
+            "toughness": 4,
+            "block": 2,
+            "health": 30,
+            "arcana": 1,
+            "agility": 5,
+            "willpower": 4,
+            "init": 5,
+            "notes": [
+              "Second-story window. Appears 20s. Already in the house.",
+              "Cuts the stair or hunts whoever stayed up.",
+              "If she takes a hero down, she feeds (minor) instead of chasing."
+            ]
+          },
+          {
+            "name": "Thrall",
+            "skill": 3,
+            "damage": "2d6+3 (high)",
+            "toughness": 2,
+            "block": 1,
+            "health": 18,
+            "arcana": 0,
+            "agility": 3,
+            "willpower": 2,
+            "init": 3,
+            "notes": [
+              "Silent. Does not eat or blink.",
+              "Count: 3 — one at each entry.",
+              "Melee: 2d6, take the highest, then +3.",
+              "2 vs 1, +2 to hit.",
+              "Magic Missile twice (auto-hit, 1d10 each).",
+              "Break if all three vampires are down."
+            ]
+          }
+        ]
+      },
+      "afterReads": [
+        {
+          "tag": "Read when the last hero falls",
+          "lines": [
+            "You fall. The floor comes up hard. Cold air pours through broken glass. Fangs find the throat and do not hurry. Strength goes out of the hand that still holds a weapon. The mill-wheel is gone. The lamps are gone. The dark does not ask if you are ready. Then nothing.",
+            "You wake with the sheet twisted and no rest. The mill-wheel is a distant knock. Nothing moves in the lane. No broken shutters. No blood. No glass. Afterimages hang a breath too long — a figure in a doorway that was never there. The Ghostly Castle is not finished with you."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Encounter 2: Terms",
+      "level": 2,
+      "readAloud": [
+        "Morning. The Pale Hart is whole. No glass. No ash. The shutters you remember breaking are still on their hinges. First light finds a letter on the bar that was not there when sleep took you — heavy paper, no seal you trust, the ink too dark, as if it had been mixed with something that used to live in a vein. It is written to you. All of you. Your names, or close enough that the hair goes up.",
+        "The Vale will meet to arrange terms. A payoff — old coin, worn smooth, stacked high enough to buy a quieter life in a town that still opens its shutters — if you abandon the defense of Ashwick. Walk away from the mill, the well, the lanes, the people who have not yet packed north. The meeting is in the woods not far from town: the stand of black pine beyond the last cottage, where the path forgets to be a path. Bring only personal weapons. Leave the rest. Safe passage is granted. The letter says it twice.",
+        "At the same time: the kitchen stair, the back latch, a body that hits the doorframe too hard. Brenna Venn. Out of breath. Hair and clothes a mess, mud to the knee, a smell on her like hot stone and something that is not a hearth. She does not look for Marta. She does not look at the letter. She finds Ragana, catches her eye, and jerks her head toward the kitchen — a tight, frightened motion. Private. Now."
+      ],
+      "paragraphs": [
+        "The letter is real. Brenna is real. The snake ring is real. Take Ragana aside when Brenna motions and play the dragon beat in private.",
+        "The meeting is an obvious trap. Safe passage is the bait. Do not make the party roll to see that — if they go, they go knowing the woods are wrong.",
+        "If they go to the pines, play Parley in the woods. That fight is not real — a false vision. Kill them, then read the after text there. They wake in the pine forest. Morning. No Vale. The ring remains, if Ragana took it.",
+        "If they stay or investigate, that is real. Play the thrall. The labyrinth is live."
+      ],
+      "npcs": [
+        {
+          "line": "Brenna Venn, Cook, late 20s",
+          "text": "She will not say this in the common room. She motions Ragana into the kitchen (or the cellar stair, or whatever door will shut). Then: she caught her breath in the fields south of town. A three-headed dragon had her and did not eat her. It told her to find Ragana and say: “Because of the sympathy you granted to me, call and I will answer.” She presses a ring into Ragana’s hand — gold or brass, shaped like a snake. Then she wants a wall at her back and someone else to tell Marta."
+        },
+        {
+          "line": "A thrall, if they investigate",
+          "text": "If the party pokes the offer instead of walking into the trees — watches the lane, follows the courier’s mud, asks who left the letter — they find a thrall who will talk. It offers this: The Vale is meeting this very day in an underground labyrinth. It will not go with them. It wants to live more than it wants to serve."
+        }
+      ],
+      "encounter": {
+        "title": "The offer",
+        "foes": "If they take the letter’s meeting, see Parley in the woods.",
+        "notes": "Two doors: take the parley (trap, woods — the fight is a vision) or investigate (the thrall, the labyrinth today). The snake ring is Ragana’s and stays. Call, and the dragon answers — do not resolve that until she calls."
+      }
+    },
+    {
+      "heading": "Parley in the woods",
+      "level": 2,
+      "reads": [
+        {
+          "tag": "Read to players — they arrive",
+          "lines": [
+            "The black pine takes the path. The last cottage falls away. The wood is quieter than a wood should be — no jay, no fox, only cold earth and the faint metal-smell of old coin. They are already there.",
+            "Five pale figures in a ring that is not quite a court, and one among them older than the rest: still, unhurried, the smile of someone who has granted safe passage before. They open their hands. They make a place for you as if you had been expected to dinner. Nothing in the trees moves. That is the welcome."
+          ]
+        },
+        {
+          "tag": "Read to players — the ambush",
+          "lines": [
+            "The welcome ends. The pines step closer. You counted six. You were wrong.",
+            "From the undergrowth, thralls in a rank that does not end — twenty if you have the heart to count, and still the dark between the trunks keeps offering more. From the left, from the right, from behind the path you already walked: ten more of the Vale if six were not enough. Personal weapons. The ground they chose. The old one does not look hurried. There is no way out that is not through them, and there is no through."
+          ]
+        }
+      ],
+      "paragraphs": [
+        "This fight is not real — a false vision from the Ghost Castle’s hold. You handle the talk. Read the arrival, then play their welcome. If the party is still in the ring when the smile comes off, read the ambush. This fight cannot be won. Do not balance it.",
+        "Start with five vampires and the old one, all welcoming. When the fight starts, feed in twenty thralls and ten more vampires as needed. If they stand, they lose. When the last hero falls, read the after text. They wake in the pine forest. Morning. No Vale. The snake ring is still in Ragana’s hand, if she took it."
+      ],
+      "encounter": {
+        "title": "Encounter: Safe passage",
+        "foes": "5 vampires, 1 old vampire. Then, as needed: 20 thralls and 10 more vampires.",
+        "notes": "Unwinnable if they stay. The fight is a vision. You handle dialogue. Use the ambush read when the trap closes. When they fall, read the after text. They wake in the pines. The ring remains. Thralls use the raid stats (Health 18, Magic Missile twice, melee 2d6 keep highest +3).",
+        "terrain": [
+          "Black pine, no road, the path already behind them.",
+          "The ring of six is the killing floor. Leaving the ring means stepping into the thralls.",
+          "Personal weapons only if they obeyed the letter. Honor that until someone breaks it."
+        ],
+        "tactics": "Welcoming first. Then the old vampire lets the five work, and the wood answers with numbers. No parley once the ambush read is done."
+      },
+      "monsterBlock": {
+        "title": "The Vale — the pines",
+        "intro": "Five mid vampires and one old. The rest of the wood is a reservoir. Same numbers as the raid vampires unless noted.",
+        "monsters": [
+          {
+            "name": "Vampire",
+            "skill": 5,
+            "damage": "d8+4",
+            "toughness": 4,
+            "block": 2,
+            "health": 30,
+            "arcana": 1,
+            "agility": 5,
+            "willpower": 4,
+            "init": 5,
+            "notes": [
+              "Count: 5 in the ring, then 10 more as needed.",
+              "Welcoming until they are not.",
+              "No reflection. Do not blink."
+            ]
+          },
+          {
+            "name": "Old Vampire",
+            "skill": 6,
+            "damage": "d10+6",
+            "toughness": 5,
+            "block": 3,
+            "health": 50,
+            "arcana": 3,
+            "agility": 5,
+            "willpower": 6,
+            "init": 6,
+            "notes": [
+              "Count: 1. The smile. The one who granted safe passage.",
+              "Does not hurry. Lets the five speak until the trap closes.",
+              "If the five fall, the old one still does not run."
+            ]
+          },
+          {
+            "name": "Thrall",
+            "skill": 3,
+            "damage": "2d6+3 (high)",
+            "toughness": 2,
+            "block": 1,
+            "health": 18,
+            "arcana": 0,
+            "agility": 3,
+            "willpower": 2,
+            "init": 3,
+            "notes": [
+              "Count: 20 as needed.",
+              "Melee: 2d6, take the highest, then +3.",
+              "Magic Missile twice (auto-hit, 1d10 each).",
+              "The wood does not run out of them."
+            ]
+          }
+        ]
+      },
+      "afterReads": [
+        {
+          "tag": "Read when the last hero falls",
+          "lines": [
+            "The pines come apart. The welcome is gone. Then nothing.",
+            "You wake in the pine forest. No vampires. No undead. Only morning. Birds chirp and sing. Something moves in the bushes and does not come out to meet a blade. Reality sets in. You are living a nightmare over and over. The Ghostly Castle is not finished with you."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Market square and well",
+      "level": 2,
+      "hidden": true,
+      "readAloud": [
+        "A stone well, shuttered stalls, crows roosting even at noon. The well rope is stained dark two yards down. A child’s doll lies in the mud, two small punctures in the cloth neck."
+      ],
+      "paragraphs": [
+        "At dusk the square empties in minutes. Anyone still out is steered home by two pale retainers who do not blink.",
+        "Clues here: punctures and drained livestock — feeding, not bandits."
+      ]
+    },
+    {
+      "heading": "Brook mill",
+      "level": 2,
+      "hidden": true,
+      "readAloud": [
+        "The mill-wheel still turns. Blood-slick chaff lies near the millrace. From the grain loft, a boy’s voice, barely a whisper: “Don’t let them see you.”"
+      ],
+      "paragraphs": [
+        "Tam can sketch the route from the mill path to St. Aldric’s crypt. If the party lingers past dusk, two Blood-Thralls come to “collect the tithe grain.” They flee if outnumbered, fight if cornered."
+      ],
+      "encounter": {
+        "title": "Encounter: Tithe collectors",
+        "foes": "2 Blood-Thralls",
+        "notes": "Use Blood-Thrall stats (below). They break if reduced to one."
+      }
+    },
+    {
+      "heading": "Approach to the old manor",
+      "level": 2,
+      "hidden": true,
+      "readAloud": [
+        "The manor is dark except one shuttered wing. Behind the chapel, a stair goes down. The third bell has not yet rung — or it is ringing now, depending when you arrive."
+      ],
+      "paragraphs": [
+        "Entering before the third bell lets the party overhear the vote. Entering during it starts the fight at the table. The stair can be barred from below.",
+        "A wax-sealed letter waits on the crypt table: “The Conclave sits at the third bell. The village is the tithe.” Signet: a bat over a broken mill-wheel."
+      ]
+    },
+    {
+      "heading": "Room 1: Chapel stair",
+      "level": 4,
+      "hidden": true,
+      "readAloud": [
+        "Stone steps, candle-smoke, a narrow descent. From below: three voices in argument, as if at court, not a hunt. One woman says the village is already hers. A man wants it abandoned. A third voice, quieter, asks whether the reeve should live."
+      ],
+      "paragraphs": [
+        "If Vale escaped the village, he is on this stair. Holding the stair bottles late thralls. Stairs up are 6 squares on the battlemat."
+      ],
+      "encounter": {
+        "title": "Encounter (if Vale is here)",
+        "foes": "Steward Vale",
+        "notes": "He fights to delay, not to die. His heroic action (Third Bell) grants Sereth and Isolde each one extra minor this round."
+      }
+    },
+    {
+      "heading": "Room 2: The Crypt of Nine Chairs",
+      "level": 4,
+      "hidden": true,
+      "pageBreak": true,
+      "readAloud": [
+        "A long table. Nine high-backed chairs; three occupied. Pillars, sarcophagi, one stair up. Blood-Thralls stand in the shadows like furniture that breathes.",
+        "The pale woman at the head of the table does not rise at first. “Mortals,” she says, almost pleased. “The village’s answer. How punctual.”"
+      ],
+      "paragraphs": [
+        "Lady Sereth Vane (host) will not yield the hunting ground. Lord Corvin Marsh (rival) may briefly aid the party against Sereth if they offer him an exit; he betrays them once she is down unless they press him. Dame Isolde Crowe (diplomat) offers a bargain once: spare her, and the tithe becomes travelers only, never children. She still fights if refused.",
+        "Combat begins when any hero draws steel, invokes a god of the sun, smashes the signet letter, or Sereth names them and orders the thralls in."
+      ],
+      "encounter": {
+        "title": "Encounter: Interrupt the vote",
+        "foes": "Lady Sereth Vane, Lord Corvin Marsh, Dame Isolde Crowe, 4 Blood-Thralls, Steward Vale (0–1)",
+        "notes": "Deadly for 4 level 5 heroes if all three vampires stay. If Corvin flees or turns, the fight eases. Two more Blood-Thralls arrive from the stair on round 3 if Vale lives. Thralls break if all three vampires are down.",
+        "terrain": [
+          "Long table: vault or go around. Knocking it over gives cover but may spill Isolde’s papers.",
+          "Four pillars: cover. Thralls drag heroes off the table-line into the dark.",
+          "Stair: narrow. A hero who holds it can bottle Vale and late thralls.",
+          "Sarcophagi: cover. Opening one is a minor action and reveals only dust."
+        ],
+        "tactics": "Sereth prefers Court Fang on the loudest hero (Major: d12 + Skill vs. Agility). Her Heroic (The Tithe Is Mine) sends all standing thralls on a free minor toward the nearest hero. Corvin uses Duelist’s Bite on wounded targets, then Heroic (A Better Hunt) to reach the stair. Isolde uses Pale Command (Arcana vs. Willpower, range 6) to deny majors. If Halder is present, her Heroic (Blood of the Reeve) drops him prone; if not, one hero must succeed Willpower or lose their next major."
+      }
+    },
+    {
+      "heading": "Monster stats",
+      "level": 2,
+      "hidden": true,
+      "pageBreak": true,
+      "paragraphs": [
+        "Fan approximations. Initiative is which cards they act on. Minor as often as the rules allow; major once per round; heroic once per encounter."
+      ],
+      "stats": [
+        {
+          "name": "Lady Sereth Vane",
+          "block": "Initiative 12, Skill 6, Agility 5, Strength 5, Willpower 6, Arcana 3. HP: 18. Attack: Court Fang (d12 + Skill vs. Agility, damage d8 + Strength exploding; on hit, pull 1). Special: Glide 4 as a minor (does not provoke if she ends in shadow or cover); The Tithe Is Mine (heroic: all Blood-Thralls still standing take a minor move toward the nearest hero). Flavor: Will not parley once steel is drawn."
+        },
+        {
+          "name": "Lord Corvin Marsh",
+          "block": "Initiative 10, Skill 5, Agility 6, Strength 4, Willpower 4, Arcana 2. HP: 14. Attack: Duelist’s Bite (d12 + Skill vs. Agility, damage d8 + Strength exploding; +2 damage if the target already took damage this round). Special: Reposition 3 along the table as a minor; A Better Hunt (heroic: disengage and move to the stair — if he reaches it with no hero adjacent, he leaves). Flavor: May delay a round to see if Sereth is winning."
+        },
+        {
+          "name": "Dame Isolde Crowe",
+          "block": "Initiative 9, Skill 4, Agility 5, Strength 3, Willpower 7, Arcana 6. HP: 12. Attack: Pale Command (d12 + Arcana vs. Willpower, range 6; on hit, target is staggered — no major this round — or takes Arcana damage if they already spent their major). Special: A calming word (minor: one thrall she can see may move 2); Blood of the Reeve (heroic: Halder drops prone if present, else one hero Willpower or lose next major). Flavor: Bargains once, then fangs."
+        },
+        {
+          "name": "Blood-Thrall",
+          "block": "Initiative 6, Skill 3, Agility 3, Strength 3, Willpower 2, Arcana 0. HP: 6. Attack: Club or knife (d12 + Skill vs. Agility, damage d6 + Strength exploding). Special: Shamble 3 as a minor; no heroic action. Flavor: Pale, silent, barely blinking. Count: 4 in the crypt (plus 2 at the mill if that fight happened)."
+        },
+        {
+          "name": "Steward Vale",
+          "block": "Initiative 8, Skill 4, Agility 4, Strength 3, Willpower 5, Arcana 2. HP: 10. Attack: Concealed Blade (d12 + Skill vs. Agility, damage d8 + Strength exploding; first hit this encounter is at +2 Skill if he has not yet been revealed as a vampire). Special: Close the stair or dump the crypt into near-dark as a minor; Third Bell (heroic: Sereth and Isolde each take one extra minor this round). Flavor: Surrenders if Sereth and Isolde both fall, and will name other Conclave seats in a distant city."
+        }
+      ]
+    },
+    {
+      "heading": "Treasure",
+      "level": 2,
+      "hidden": true,
+      "items": [
+        {
+          "name": "Sereth’s signet",
+          "text": "A bat over a broken mill-wheel. Marks the bearer to other Conclaves; NPCs of that court may know the party on sight."
+        },
+        {
+          "name": "Old coin",
+          "text": "Enough for the reeve’s promised 40 gold, plus a little extra (2d6 coins)."
+        },
+        {
+          "name": "Isolde’s papers",
+          "text": "Names of two other villages under “review,” and a note that a fourth chair was expected — empty tonight."
+        },
+        {
+          "name": "Healing draught",
+          "text": "1d12, one use, if the crypt sideboard is searched."
+        }
+      ]
+    },
+    {
+      "heading": "Aftermath",
+      "level": 2,
+      "hidden": true,
+      "paragraphs": [
+        "If the vampires die or flee, Ashwick lights lamps all night and weeps for the missing (they are not coming back). If Halder’s bargain is exposed, the village will not keep him as reeve. Marta offers free rooms once. Tam leaves at dawn unless given a reason to stay.",
+        "The empty fourth chair. A letter in Isolde’s sleeve is addressed to “the one who did not sit,” bearing a city seal. Someone more dangerous skipped this vote — and will want to know who interrupted it."
+      ]
+    }
+  ]
+}

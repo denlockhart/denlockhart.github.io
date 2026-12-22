@@ -18,11 +18,6 @@
   status = 200
 
 [[redirects]]
-  from = "/hiit-timer"
-  to = "/hiit-timer/"
-  status = 301
-
-[[redirects]]
   from = "/voice-timer/*"
   to = "/projects/voice-timer/:splat"
   status = 200
@@ -30,6 +25,11 @@
 [[redirects]]
   from = "/voice-timer"
   to = "/voice-timer/"
+  status = 301
+
+[[redirects]]
+  from = "/hiit-timer"
+  to = "/hiit-timer/"
   status = 301
 
 [[redirects]]
@@ -43,6 +43,56 @@
   status = 302
 
 [[redirects]]
+  from = "/stratagem-sleeves/*"
+  to = "/projects/stratagem-sleeves/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/stratagem-sleeves"
+  to = "/stratagem-sleeves/"
+  status = 301
+
+[[redirects]]
+  from = "/stock-game/*"
+  to = "/projects/stock-game/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/stock-game"
+  to = "/stock-game/"
+  status = 301
+
+[[redirects]]
+  from = "/stl-lab/*"
+  to = "/projects/stl-lab/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/stl-lab"
+  to = "/stl-lab/"
+  status = 301
+
+[[redirects]]
+  from = "/heroic-adventures/*"
+  to = "/projects/heroic-adventures/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/heroic-adventures"
+  to = "/heroic-adventures/"
+  status = 301
+
+[[redirects]]
+  from = "/kow-army-builder/*"
+  to = "/projects/kow-army-builder/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/kow-army-builder"
+  to = "/kow-army-builder/"
+  status = 301
+
+[[redirects]]
   from = "/warmaster-army-builder/*"
   to = "/projects/warmaster-army-builder/:splat"
   status = 200
@@ -50,6 +100,36 @@
 [[redirects]]
   from = "/warmaster-army-builder"
   to = "/warmaster-army-builder/"
+  status = 301
+
+[[redirects]]
+  from = "/warmaster-combat/*"
+  to = "/projects/warmaster-combat/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/warmaster-combat"
+  to = "/warmaster-combat/"
+  status = 301
+
+[[redirects]]
+  from = "/portrait/*"
+  to = "/projects/portrait/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/portrait"
+  to = "/portrait/"
+  status = 301
+
+[[redirects]]
+  from = "/player-screen/*"
+  to = "/projects/player-screen/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/player-screen"
+  to = "/player-screen/"
   status = 301
 
 # Army builder API — legacy paths (app now uses relative data/ URLs)
@@ -70,6 +150,16 @@
 
 [[headers]]
   for = "/projects/army-builder/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/projects/kow-army-builder/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/projects/kow-army-builder/data/*"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 

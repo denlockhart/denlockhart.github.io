@@ -1,0 +1,9 @@
+{
+  "name": "Darkflight Pursuit",
+  "factionUrl": "https://wahapedia.ru/wh40k10ed/factions/space-marines/",
+  "filterValue": "DA",
+  "detachmentName": "Darkflight Pursuit",
+  "anchorHash": "Darkflight-Pursuit",
+  "outputSlug": "darkflight-pursuit",
+  "faction": "Dark Angels"
+}

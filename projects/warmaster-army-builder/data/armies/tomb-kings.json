@@ -3,7 +3,9 @@
   "name": "Tomb Kings",
   "source": "Warmaster Armies v2.26, Tomb Kings army list",
   "sourceNote": "Profiles, min/max, special rules, and spells are from the Tomb Kings selector in Warmaster Armies v2.26. The Undead army rules apply to the army. A Tomb King or Liche Priest may ride a Zombie Dragon or a Liche Chariot. The Tomb King's once-per-battle ability adds +1 Combat Attack to every stand in one unit within 20cm. It is not a spell.",
-  "armyRules": ["undead"],
+  "armyRules": [
+    "undead"
+  ],
   "units": [
     {
       "id": "skeletons",
@@ -78,7 +80,9 @@
       "points": 65,
       "min": null,
       "max": 1,
-      "rules": ["carrion"]
+      "rules": [
+        "carrion"
+      ]
     },
     {
       "id": "bone-giant",
@@ -93,7 +97,9 @@
       "points": 110,
       "min": null,
       "max": 1,
-      "rules": ["bone-giant"]
+      "rules": [
+        "bone-giant"
+      ]
     },
     {
       "id": "sphinx",
@@ -108,7 +114,9 @@
       "points": 135,
       "min": null,
       "max": 1,
-      "rules": ["sphinx"]
+      "rules": [
+        "sphinx"
+      ]
     },
     {
       "id": "skull-chukka",
@@ -123,7 +131,9 @@
       "points": 85,
       "min": null,
       "max": 1,
-      "rules": ["skull-chukka"]
+      "rules": [
+        "skull-chukka"
+      ]
     },
     {
       "id": "bone-thrower",
@@ -138,7 +148,9 @@
       "points": 65,
       "min": null,
       "max": 1,
-      "rules": ["bone-thrower"]
+      "rules": [
+        "bone-thrower"
+      ]
     },
     {
       "id": "tomb-king",
@@ -154,8 +166,13 @@
       "min": 1,
       "max": 1,
       "fixed": true,
-      "mounts": ["zombie-dragon", "liche-chariot"],
-      "rules": ["tomb-king"]
+      "mounts": [
+        "zombie-dragon",
+        "liche-chariot"
+      ],
+      "rules": [
+        "tomb-king"
+      ]
     },
     {
       "id": "liche-priest",
@@ -170,7 +187,10 @@
       "points": 90,
       "min": null,
       "max": 2,
-      "mounts": ["zombie-dragon", "liche-chariot"],
+      "mounts": [
+        "zombie-dragon",
+        "liche-chariot"
+      ],
       "rules": []
     }
   ],
@@ -183,7 +203,9 @@
       "points": 100,
       "min": null,
       "max": 1,
-      "rules": ["zombie-dragon"]
+      "rules": [
+        "zombie-dragon"
+      ]
     },
     {
       "id": "liche-chariot",
@@ -193,7 +215,9 @@
       "points": 5,
       "min": null,
       "max": 1,
-      "rules": ["liche-chariot"]
+      "rules": [
+        "liche-chariot"
+      ]
     }
   ],
   "specialRules": [
@@ -249,28 +273,28 @@
       "name": "Raise Dead",
       "cast": "5+",
       "range": "30cm",
-      "text": "At the Wizard's beckoning the mangled corpses that litter the battleground rise from the dead to continue the slaughter. This spell can be cast on a combat engagement taking place within 30cm of the Wizard, whether or not the Wizard can see any units in the engagement. A single combat engagement can only be affected once by this spell in any turn, regardless of how many units are involved. For purposes of deciding whether a combat is eligible as a target, engagements are as they appear when the dice to cast the spell is rolled, so pursuit or advances can later bring two units of raised dead into the same engagement. A Skeleton unit of three stands is created. Each stand in the raised unit must be placed so that its front edge contacts an enemy stand from the targeted engagement, or so that it supports a friendly stand from the same engagement, including raised stands. The placement may not split the engagement into multiple smaller engagements. If raised stands come into contact with unengaged enemy units, those units join the engagement after the raised unit is placed, similar to incidental contact during pursuit. If it is impossible to position all stands in combat or support, the unit is not deployed and the spell fails. Raised dead do not count as charging in the first round of combat. Raised dead are ignored for working out the break point and victory points at the end of the game."
+      "text": "One combat within 30cm. No line of sight is needed. Each combat can be raised only once this turn. Place 3 Skeleton stands. Each must touch an enemy in that combat with its front, or support a friendly stand there. The combat must stay one combat. Enemies they touch join it. If a stand cannot be placed, the spell fails. They do not count as charging, and they do not count for the break point or victory points."
     },
     {
       "id": "touch-of-death",
       "name": "Touch of Death",
       "cast": "4+",
       "range": "Joined unit",
-      "text": "The Wizard's enemies crumble to dust as he smites them with the corrupting Touch of Death. The Wizard can cast this spell if he has joined a unit in combat. The spell can be cast on any single enemy unit that is touching the unit the Wizard has joined. The target unit takes three attacks worked out in the usual way. Any hits scored are carried over into the first round of combat and count as having been struck in the first round for working out combat results."
+      "text": "The caster has joined a unit in combat. One enemy unit touching it takes 3 attacks. Hits carry into the first combat round."
     },
     {
       "id": "doom-and-despair",
       "name": "Doom and Despair",
       "cast": "4+",
       "range": "60cm",
-      "text": "A dark cloud of doom and despair settles over the enemy, sapping their courage and dampening their warlike spirit. This spell can be cast on any enemy unit within range, whether or not the Wizard can see it. The spell takes effect until the end of the opposing player's next turn. While the spell lasts the unit cannot charge, and if engaged in combat it will not pursue or advance. Even units that are otherwise obliged to charge, pursue, or advance will not do so if affected by Doom and Despair. Even other Undead are not immune: they are overcome by the ennui of the tomb."
+      "text": "One enemy unit. No line of sight is needed. Until the end of the enemy's next turn it cannot charge, pursue, or advance, even if it normally must."
     },
     {
       "id": "death-bolt",
       "name": "Death Bolt",
       "cast": "5+",
       "range": "30cm",
-      "text": "A fearsome bolt of sorcerous lightning flies from the Wizard's outstretched fingertips and strikes an enemy unit. This spell can be cast on an enemy unit. The Wizard must be able to see his target to use this spell. The spell cannot be directed at a unit engaged in combat. The Death Bolt is treated like three ordinary shooting attacks except that armour has no effect: all targets count as having no armour. A unit can be driven back by a Death Bolt as with ordinary shooting."
+      "text": "One enemy unit the caster can see, and not in combat. Three shooting attacks. Armour does not save. The unit can be driven back."
     }
   ]
 }

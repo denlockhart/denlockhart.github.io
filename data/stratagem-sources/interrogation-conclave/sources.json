@@ -1,0 +1,22 @@
+{
+  "detachmentName": "Interrogation Conclave",
+  "outputSlug": "interrogation-conclave",
+  "faction": "Dark Angels",
+  "filterValue": "DA",
+  "importedFrom": "DarkAngels More.pdf",
+  "importedAt": "2026-06-27T18:53:35.197Z",
+  "cards": [
+    {
+      "name": "EXACTING PUNISHMENT",
+      "file": "exacting-punishment.png"
+    },
+    {
+      "name": "TERRIFYING ZEAL",
+      "file": "terrifying-zeal.png"
+    },
+    {
+      "name": "WAGES OF COWARDICE",
+      "file": "wages-of-cowardice.png"
+    }
+  ]
+}

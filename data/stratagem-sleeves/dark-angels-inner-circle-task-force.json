@@ -1,0 +1,9 @@
+{
+  "name": "Inner Circle Task Force",
+  "factionUrl": "https://wahapedia.ru/wh40k10ed/factions/space-marines/",
+  "filterValue": "DA",
+  "detachmentName": "Inner Circle Task Force",
+  "anchorHash": "Inner-Circle-Task-Force",
+  "outputSlug": "inner-circle-task-force",
+  "faction": "Dark Angels"
+}

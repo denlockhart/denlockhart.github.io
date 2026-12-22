@@ -3,7 +3,11 @@
   "name": "Skaven",
   "source": "Warmaster Armies v2.26, Skaven army list",
   "sourceNote": "Profiles, min/max, special rules, and spells are from the Skaven selector in Warmaster Armies v2.26. The Rat Ogre Bodyguard is a mount for the Grey Seer, Hero, and Warlock. One magic item per character and one magic standard per unit. The Grey Seer may take an item restricted to a General or a Wizard. Rat Swarms cannot be given magic items. A Screaming Bell is limited to one in the army.",
-  "armyRules": ["strength-in-numbers", "vermintide", "under-the-lash"],
+  "armyRules": [
+    "strength-in-numbers",
+    "vermintide",
+    "under-the-lash"
+  ],
   "units": [
     {
       "id": "clanrats",
@@ -48,7 +52,9 @@
       "points": 70,
       "min": null,
       "max": 2,
-      "rules": ["jezzails"]
+      "rules": [
+        "jezzails"
+      ]
     },
     {
       "id": "plague-monks",
@@ -63,7 +69,9 @@
       "points": 70,
       "min": null,
       "max": 2,
-      "rules": ["plague-monks"]
+      "rules": [
+        "plague-monks"
+      ]
     },
     {
       "id": "rat-swarms",
@@ -79,7 +87,9 @@
       "min": 2,
       "max": null,
       "noMagic": true,
-      "rules": ["rat-swarms"]
+      "rules": [
+        "rat-swarms"
+      ]
     },
     {
       "id": "gutter-runners",
@@ -94,7 +104,9 @@
       "points": 60,
       "min": null,
       "max": 2,
-      "rules": ["gutter-runners"]
+      "rules": [
+        "gutter-runners"
+      ]
     },
     {
       "id": "rat-ogres",
@@ -124,7 +136,9 @@
       "points": 60,
       "min": null,
       "max": 1,
-      "rules": ["warp-lightning-cannon"]
+      "rules": [
+        "warp-lightning-cannon"
+      ]
     },
     {
       "id": "doom-wheel",
@@ -139,7 +153,9 @@
       "points": 125,
       "min": null,
       "max": 1,
-      "rules": ["doom-wheel"]
+      "rules": [
+        "doom-wheel"
+      ]
     },
     {
       "id": "screaming-bell",
@@ -155,7 +171,9 @@
       "min": null,
       "max": 1,
       "armyMax": 1,
-      "rules": ["screaming-bell"]
+      "rules": [
+        "screaming-bell"
+      ]
     },
     {
       "id": "grey-seer",
@@ -172,9 +190,16 @@
       "max": 1,
       "fixed": true,
       "castsSpells": true,
-      "itemBearers": ["general", "wizard"],
-      "mounts": ["rat-ogre-bodyguard"],
-      "rules": ["grey-seer"]
+      "itemBearers": [
+        "general",
+        "wizard"
+      ],
+      "mounts": [
+        "rat-ogre-bodyguard"
+      ],
+      "rules": [
+        "grey-seer"
+      ]
     },
     {
       "id": "hero",
@@ -189,7 +214,9 @@
       "points": 70,
       "min": null,
       "max": 2,
-      "mounts": ["rat-ogre-bodyguard"],
+      "mounts": [
+        "rat-ogre-bodyguard"
+      ],
       "rules": []
     },
     {
@@ -205,7 +232,9 @@
       "points": 30,
       "min": null,
       "max": 1,
-      "mounts": ["rat-ogre-bodyguard"],
+      "mounts": [
+        "rat-ogre-bodyguard"
+      ],
       "rules": []
     }
   ],
@@ -218,7 +247,9 @@
       "points": 10,
       "min": null,
       "max": 1,
-      "rules": ["rat-ogre-bodyguard"]
+      "rules": [
+        "rat-ogre-bodyguard"
+      ]
     }
   ],
   "specialRules": [
@@ -289,28 +320,28 @@
       "name": "Wither",
       "cast": "4+",
       "range": "30cm",
-      "text": "The caster inflicts a wasting, shrinking sickness on the enemy. Cast on an enemy unit that is engaged in combat and within range. The Wizard does not have to see the target. The spell lasts for the duration of the following Combat phase. Every stand in the unit, including characters that have joined it, deducts -1 from its Attacks."
+      "text": "One enemy unit in combat. No line of sight is needed. During the next Combat phase every stand, including characters, is at -1 Attack."
     },
     {
       "id": "warp-lightning",
       "name": "Warp Lightning",
       "cast": "5+",
       "range": "30cm",
-      "text": "An arc of warp energy strikes the foe. Cast on an enemy unit the Wizard can see that is not engaged in combat. Warp Lightning is treated like three ordinary shooting attacks except that armour has no effect: all targets count as having no armour. A unit can be driven back by Warp Lightning as with ordinary shooting."
+      "text": "One enemy unit the caster can see, and not in combat. Three shooting attacks. Armour does not save. The unit can be driven back."
     },
     {
       "id": "death-frenzy",
       "name": "Death Frenzy",
       "cast": "5+",
       "range": "30cm",
-      "text": "The caster drives a friendly unit into a frenzy. Cast on a friendly unit that is engaged in combat and within range. The Wizard does not have to see the target. The effect lasts for the following Combat phase, and the bonus attacks are added to the unit's total attacks each round. Roll one D6 at a time and add the results. The player may roll up to one dice per stand, and may stop after any dice. If a second or later dice matches any dice already rolled, the whole Death Frenzy total is inflicted on the Skaven unit instead of the enemy, and those rebound attacks are struck only once, in the first round of combat."
+      "text": "One friendly unit in combat. No line of sight is needed. During the next Combat phase, roll one D6 at a time, up to one per stand, and stop when you choose. Add the dice for bonus attacks each round. If a later dice matches an earlier one, that total hits the Skaven unit once in the first round instead."
     },
     {
       "id": "plague",
       "name": "Plague",
       "cast": "6+",
       "range": "30cm",
-      "text": "A swirling cloud of virulence envelops the enemy. Cast on any unengaged enemy unit within range, whether or not the Wizard can see it. It cannot be cast on a unit engaged in combat. The unit suffers six attacks worked out in the usual way. A unit cannot be driven back by Plague."
+      "text": "One unengaged enemy unit. No line of sight is needed. It takes 6 attacks. No drive back."
     }
   ]
 }

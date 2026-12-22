@@ -29,6 +29,11 @@
       "id": "forces-of-the-abyss-2026",
       "name": "Forces of the Abyss 2026",
       "file": "forces-of-the-abyss-2026.json"
+    },
+    {
+      "id": "elves",
+      "name": "Elves",
+      "file": "elves.json"
     }
   ]
 }

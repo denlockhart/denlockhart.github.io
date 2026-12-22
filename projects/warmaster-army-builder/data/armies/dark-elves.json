@@ -32,7 +32,9 @@
       "points": 75,
       "min": 1,
       "max": null,
-      "rules": ["crossbows"]
+      "rules": [
+        "crossbows"
+      ]
     },
     {
       "id": "witch-elves",
@@ -47,7 +49,9 @@
       "points": 70,
       "min": null,
       "max": 2,
-      "rules": ["witch-elves"]
+      "rules": [
+        "witch-elves"
+      ]
     },
     {
       "id": "dark-riders",
@@ -62,7 +66,9 @@
       "points": 95,
       "min": null,
       "max": 3,
-      "rules": ["crossbows"]
+      "rules": [
+        "crossbows"
+      ]
     },
     {
       "id": "cold-one-knights",
@@ -78,7 +84,9 @@
       "min": null,
       "max": 3,
       "brigade": "own-only",
-      "rules": ["cold-ones"]
+      "rules": [
+        "cold-ones"
+      ]
     },
     {
       "id": "harpies",
@@ -93,7 +101,9 @@
       "points": 65,
       "min": null,
       "max": 1,
-      "rules": ["harpies"]
+      "rules": [
+        "harpies"
+      ]
     },
     {
       "id": "war-hydra",
@@ -109,7 +119,9 @@
       "min": null,
       "max": 1,
       "brigade": "never",
-      "rules": ["hydra"]
+      "rules": [
+        "hydra"
+      ]
     },
     {
       "id": "bolt-thrower",
@@ -124,7 +136,9 @@
       "points": 55,
       "min": null,
       "max": 1,
-      "rules": ["bolt-thrower"]
+      "rules": [
+        "bolt-thrower"
+      ]
     },
     {
       "id": "general",
@@ -140,8 +154,13 @@
       "min": 1,
       "max": 1,
       "fixed": true,
-      "mounts": ["manticore", "chariot"],
-      "rules": ["general"]
+      "mounts": [
+        "manticore",
+        "chariot"
+      ],
+      "rules": [
+        "general"
+      ]
     },
     {
       "id": "hero",
@@ -156,7 +175,10 @@
       "points": 80,
       "min": null,
       "max": 1,
-      "mounts": ["manticore", "chariot"],
+      "mounts": [
+        "manticore",
+        "chariot"
+      ],
       "rules": []
     },
     {
@@ -172,7 +194,11 @@
       "points": 80,
       "min": null,
       "max": 1,
-      "mounts": ["manticore", "chariot", "cauldron"],
+      "mounts": [
+        "manticore",
+        "chariot",
+        "cauldron"
+      ],
       "rules": []
     }
   ],
@@ -185,7 +211,9 @@
       "points": 80,
       "min": null,
       "max": 1,
-      "rules": ["manticore"]
+      "rules": [
+        "manticore"
+      ]
     },
     {
       "id": "chariot",
@@ -207,7 +235,9 @@
       "max": 1,
       "armyMax": 1,
       "requiresUnit": "witch-elves",
-      "rules": ["cauldron"]
+      "rules": [
+        "cauldron"
+      ]
     }
   ],
   "specialRules": [
@@ -263,28 +293,28 @@
       "name": "Doom Bolt",
       "cast": "5+",
       "range": "30cm",
-      "text": "A bolt of pure malicious darkness arcs from the Sorceress's fingertip and stabs towards the foes of the Dark Elves. Draw an imaginary line 30cm long from the Sorceress's stand in any direction you wish. The line passes through any intervening units, but not beyond terrain that would normally stop a missile shot, for example over the crest of a hill, more than 2cm of woodland, and so forth. Each unit under the line takes three shooting attacks worked out in the usual way. This spell can affect several units and will affect all units that fall beneath the line, including your own. Unengaged units can be driven back by a Doom Bolt as with ordinary shooting, even including friends. Engaged units cannot be driven back by the Doom Bolt, but carry over any hits scored into the first round of combat. Any hits scored count as having been struck in the combat itself."
+      "text": "A 30cm line from the caster. It stops at terrain that blocks shooting. Each unit under the line, friend or foe, takes 3 shooting attacks. Unengaged units can be driven back. Hits on engaged units carry into the first combat round."
     },
     {
       "id": "black-horror",
       "name": "Black Horror",
       "cast": "6+",
       "range": "50cm",
-      "text": "A whirling vortex of dark energy surrounds and drags its victims into the infernal realms of Khaine, the Lord of Murder. This spell can be cast on an enemy unit the Sorceress can see and which is not engaged in combat. The unit suffers 4 Attacks with no saves for armour. A unit that takes hits from the Black Horror is not driven back. The vortex sucks its victims down, so they have no chance to avoid it."
+      "text": "One enemy unit the Sorceress can see, and not in combat. It takes 4 Attacks. Armour does not save. No drive back."
     },
     {
       "id": "dominion",
       "name": "Dominion",
       "cast": "4+",
       "range": "60cm",
-      "text": "Upon invoking the curse of the foul god Khaine, an unnatural and unbearable agony suffuses the body of his foes. This spell can be cast on any enemy unit within range, whether or not the Sorceress can see it. The spell lasts until the end of the opposing player's next turn. Whilst the spell lasts, the unit cannot charge, and if engaged in combat it will not pursue or advance. Even units that are otherwise obliged to charge, pursue, or advance will not do so if affected by Dominion."
+      "text": "One enemy unit. No line of sight is needed. Until the end of the enemy's next turn it cannot charge, pursue, or advance, even if it normally must."
     },
     {
       "id": "soul-stealer",
       "name": "Soul Stealer",
       "cast": "5+",
       "range": "N/A",
-      "text": "Invoking the daemons of the abyss, the Sorceress tears the souls from her enemies. The Sorceress can cast this spell if she has joined a unit in combat. The spell can be cast on any single enemy unit that is touching the unit the Sorceress has joined. The target takes three attacks worked out in the usual way. Targets get no armour saving throws: all Armour values count as 0. Any hits scored are carried over into the first round of combat and count as having been struck in the first round when working out combat results."
+      "text": "The caster has joined a unit in combat. One enemy unit touching it takes 3 attacks. No armour save. Hits carry into the first combat round."
     }
   ]
 }

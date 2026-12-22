@@ -1,0 +1,22 @@
+---
+description: Times Practice kids multiplication flash cards
+globs: projects/multiplication-flashcards/**
+alwaysApply: false
+---
+
+# Times Practice (`projects/multiplication-flashcards/`)
+
+Kids multiplication flash-card game.
+
+## Rules
+
+- One factor from the selected set; the other is random **1–10**
+- Groups: All, 1–5, 6–10 (saved in localStorage)
+- Lesson log by **first answer**; review missed cards after practice
+- Four multiple-choice answers per card
+- Each factor shows matching little apples to count (optional)
+- Stats: streak, first-right, first-wrong
+
+## Local URL
+
+http://localhost:3000/projects/multiplication-flashcards/

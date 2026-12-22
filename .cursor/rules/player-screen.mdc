@@ -1,0 +1,20 @@
+---
+description: Player Screen two-window image board for a second monitor
+globs: projects/player-screen/**
+alwaysApply: false
+---
+
+# Player Screen (`projects/player-screen/`)
+
+Windows-first picture board. The control page lists images from a local folder. The display window shows the clicked image on another monitor.
+
+## Local URL
+
+http://localhost:3000/projects/player-screen/
+
+## Notes
+
+- Control: `index.html` + `app.js`. Display: `display.html` + `display.js`.
+- The two windows talk with `BroadcastChannel` named `denlockhart-player-screen`.
+- Same PC only. Images are not uploaded.
+- Folder pick uses `showDirectoryPicker` in Brave, Edge, or Chrome, with a directory input and drag-drop as fallbacks.

@@ -32,7 +32,9 @@
       "points": 90,
       "min": null,
       "max": 2,
-      "rules": ["blunderbusses"]
+      "rules": [
+        "blunderbusses"
+      ]
     },
     {
       "id": "hobgoblins",
@@ -47,7 +49,9 @@
       "points": 45,
       "min": null,
       "max": null,
-      "rules": ["hobgoblins"]
+      "rules": [
+        "hobgoblins"
+      ]
     },
     {
       "id": "black-orcs",
@@ -77,7 +81,9 @@
       "points": 40,
       "min": null,
       "max": 2,
-      "rules": ["orc-slaves"]
+      "rules": [
+        "orc-slaves"
+      ]
     },
     {
       "id": "hobgoblin-wolf-riders",
@@ -92,7 +98,9 @@
       "points": 75,
       "min": null,
       "max": null,
-      "rules": ["hobgoblins"]
+      "rules": [
+        "hobgoblins"
+      ]
     },
     {
       "id": "bull-centaurs",
@@ -122,7 +130,9 @@
       "points": 90,
       "min": null,
       "max": 1,
-      "rules": ["earthshaker-cannon"]
+      "rules": [
+        "earthshaker-cannon"
+      ]
     },
     {
       "id": "death-rocket",
@@ -137,7 +147,9 @@
       "points": 60,
       "min": null,
       "max": 1,
-      "rules": ["death-rocket"]
+      "rules": [
+        "death-rocket"
+      ]
     },
     {
       "id": "bolt-thrower",
@@ -152,7 +164,9 @@
       "points": 65,
       "min": null,
       "max": 1,
-      "rules": ["bolt-thrower"]
+      "rules": [
+        "bolt-thrower"
+      ]
     },
     {
       "id": "general",
@@ -168,7 +182,9 @@
       "min": 1,
       "max": 1,
       "fixed": true,
-      "mounts": ["great-taurus"],
+      "mounts": [
+        "great-taurus"
+      ],
       "rules": [],
       "bonuses": [
         {
@@ -177,8 +193,12 @@
           "points": 25,
           "max": 1,
           "castsSpells": true,
-          "itemBearers": ["wizard"],
-          "rules": ["sorcerer-lord"]
+          "itemBearers": [
+            "wizard"
+          ],
+          "rules": [
+            "sorcerer-lord"
+          ]
         }
       ]
     },
@@ -195,7 +215,9 @@
       "points": 80,
       "min": null,
       "max": 1,
-      "mounts": ["great-taurus"],
+      "mounts": [
+        "great-taurus"
+      ],
       "rules": []
     },
     {
@@ -211,7 +233,10 @@
       "points": 90,
       "min": null,
       "max": 1,
-      "mounts": ["great-taurus", "lammasu"],
+      "mounts": [
+        "great-taurus",
+        "lammasu"
+      ],
       "rules": []
     }
   ],
@@ -224,7 +249,9 @@
       "points": 80,
       "min": null,
       "max": 1,
-      "rules": ["great-taurus"]
+      "rules": [
+        "great-taurus"
+      ]
     },
     {
       "id": "lammasu",
@@ -235,7 +262,9 @@
       "min": null,
       "max": 1,
       "armyMax": 1,
-      "rules": ["lammasu"]
+      "rules": [
+        "lammasu"
+      ]
     }
   ],
   "specialRules": [
@@ -291,28 +320,28 @@
       "name": "Flaming Hand",
       "cast": "4+",
       "range": "N/A",
-      "text": "The Sorcerer's hand glows like molten steel as he calls forth the strength of the forges of the earth. This can only be cast if the Sorcerer has joined a unit in combat. The spell automatically makes three attacks on one enemy unit which is touching the unit the Sorcerer has joined. These are worked out in the usual way. Any hits scored are carried over into the first round of combat and count as having been struck in combat."
+      "text": "The Sorcerer has joined a unit in combat. One enemy unit touching it takes 3 attacks. Hits carry into the first combat round."
     },
     {
       "id": "volcanic-eruption",
       "name": "Volcanic Eruption",
       "cast": "6+",
       "range": "30cm",
-      "text": "The Sorcerer calls forth a storm of magma from beneath the earth. Each enemy unit within 30cm of the Sorcerer's stand takes 3 Attacks worked out in the normal way. A unit is not driven back by the Volcanic Eruption. Engaged units carry over any hits scored into the first round of combat, and hits caused by the Volcanic Eruption count as having been struck in the combat itself."
+      "text": "Every enemy unit within 30cm takes 3 Attacks. No drive back. Hits on engaged units carry into the first combat round."
     },
     {
       "id": "word-of-fear",
       "name": "Word of Fear",
       "cast": "4+",
       "range": "30cm",
-      "text": "The Sorcerer speaks a blasphemous litany that instils fear in the hearts of his enemies. This spell can be cast on a friendly unit within range, whether or not the Sorcerer can see it. The unit counts as causing terror for the duration of the Combat phase."
+      "text": "One friendly unit. No line of sight is needed. It causes terror during the Combat phase."
     },
     {
       "id": "meteor-storm",
       "name": "Meteor Storm",
       "cast": "5+",
       "range": "30cm",
-      "text": "The Sorcerer hurls flaming stones from his fingertips toward the enemy, battering everything in its path. Draw an imaginary line 30cm long extending from the Sorcerer's stand in any direction you wish. The line will pass through any intervening units but not beyond terrain that would normally stop a missile shot, for example over the crest of a hill, more than 2cm of woodland, and so forth. Each unit under the line takes three shooting attacks worked out in the usual way. This spell can easily affect several units and will affect all units that fall beneath its path, including your own. Unengaged units can be driven back by the Meteor Storm as with ordinary shooting. Engaged units cannot be driven back, but carry over any hits that are scored into the first round of combat. Hits caused by the Meteor Storm count as having been struck in the combat itself."
+      "text": "A 30cm line from the caster. It stops at terrain that blocks shooting. Each unit under the line, friend or foe, takes 3 shooting attacks. Unengaged units can be driven back. Hits on engaged units carry into the first combat round."
     }
   ]
 }

@@ -189,6 +189,16 @@ body {
   font-size: 8.3pt;
 }
 
+.ref-box .note-heading {
+  margin: 0.05in 0 0.02in;
+  font-weight: 700;
+}
+
+.ref-box ul {
+  margin: 0;
+  padding-left: 1em;
+}
+
 .spore-mines,
 .terrain-rules {
   margin-top: 0.12in;

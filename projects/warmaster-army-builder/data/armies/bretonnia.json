@@ -3,7 +3,9 @@
   "name": "Bretonnia",
   "source": "Warmaster Armies v2.26, Bretonnian army list",
   "sourceNote": "Profiles, min/max, special rules, and spells are from the Bretonnian selector in Warmaster Armies v2.26. A Unicorn is a mount for the Enchantress only. A Pegasus can be ridden by the General, a Hero, or the Enchantress. A Hippogriff can be ridden by the General or a Hero. The Grail Reliquae can be given to one Peasant unit in the whole army. One magic item per character and one magic standard per unit.",
-  "armyRules": ["feudal-society"],
+  "armyRules": [
+    "feudal-society"
+  ],
   "units": [
     {
       "id": "men-at-arms",
@@ -48,14 +50,18 @@
       "points": 30,
       "min": null,
       "max": 4,
-      "rules": ["peasants"],
+      "rules": [
+        "peasants"
+      ],
       "bonuses": [
         {
           "id": "grail-reliquae",
           "name": "Grail Reliquae",
           "points": 60,
           "armyMax": 1,
-          "rules": ["grail-reliquae"]
+          "rules": [
+            "grail-reliquae"
+          ]
         }
       ]
     },
@@ -87,7 +93,9 @@
       "points": 110,
       "min": 1,
       "max": null,
-      "rules": ["knights"]
+      "rules": [
+        "knights"
+      ]
     },
     {
       "id": "grail-knights",
@@ -102,7 +110,10 @@
       "points": 120,
       "min": null,
       "max": 1,
-      "rules": ["knights", "grail-knights"]
+      "rules": [
+        "knights",
+        "grail-knights"
+      ]
     },
     {
       "id": "pegasus-knights",
@@ -117,7 +128,10 @@
       "points": 80,
       "min": null,
       "max": 1,
-      "rules": ["knights", "pegasus-knights"]
+      "rules": [
+        "knights",
+        "pegasus-knights"
+      ]
     },
     {
       "id": "trebuchet",
@@ -132,7 +146,9 @@
       "points": 100,
       "min": null,
       "max": 1,
-      "rules": ["trebuchet"]
+      "rules": [
+        "trebuchet"
+      ]
     },
     {
       "id": "general",
@@ -148,7 +164,10 @@
       "min": 1,
       "max": 1,
       "fixed": true,
-      "mounts": ["pegasus", "hippogriff"],
+      "mounts": [
+        "pegasus",
+        "hippogriff"
+      ],
       "rules": []
     },
     {
@@ -164,7 +183,10 @@
       "points": 80,
       "min": null,
       "max": 2,
-      "mounts": ["pegasus", "hippogriff"],
+      "mounts": [
+        "pegasus",
+        "hippogriff"
+      ],
       "rules": []
     },
     {
@@ -180,7 +202,10 @@
       "points": 45,
       "min": null,
       "max": 1,
-      "mounts": ["unicorn", "pegasus"],
+      "mounts": [
+        "unicorn",
+        "pegasus"
+      ],
       "rules": []
     }
   ],
@@ -193,7 +218,9 @@
       "points": 15,
       "min": null,
       "max": 1,
-      "rules": ["unicorn"]
+      "rules": [
+        "unicorn"
+      ]
     },
     {
       "id": "pegasus",
@@ -203,7 +230,9 @@
       "points": 15,
       "min": null,
       "max": 1,
-      "rules": ["pegasus"]
+      "rules": [
+        "pegasus"
+      ]
     },
     {
       "id": "hippogriff",
@@ -213,7 +242,9 @@
       "points": 80,
       "min": null,
       "max": 1,
-      "rules": ["hippogriff"]
+      "rules": [
+        "hippogriff"
+      ]
     }
   ],
   "specialRules": [
@@ -274,28 +305,28 @@
       "name": "Shield of Combat",
       "cast": "4+",
       "range": "Joined unit",
-      "text": "The enemy's blows are magically deflected. An Enchantress can cast this on a unit she has joined. It lasts until the end of the opposing player's following turn. The unit can re-roll any failed armour rolls during the Combat phase. This does not include hits from enemy missiles during a charge, which count as shooting and are covered by Aerial Shield. Only a single re-roll is permitted."
+      "text": "A unit the Enchantress has joined. Until the end of the enemy's next turn it may re-roll failed armour saves in combat. Not shooting hits from a charge. One re-roll only."
     },
     {
       "id": "eerie-mist",
       "name": "Eerie Mist",
       "cast": "4+",
       "range": "30cm",
-      "text": "An eerie mist rises about an enemy unit. Cast on any enemy unit within range, whether or not the Enchantress can see it. It lasts until the end of the opposing player's following turn. The unit cannot use its initiative. Any order given to the unit, or to a brigade it is part of, suffers a -1 Command penalty."
+      "text": "One enemy unit. No line of sight is needed. Until the end of the enemy's next turn it cannot use its initiative, and orders to it or its brigade are at -1 Command."
     },
     {
       "id": "aerial-shield",
       "name": "Aerial Shield",
       "cast": "5+",
       "range": "30cm",
-      "text": "Enemy missiles vanish in mid-air. Cast on a friendly unit whether or not the Enchantress can see it. The spell lasts until the beginning of the next Bretonnian Shooting phase. Enemies that shoot at the enchanted unit get -1 on shooting rolls. The roll to hit can never become worse than 6+, so a fortified unit is still hit on 6+."
+      "text": "One friendly unit. No line of sight is needed. Until your next Shooting phase, enemies are at -1 to hit when shooting it. The roll is never worse than 6+."
     },
     {
       "id": "ladys-favour",
       "name": "Lady's Favour",
       "cast": "5+",
       "range": "30cm",
-      "text": "A vision of the Lady leads the Bretonnians into battle or away from danger. Cast on any unengaged friendly unit within range, whether or not the Enchantress can see it. It affects only that unit, never a brigade, and no supporting charge is possible. The unit can be moved as if it had received an order in the Command phase. Characters who have joined the unit do not move with it."
+      "text": "One unengaged friendly unit. No line of sight is needed. It is not a brigade order, and there is no supporting charge. Move it as if it had an order. Joined characters stay where they are."
     }
   ]
 }

@@ -17,7 +17,9 @@
       "points": 30,
       "min": 4,
       "max": null,
-      "rules": ["goblins"]
+      "rules": [
+        "goblins"
+      ]
     },
     {
       "id": "squig-herd",
@@ -47,7 +49,9 @@
       "points": 110,
       "min": null,
       "max": 4,
-      "rules": ["trolls"]
+      "rules": [
+        "trolls"
+      ]
     },
     {
       "id": "wolf-riders",
@@ -62,7 +66,9 @@
       "points": 60,
       "min": 2,
       "max": null,
-      "rules": ["wolf-riders"]
+      "rules": [
+        "wolf-riders"
+      ]
     },
     {
       "id": "wolf-chariots",
@@ -93,7 +99,9 @@
       "min": null,
       "max": 2,
       "brigade": "never",
-      "rules": ["pump-wagon"]
+      "rules": [
+        "pump-wagon"
+      ]
     },
     {
       "id": "giant",
@@ -109,7 +117,9 @@
       "min": null,
       "max": 1,
       "brigade": "own-only",
-      "rules": ["giant"]
+      "rules": [
+        "giant"
+      ]
     },
     {
       "id": "doom-diver",
@@ -124,7 +134,9 @@
       "points": 80,
       "min": null,
       "max": 1,
-      "rules": ["doom-diver"]
+      "rules": [
+        "doom-diver"
+      ]
     },
     {
       "id": "spear-chukka",
@@ -139,7 +151,9 @@
       "points": 65,
       "min": null,
       "max": 2,
-      "rules": ["spear-chukka"]
+      "rules": [
+        "spear-chukka"
+      ]
     },
     {
       "id": "goblin-warboss",
@@ -155,7 +169,10 @@
       "min": 1,
       "max": 1,
       "fixed": true,
-      "mounts": ["chariot", "wyvern"],
+      "mounts": [
+        "chariot",
+        "wyvern"
+      ],
       "rules": []
     },
     {
@@ -171,7 +188,10 @@
       "points": 45,
       "min": null,
       "max": 4,
-      "mounts": ["chariot", "wyvern"],
+      "mounts": [
+        "chariot",
+        "wyvern"
+      ],
       "rules": []
     },
     {
@@ -187,7 +207,10 @@
       "points": 30,
       "min": null,
       "max": 2,
-      "mounts": ["chariot", "wyvern"],
+      "mounts": [
+        "chariot",
+        "wyvern"
+      ],
       "rules": []
     }
   ],
@@ -200,7 +223,9 @@
       "points": 5,
       "min": null,
       "max": 1,
-      "rules": ["chariot"]
+      "rules": [
+        "chariot"
+      ]
     },
     {
       "id": "wyvern",
@@ -210,7 +235,9 @@
       "points": 80,
       "min": null,
       "max": 1,
-      "rules": ["wyvern"]
+      "rules": [
+        "wyvern"
+      ]
     }
   ],
   "specialRules": [
@@ -266,28 +293,28 @@
       "name": "Mork Save Uz!",
       "cast": "5+",
       "range": "30cm",
-      "text": "The Shaman summons the power of Mork to protect the greenskins from the enemy. This spell can be cast on any friendly unit within 30cm of the Shaman. The unit gains a 5+ save worked out in the usual manner until the beginning of their next turn. If the unit already has a saving roll then it can choose which one to make, but it may not take both."
+      "text": "One friendly unit within 30cm gets a 5+ save until your next turn. If it already has a save, choose one. It cannot take both."
     },
     {
       "id": "gerroff",
       "name": "Gerroff!!!",
       "cast": "5+",
       "range": "60cm",
-      "text": "The voice of Gork booms out across the battlefield, driving back his foes with a rancid gale-force yell. This spell can be cast on any unengaged enemy unit within range regardless of whether the Shaman can see it or not. The spell cannot be cast on a unit engaged in combat. The enemy unit is driven back 1D6 x 5cm towards its own table edge. This is treated in the same way as a drive back from shooting, except that the direction is established by determining the shortest route to the table edge. A unit cannot be routed by a drive back from a Gerroff spell. If the unit leaves the table edge it must roll as described in the main Warmaster rules."
+      "text": "One unengaged enemy unit. No line of sight is needed. Drive it back 1D6 x 5cm toward its own table edge, by the shortest route. This cannot rout it. If it leaves the table, roll as usual."
     },
     {
       "id": "brain-busta",
       "name": "Brain Busta",
       "cast": "5+",
       "range": "30cm",
-      "text": "A fearsome bolt of pure Waaagh! energy issues from the Shaman's outstretched hand and strikes an enemy unit. The Shaman must be able to see his target to use this spell, and it cannot be directed at a unit engaged in combat. Brain Busta is treated like three ordinary shooting attacks except that armour saves have no effect. All targets count as having no armour. A unit can be driven back by Brain Busta as with ordinary shooting."
+      "text": "One enemy unit the caster can see, and not in combat. Three shooting attacks. Armour does not save. The unit can be driven back."
     },
     {
       "id": "waaagh",
       "name": "Waaagh!",
       "cast": "4+",
       "range": "30cm",
-      "text": "The Shaman summons the power of the mighty Waaagh! to invigorate the greenskins. This spell can be cast on a friendly unit of Goblins engaged in combat, including Squig Herds, Wolf Riders, Wolf Chariots, and Pump Wagons, but not Trolls, Giants, or other non-greenskins. The spell can be cast regardless of whether the Shaman can see the target or not. The spell lasts for the duration of the following Combat phase. Every stand in the unit, including characters that have joined the unit, adds +1 to its Attacks value."
+      "text": "One friendly Goblin unit in combat, including Squig Herds, Wolf Riders, Wolf Chariots, and Pump Wagons. Not Trolls, Giants, or other non-greenskins. No line of sight is needed. During the next Combat phase every stand, including characters, gets +1 Attack."
     }
   ]
 }

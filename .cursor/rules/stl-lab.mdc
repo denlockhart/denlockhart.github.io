@@ -1,0 +1,21 @@
+---
+description: STL Lab printable model viewer/downloads
+globs: projects/stl-lab/**
+alwaysApply: false
+---
+
+# STL Lab (`projects/stl-lab/`)
+
+Public project: view and download code-generated STL models.
+
+## Local URL
+
+http://localhost:3000/projects/stl-lab/
+
+## Notes
+
+- Models live in `projects/stl-lab/models/`
+- Reference images and Meshy prompts live in `projects/stl-lab/refs/`
+- Whenever a reference image is generated, copy it into `projects/stl-lab/refs/` as well as showing it in chat
+- Regenerate dwarf warrior with `node scripts/generate-dwarf-warrior-stl.mjs`
+- Preview uses Three.js (CDN import map) + STLLoader

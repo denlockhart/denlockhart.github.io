@@ -72,8 +72,19 @@ Site URL: **http://localhost:3000/**
 | Home | http://localhost:3000/ |
 | Army Builder | http://localhost:3000/projects/army-builder/ |
 | HIIT Timer | http://localhost:3000/projects/hiit-timer/ |
+| Voice Timer | http://localhost:3000/projects/voice-timer/ |
+| Stratagem Sleeves | http://localhost:3000/projects/stratagem-sleeves/ |
 | Tyranids QRS | http://localhost:3000/projects/tyranid-qrs/ |
+| Market Day | http://localhost:3000/projects/stock-game/ |
+| Plus Practice | http://localhost:3000/projects/addition-flashcards/ |
+| Times Practice | http://localhost:3000/projects/multiplication-flashcards/ |
+| The Viking Witch | http://localhost:3000/projects/viking-witch/ |
+| The Midnight Conclave | http://localhost:3000/projects/heroic-adventures/ |
+| Kings of War Army Builder | http://localhost:3000/projects/kow-army-builder/ |
 | Warmaster Army Builder | http://localhost:3000/projects/warmaster-army-builder/ |
+| Warmaster Combat | http://localhost:3000/projects/warmaster-combat/ |
+| Player Screen | http://localhost:3000/projects/player-screen/ |
+| Portrait | http://localhost:3000/projects/portrait/ |
 
 Use `/projects/<slug>/` paths locally (Netlify short URLs may not work with `serve`).
 

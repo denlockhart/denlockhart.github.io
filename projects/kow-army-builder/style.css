@@ -263,6 +263,34 @@ button.catalog-item {
 .order-item { margin-bottom: 0.65rem; }
 .order-item strong { color: var(--gold); }
 
+.list-special-rules,
+.list-spells,
+.list-artefacts {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.65rem;
+}
+.list-special-rules h3,
+.list-spells h3,
+.list-artefacts h3 {
+  margin: 0.4rem 0 0;
+  color: var(--gold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+}
+.rule-item {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.15);
+}
+.rule-item strong { color: var(--gold); display: block; margin-bottom: 0.25rem; }
+.unit-rules { margin-top: 0.35rem; }
+.unit-rules p { margin: 0.2rem 0 0; font-size: 0.82rem; color: var(--cream); }
+.unit-rules strong { color: var(--gold); }
+.rule-item .meta { margin: 0; font-size: 0.85rem; }
+
 .saved-wrap { margin-top: 1.25rem; }
 .saved-wrap h3 {
   margin: 0 0 0.5rem;
@@ -324,6 +352,7 @@ footer {
 footer a { color: var(--gold); }
 
 .print-sheet { display: none; }
+.print-sheet.printing { display: block; }
 
 @media print {
   header, footer, #screen-setup, #screen-builder, #error-box, dialog {
@@ -340,6 +369,17 @@ footer a { color: var(--gold); }
     margin: 0 0 0.25rem;
     font-size: 16pt;
   }
+  .print-sheet h2 { break-after: avoid; page-break-after: avoid; }
+  .print-sheet h2.after-gap { margin-top: 2.4em; }
+  .print-sheet .print-rule {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin: 0 0 1.15em;
+  }
+  .print-sheet .print-rule strong { display: block; }
+  .print-sheet .print-rule p { margin: 0.15rem 0 0; }
+  .print-sheet .unit-rules { margin-top: 0.35rem; }
+  .print-sheet .unit-rules p { margin: 0.2rem 0 0; font-size: 9pt; color: #111; }
   .print-sheet .print-meta {
     margin: 0 0 0.75rem;
     color: #444;
@@ -358,4 +398,6 @@ footer a { color: var(--gold); }
   .print-sheet th { font-size: 9pt; text-transform: uppercase; }
   .print-sheet .pts { text-align: right; white-space: nowrap; }
   .print-sheet .fine { font-size: 9pt; color: #444; }
+  .print-sheet .rules-table { margin-top: 0.35rem; }
+  .print-sheet .rules-table td:first-child { width: 28%; vertical-align: top; }
 }

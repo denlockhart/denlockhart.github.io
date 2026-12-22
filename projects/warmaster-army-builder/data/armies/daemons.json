@@ -3,7 +3,10 @@
   "name": "Daemons",
   "source": "Warmaster Armies v2.26, Daemon army list",
   "sourceNote": "Profiles, min/max, special rules, and spells are from the Daemon selector in Warmaster Armies v2.26. Daemonic Wings and the Favour of the Gods are options for Daemon characters, one of each per full 1,000 points. Any Daemon character may ride a Chariot. The Daemon Overlord may take wizard powers for 25 points, and then may take one General or Wizard magic item. Daemon Swarms cannot be given magic items. One magic item per character and one magic standard per unit.",
-  "armyRules": ["ignore-terror", "daemonic-instability"],
+  "armyRules": [
+    "ignore-terror",
+    "daemonic-instability"
+  ],
   "units": [
     {
       "id": "daemon-horde",
@@ -34,7 +37,9 @@
       "min": null,
       "max": 4,
       "noMagic": true,
-      "rules": ["daemon-swarm"]
+      "rules": [
+        "daemon-swarm"
+      ]
     },
     {
       "id": "daemon-cavalry",
@@ -109,7 +114,9 @@
       "points": 80,
       "min": null,
       "max": 1,
-      "rules": ["daemon-flyers"]
+      "rules": [
+        "daemon-flyers"
+      ]
     },
     {
       "id": "greater-daemon",
@@ -124,7 +131,9 @@
       "points": 280,
       "min": null,
       "max": 1,
-      "rules": ["greater-daemon"]
+      "rules": [
+        "greater-daemon"
+      ]
     },
     {
       "id": "daemon-overlord",
@@ -140,29 +149,39 @@
       "min": 1,
       "max": 1,
       "fixed": true,
-      "mounts": ["chariot"],
-      "rules": ["daemon-overlord"],
+      "mounts": [
+        "chariot"
+      ],
+      "rules": [
+        "daemon-overlord"
+      ],
       "bonuses": [
         {
           "id": "wizard-powers",
           "name": "Wizard powers",
           "points": 25,
           "castsSpells": true,
-          "itemBearers": ["wizard"]
+          "itemBearers": [
+            "wizard"
+          ]
         },
         {
           "id": "daemonic-wings",
           "name": "Daemonic Wings",
           "points": 10,
           "max": 1,
-          "rules": ["daemonic-wings"]
+          "rules": [
+            "daemonic-wings"
+          ]
         },
         {
           "id": "favour-of-the-gods",
           "name": "Favour of the Gods",
           "points": 50,
           "max": 1,
-          "rules": ["favour-of-the-gods"]
+          "rules": [
+            "favour-of-the-gods"
+          ]
         }
       ]
     },
@@ -179,7 +198,9 @@
       "points": 80,
       "min": null,
       "max": 1,
-      "mounts": ["chariot"],
+      "mounts": [
+        "chariot"
+      ],
       "rules": [],
       "bonuses": [
         {
@@ -187,14 +208,18 @@
           "name": "Daemonic Wings",
           "points": 10,
           "max": 1,
-          "rules": ["daemonic-wings"]
+          "rules": [
+            "daemonic-wings"
+          ]
         },
         {
           "id": "favour-of-the-gods",
           "name": "Favour of the Gods",
           "points": 50,
           "max": 1,
-          "rules": ["favour-of-the-gods"]
+          "rules": [
+            "favour-of-the-gods"
+          ]
         }
       ]
     },
@@ -211,7 +236,9 @@
       "points": 90,
       "min": null,
       "max": 1,
-      "mounts": ["chariot"],
+      "mounts": [
+        "chariot"
+      ],
       "rules": [],
       "bonuses": [
         {
@@ -219,14 +246,18 @@
           "name": "Daemonic Wings",
           "points": 10,
           "max": 1,
-          "rules": ["daemonic-wings"]
+          "rules": [
+            "daemonic-wings"
+          ]
         },
         {
           "id": "favour-of-the-gods",
           "name": "Favour of the Gods",
           "points": 50,
           "max": 1,
-          "rules": ["favour-of-the-gods"]
+          "rules": [
+            "favour-of-the-gods"
+          ]
         }
       ]
     }
@@ -240,7 +271,9 @@
       "points": 5,
       "min": null,
       "max": 1,
-      "rules": ["chariot"]
+      "rules": [
+        "chariot"
+      ]
     }
   ],
   "specialRules": [
@@ -296,28 +329,28 @@
       "name": "Summon Daemons",
       "cast": "4+",
       "range": "60cm",
-      "text": "Fresh Daemons emerge from the warp. Cast on any friendly Daemon unit that started as three stands and has lost one or two stands, whether or not the Wizard can see it. The unit regains one stand, placed behind, in front of, or beside another stand from the same unit and facing the same way. If the unit is in combat, the new stand may be placed touching the enemy and counts as charging if the unit charged. If the stand cannot be placed, the spell does not work."
+      "text": "One friendly Daemon unit that started with 3 stands and has lost at least one. No line of sight is needed. It regains one stand, placed next to another stand and facing the same way. In combat the new stand may touch the enemy and counts as charging if the unit charged. If it cannot be placed, the spell fails."
     },
     {
       "id": "daemonic-rage",
       "name": "Daemonic Rage",
       "cast": "5+",
       "range": "30cm",
-      "text": "This spell affects every friendly unit within range and lasts for the following Combat phase. Every unit gains +1 Attack. That attack can be allocated to any stand in the unit, and can be allocated to a different stand in each combat round."
+      "text": "During the next Combat phase, every friendly unit within 30cm gets +1 Attack. Put that attack on any stand, and you may change which stand each round."
     },
     {
       "id": "sorcerous-blast",
       "name": "Sorcerous Blast",
       "cast": "5+",
       "range": "30cm",
-      "text": "A bolt of black lightning strikes the foe. Cast on an enemy unit the Wizard can see that is not engaged in combat. It is treated like three ordinary shooting attacks except that armour has no effect: all targets count as having no armour. A unit can be driven back as with ordinary shooting."
+      "text": "One enemy unit the caster can see, and not in combat. Three shooting attacks. Armour does not save. The unit can be driven back."
     },
     {
       "id": "frenzy-of-chaos",
       "name": "Frenzy of Chaos",
       "cast": "6+",
       "range": "30cm",
-      "text": "Cast on a friendly unit that is engaged in combat and within range. The Wizard does not have to see the target. The effect lasts until the end of the following Combat phase. The unit can re-roll any failed attacks in combat. A dice that has already been re-rolled cannot be re-rolled again."
+      "text": "One friendly unit in combat. No line of sight is needed. Until the end of the next Combat phase it re-rolls failed combat attacks. A dice cannot be re-rolled twice."
     }
   ]
 }

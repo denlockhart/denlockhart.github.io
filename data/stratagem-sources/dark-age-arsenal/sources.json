@@ -1,0 +1,22 @@
+{
+  "detachmentName": "Dark Age Arsenal",
+  "outputSlug": "dark-age-arsenal",
+  "faction": "Dark Angels",
+  "filterValue": "DA",
+  "importedFrom": "DarkAngels More.pdf",
+  "importedAt": "2026-06-27T18:53:16.481Z",
+  "cards": [
+    {
+      "name": "SEARING BURSTS",
+      "file": "searing-bursts.png"
+    },
+    {
+      "name": "NO SACRIFICE TOO GREAT",
+      "file": "no-sacrifice-too-great.png"
+    },
+    {
+      "name": "REVELATION OF GUILT",
+      "file": "revelation-of-guilt.png"
+    }
+  ]
+}

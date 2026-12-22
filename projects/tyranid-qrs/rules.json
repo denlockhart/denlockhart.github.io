@@ -115,27 +115,6 @@
       "id": "talons-of-the-norn-queen",
       "name": "Talons of the Norn Queen",
       "source": "Tyranid 2.pdf p3",
-      "detachmentRule": {
-        "name": "Higher Imperatives",
-        "text": "Friendly NORN EMISSARY and NORN ASSIMILATOR units:",
-        "bullets": [
-          "Protean Purpose (once per battle, per unit): In your Command phase, re-select Singular Purpose (replaces previous choice)."
-        ]
-      },
-      "enhancements": [
-        {
-          "name": "Destabilising Predation",
-          "pts": 15,
-          "restriction": "NORN EMISSARY",
-          "effect": "Ranged attacks have [ANTI-CHARACTER 2+]."
-        },
-        {
-          "name": "Synatoprescience",
-          "pts": 15,
-          "restriction": "NORN ASSIMILATOR",
-          "effect": "4+ invulnerable save."
-        }
-      ],
       "stratagems": [
         {
           "name": "Catalytic Biofortification",
@@ -159,12 +138,29 @@
           "effect": "One enemy unit hit is Tethered until start of your next Command phase (-2\" Move)."
         }
       ],
-      "reference": {
-        "title": "Singular Purpose (Norn Emissary / Assimilator)",
-        "bullets": [
-          "Command phase: select one objective marker or one enemy unit.",
-          "Objective: while in range, FNP 4+ and OC 15.",
-          "Enemy unit: re-roll Hit and Wound vs that unit until your next Command phase."
+      "currentList": {
+        "title": "My current List",
+        "sections": [
+          {
+            "heading": "Norn Emissary",
+            "bullets": [
+              "Singular Purpose: Select an objective; while within range of that objective, FNP 5+ and 15 OC.",
+              "4+ FNP against mortals."
+            ]
+          },
+          {
+            "heading": "Norn Assimilator",
+            "bullets": [
+              "Singular Purpose: Select an objective; while within range of that objective, FNP 5+ and 15 OC.",
+              "4+ Invulnerable Save (30pt enhancement)."
+            ]
+          },
+          {
+            "heading": "Talons of the Norn Queen",
+            "bullets": [
+              "Allows a once per game change to the Singular Purpose ability. Probably will not use this."
+            ]
+          }
         ]
       }
     }

@@ -47,7 +47,9 @@
       "points": 65,
       "min": null,
       "max": 4,
-      "rules": ["guards"]
+      "rules": [
+        "guards"
+      ]
     },
     {
       "id": "knights",
@@ -77,7 +79,9 @@
       "points": 75,
       "min": null,
       "max": null,
-      "rules": ["desert-riders"]
+      "rules": [
+        "desert-riders"
+      ]
     },
     {
       "id": "camel-riders",
@@ -92,7 +96,9 @@
       "points": 100,
       "min": null,
       "max": 2,
-      "rules": ["camel-riders"]
+      "rules": [
+        "camel-riders"
+      ]
     },
     {
       "id": "magic-carpets",
@@ -107,7 +113,9 @@
       "points": 85,
       "min": null,
       "max": 1,
-      "rules": ["magic-carpets"]
+      "rules": [
+        "magic-carpets"
+      ]
     },
     {
       "id": "elephants",
@@ -122,7 +130,9 @@
       "points": 200,
       "min": null,
       "max": 1,
-      "rules": ["elephants"]
+      "rules": [
+        "elephants"
+      ]
     },
     {
       "id": "general",
@@ -138,7 +148,10 @@
       "min": 1,
       "max": 1,
       "fixed": true,
-      "mounts": ["flying-carpet", "elephant"],
+      "mounts": [
+        "flying-carpet",
+        "elephant"
+      ],
       "rules": []
     },
     {
@@ -154,7 +167,10 @@
       "points": 80,
       "min": null,
       "max": 2,
-      "mounts": ["flying-carpet", "elephant"],
+      "mounts": [
+        "flying-carpet",
+        "elephant"
+      ],
       "rules": []
     },
     {
@@ -170,7 +186,11 @@
       "points": 45,
       "min": null,
       "max": 1,
-      "mounts": ["flying-carpet", "elephant", "djinn"],
+      "mounts": [
+        "flying-carpet",
+        "elephant",
+        "djinn"
+      ],
       "rules": []
     }
   ],
@@ -183,7 +203,9 @@
       "points": 10,
       "min": null,
       "max": 1,
-      "rules": ["flying-carpet"]
+      "rules": [
+        "flying-carpet"
+      ]
     },
     {
       "id": "elephant",
@@ -193,7 +215,9 @@
       "points": 65,
       "min": null,
       "max": 1,
-      "rules": ["elephant-mount"]
+      "rules": [
+        "elephant-mount"
+      ]
     },
     {
       "id": "djinn",
@@ -203,7 +227,9 @@
       "points": 90,
       "min": null,
       "max": 1,
-      "rules": ["djinn"]
+      "rules": [
+        "djinn"
+      ]
     }
   ],
   "specialRules": [
@@ -254,28 +280,28 @@
       "name": "Sand Storm",
       "cast": "4+",
       "range": "30cm",
-      "text": "The Wizard commands the desert spirits to engulf his foes in a swirling cloud of choking sand and dust. The spell is cast upon the Wizard himself and affects all enemy units within 30cm of the stand. The spell lasts until the end of the opposing player's following turn. All enemy units within 30cm of the Arabian Wizard suffer a -1 Command penalty. This penalty is applied when each order is issued. A unit might be within 30cm of the Sorcerer for one order but not for a second."
+      "text": "Until the end of the enemy's next turn, enemy units within 30cm are at -1 Command. Check the distance when each order is issued."
     },
     {
       "id": "mirage",
       "name": "Mirage",
       "cast": "4+",
       "range": "60cm",
-      "text": "The Wizard creates the illusion of a huge host of fearsome warriors bearing down upon his foes. To use this spell the player needs an additional unit chosen from the Araby list. This can be infantry, cavalry, or monsters. This unit becomes the illusion and is immediately placed within 60cm of the Wizard and more than 20cm from any enemy units. The illusionary unit cannot move or fight, for it is not really there. The illusionary unit is treated as if it were real by the enemy until an enemy unit charges into contact with it, touches it as an incidental contact during combat, advances upon it, or brings it into combat in any other fashion. Command penalties are suffered for proximity, and enemy shooters must target the illusion if it is the closest target. It cannot be harmed. The illusionary unit is also dispelled immediately if the Araby player moves any of his units or characters through it. Whilst the Mirage unit is on the battlefield the Wizard cannot cast any other spells. If the player wishes the Wizard to cast a new spell, the Mirage comes to an end and the Wizard can then attempt a new spell as normal."
+      "text": "Place an extra Araby infantry, cavalry, or monster unit within 60cm of the Wizard and more than 20cm from enemies. It cannot move or fight. Enemies treat it as real for command and shooting until they touch it. It cannot be harmed. It vanishes if you move through it. While it remains, the Wizard cannot cast another spell."
     },
     {
       "id": "sunstrike",
       "name": "Sunstrike",
       "cast": "5+",
       "range": "30cm",
-      "text": "Bright beams of burning energy leap from the Wizard's eyes and scythe through all before him. Draw an imaginary line 30cm long from the Wizard's stand in any direction. The line passes through any intervening units, but not beyond terrain that would normally stop a missile shot, for example over the crest of a hill or through more than 2cm of woodland. Each unit under the line takes three shooting attacks worked out in the usual way, and all relevant modifiers are applied. This spell can affect several units and affects all units that fall beneath its path, including your own. Unengaged units can be driven back by Sunstrike as with ordinary shooting, whether friend or foe. Engaged units cannot be driven back, but carry over any hits that are scored into the first round of combat. Hits caused by the Sunstrike count as having been struck in the combat itself."
+      "text": "A 30cm line from the caster. It stops at terrain that blocks shooting. Each unit under the line, friend or foe, takes 3 shooting attacks. Unengaged units can be driven back. Hits on engaged units carry into the first combat round."
     },
     {
       "id": "curse-of-the-djinn",
       "name": "Curse of the Djinn",
       "cast": "6+",
       "range": "30cm",
-      "text": "The Wizard channels the immense power of the Djinn through his own body and lays a terrible curse upon his foes. The Wizard may cast this spell on an enemy unit within range. The target unit must re-roll all successful armour saves for the duration of the following close combat phase. If the Wizard has a Djinn, he adds +1 to his dice roll when casting this spell, and therefore casts successfully on a 5+."
+      "text": "One enemy unit. In the next close combat phase it re-rolls successful armour saves. A Djinn gives +1 to cast, so the spell is cast on a 5+."
     }
   ]
 }

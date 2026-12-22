@@ -62,7 +62,9 @@
       "points": 70,
       "min": null,
       "max": 1,
-      "rules": ["berserkers"]
+      "rules": [
+        "berserkers"
+      ]
     },
     {
       "id": "ulfwerener",
@@ -78,7 +80,9 @@
       "min": null,
       "max": 1,
       "noMagic": true,
-      "rules": ["ulfwerener"]
+      "rules": [
+        "ulfwerener"
+      ]
     },
     {
       "id": "hird-horsemen",
@@ -109,7 +113,9 @@
       "min": null,
       "max": 1,
       "brigade": "own-only",
-      "rules": ["storm-giant"]
+      "rules": [
+        "storm-giant"
+      ]
     },
     {
       "id": "war-mammoth",
@@ -124,7 +130,9 @@
       "points": 180,
       "min": null,
       "max": 1,
-      "rules": ["war-mammoth"]
+      "rules": [
+        "war-mammoth"
+      ]
     },
     {
       "id": "valkyries",
@@ -139,7 +147,9 @@
       "points": 80,
       "min": null,
       "max": 1,
-      "rules": ["valkyries"]
+      "rules": [
+        "valkyries"
+      ]
     },
     {
       "id": "jarl",
@@ -155,7 +165,9 @@
       "min": 1,
       "max": 1,
       "fixed": true,
-      "mounts": ["were-kin"],
+      "mounts": [
+        "were-kin"
+      ],
       "rules": []
     },
     {
@@ -171,7 +183,9 @@
       "points": 80,
       "min": null,
       "max": 1,
-      "mounts": ["were-kin"],
+      "mounts": [
+        "were-kin"
+      ],
       "rules": []
     },
     {
@@ -187,7 +201,9 @@
       "points": 90,
       "min": null,
       "max": 1,
-      "mounts": ["were-kin"],
+      "mounts": [
+        "were-kin"
+      ],
       "rules": [],
       "bonuses": [
         {
@@ -195,7 +211,9 @@
           "name": "Horn of Resounding",
           "points": 20,
           "armyMax": 1,
-          "rules": ["horn-of-resounding"]
+          "rules": [
+            "horn-of-resounding"
+          ]
         }
       ]
     }
@@ -209,7 +227,9 @@
       "points": 40,
       "min": null,
       "max": 1,
-      "rules": ["were-kin"]
+      "rules": [
+        "were-kin"
+      ]
     }
   ],
   "specialRules": [
@@ -255,28 +275,28 @@
       "name": "Aspect of Wulfen",
       "cast": "4+",
       "range": "30cm",
-      "text": "The Shaman turns the friendly unit into an illusive pack of monstrous creatures, instilling fear in the hearts of enemies. This spell can be cast on a friendly unit within range, whether or not the Shaman can see it. The unit counts as causing terror for the duration of the Combat phase."
+      "text": "One friendly unit. No line of sight is needed. It causes terror during the Combat phase."
     },
     {
       "id": "thunder-of-fowor",
       "name": "Thunder of Fo'Wor",
       "cast": "5+",
       "range": "30cm",
-      "text": "Lightning shoots from the Shaman's outstretched arm, burning all in its path. Draw an imaginary line 30cm long from the Shaman's stand in any direction you wish. The line will pass through any intervening units but not beyond terrain that would normally stop a missile shot, for example over the crest of a hill, more than 2cm of woodland, and so forth. Each unit under the line takes three shooting attacks worked out in the usual way. This spell can easily affect several units and will affect all units that fall beneath the line, including your own. Unengaged units can be driven back by Thunder of Fo'Wor as with ordinary shooting, even including friendly units. Engaged units cannot be driven back by Thunder of Fo'Wor, but carry over any hits scored into the first round of combat. Any hits scored count as having been struck in the combat itself."
+      "text": "A 30cm line from the caster. It stops at terrain that blocks shooting. Each unit under the line, friend or foe, takes 3 shooting attacks. Unengaged units can be driven back. Hits on engaged units carry into the first combat round."
     },
     {
       "id": "eye-of-the-raven",
       "name": "Eye of the Raven",
       "cast": "5+",
       "range": "N/A",
-      "text": "The Shaman sacrifices a sacred raven over a mystical flame, ingesting the ash that is quickly formed and giving him visions. The Norse player may re-roll a single D6 at any time during the rest of his turn, through his opponent's turn, or in his following turn up to the end of his next Command phase, when the effect of the spell ends if the re-roll has not already been used. The result of the re-roll cannot be changed in any way or re-rolled again, for example with an Orb of Majesty, a Banner of Fortune, or through other means. The re-roll from this spell cannot be used to re-roll any dice that another re-roll has already been used on. The re-roll cannot be used on a command blunder. Not even mystical foresight can avert such mishaps, but it can mitigate the effects, so it can be used to re-roll the dice on the blunder chart. For example, if the Norse player needed a 7 to command and rolled a 5 and a 3, he could re-roll the 5, hoping for a 4 or less and a successful command. Only one Eye of the Raven spell may be in effect per turn."
+      "text": "Re-roll one D6 before the end of your next Command phase. You cannot re-roll a dice that was already re-rolled. You cannot re-roll the dice that caused a command blunder, but you can re-roll the blunder chart. Only one Eye of the Raven can be in effect at a time."
     },
     {
       "id": "spite-of-lowkey",
       "name": "Spite of Low'Key",
       "cast": "5+",
       "range": "30cm",
-      "text": "The Shaman makes a weird enchantment, calling the gods to curse the enemy with bad luck and failure. All enemy characters within 30cm of the spell caster that roll a double have those orders count as blunders. This works on all results from a double 1 to a double 5. All such doubles blunder and, as with all normal blunders, count as a failed order. The only exception is the enemy general, as he cannot blunder. The spell lasts until the end of the enemy Command phase."
+      "text": "Until the end of the enemy Command phase, an enemy character within 30cm who rolls a double from 1 to 5 blunders. The enemy general does not blunder."
     }
   ]
 }

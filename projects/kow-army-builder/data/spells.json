@@ -1,22 +1,26 @@
 {
-  "disclaimer": "Arcane Library spells are Unique [U]. Any unit with the Spellcaster trait may purchase them. Confirm remaining library entries in Companion.",
+  "disclaimer": "Common spells from the Kings of War 4th Edition spell list. Spells have no level or points cost. Only spells marked UC can be taken once per army.",
   "spells": [
+    {
+      "id": "alchemists-curse",
+      "name": "Alchemist's Curse",
+      "uc": false,
+      "range": "12\"",
+      "targets": "Magical Missile",
+      "text": "Add the target's Defence value to the (n) value of this spell (e.g. Casting Alchemist's Curse (2) against a Defence 4+ unit, will result in Alchemist's Curse (6), rolling 6 dice for the spell). Piercing (4). Roll to damage as normal."
+    },
     {
       "id": "bane-chant",
       "name": "Bane Chant",
-      "level": 2,
-      "points": 20,
-      "unique": true,
+      "uc": false,
       "range": "12\"",
       "targets": "Friendly, CC",
-      "text": "If any hits are scored, instead of causing damage, for the rest of the Turn the unit gains Crushing Strength (+1). Multiple castings on the same target have no additional effect."
+      "text": "If any hits are scored, instead of causing damage, for the rest of the Turn the unit gains Crushing Strength (+1). This effect only applies once — multiple castings on the same target have no additional effect."
     },
     {
       "id": "heal",
       "name": "Heal",
-      "level": 4,
-      "points": 20,
-      "unique": true,
+      "uc": false,
       "range": "12\"",
       "targets": "Friendly, CC",
       "text": "Instead of causing damage, hits remove that many points of damage from the target."
@@ -24,9 +28,7 @@
     {
       "id": "surge",
       "name": "Surge",
-      "level": 5,
-      "points": 20,
-      "unique": true,
+      "uc": false,
       "range": "12\"",
       "targets": "Friendly, CC",
       "text": "Hits are used to move a Shambling unit."
@@ -34,9 +36,7 @@
     {
       "id": "celestial-restoration",
       "name": "Celestial Restoration",
-      "level": 3,
-      "points": 35,
-      "unique": true,
+      "uc": false,
       "range": "36\"",
       "targets": "Friendly, CC, Indirect",
       "text": "Blast (D3). Instead of causing damage, the total number of hits is the number of points of damage immediately removed from the target. Dice rolled to hit with this spell cannot be re-rolled."
@@ -44,9 +44,7 @@
     {
       "id": "blizzard",
       "name": "Blizzard",
-      "level": 4,
-      "points": 40,
-      "unique": true,
+      "uc": false,
       "range": "30\"",
       "targets": "Magical Missile",
       "text": "Blast (D3), Frostbite, Piercing (1)."

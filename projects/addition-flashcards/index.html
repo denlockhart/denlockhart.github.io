@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plus Practice — denlockhart.com</title>
+  <meta name="description" content="Kids addition flash cards — practice adding numbers from 1 to 10.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
+
+  <div class="page">
+    <header class="top">
+      <p class="eyebrow"><a href="/">denlockhart.com</a></p>
+      <div class="title-row">
+        <h1>Plus Practice</h1>
+        <p class="tagline" id="tagline">Addition flash cards — numbers 1 to 10</p>
+      </div>
+    </header>
+
+    <section class="players" aria-labelledby="players-heading">
+      <div class="players-head">
+        <h2 id="players-heading">Who’s practicing?</h2>
+        <p class="setup-hint">Make a fun name for each grandchild. Lessons stay with that name.</p>
+      </div>
+      <div class="player-picks" id="player-picks" role="group" aria-label="Choose who is practicing"></div>
+      <form class="player-add" id="player-add" autocomplete="off">
+        <label class="player-add-label" for="player-name">New fun name</label>
+        <div class="player-add-row">
+          <input
+            type="text"
+            id="player-name"
+            name="player-name"
+            maxlength="24"
+            placeholder="e.g. Captain Sparkles"
+            required
+          >
+          <button type="submit" class="cta secondary" id="btn-add-player">Add</button>
+        </div>
+      </form>
+      <p class="player-status" id="player-status" role="status"></p>
+    </section>
+
+    <main class="workspace">
+      <div class="side-col">
+        <section class="lesson" id="panel-lesson" aria-labelledby="lesson-heading">
+          <button type="button" class="panel-toggle" id="toggle-lesson" aria-expanded="true" aria-controls="lesson-body">
+            <span class="panel-toggle-title" id="lesson-heading">Lesson review</span>
+            <span class="panel-toggle-hint">Marked by the <strong>first</strong> answer.</span>
+            <span class="panel-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="panel-body" id="lesson-body">
+            <p class="lesson-summary" id="lesson-summary">No cards yet this lesson.</p>
+            <div class="lesson-actions">
+              <button type="button" class="cta secondary" id="btn-review-missed" disabled>Review missed</button>
+              <button type="button" class="cta danger" id="btn-clear-lesson">Clear lesson</button>
+            </div>
+            <div class="lesson-lists">
+              <div>
+                <h3>Missed first try</h3>
+                <ul id="list-wrong" class="card-log"></ul>
+              </div>
+              <div>
+                <h3>Right first try</h3>
+                <ul id="list-right" class="card-log"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="alltime" id="panel-alltime" aria-labelledby="alltime-heading">
+          <button type="button" class="panel-toggle" id="toggle-alltime" aria-expanded="true" aria-controls="alltime-body">
+            <span class="panel-toggle-title" id="alltime-heading">All-time misses</span>
+            <span class="panel-toggle-hint">Saved for this name across every lesson. Stays until you use Clear list.</span>
+            <span class="panel-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="panel-body" id="alltime-body">
+            <p class="lesson-summary" id="alltime-summary">No all-time misses yet.</p>
+            <div class="lesson-actions">
+              <button type="button" class="cta secondary" id="btn-practice-alltime" disabled>Practice these</button>
+              <button type="button" class="cta danger" id="btn-clear-alltime" disabled>Clear list</button>
+            </div>
+            <ul id="list-alltime" class="card-log"></ul>
+          </div>
+        </section>
+      </div>
+
+      <div class="main-col">
+        <section class="setup" aria-labelledby="setup-heading">
+          <div class="setup-head">
+            <h2 id="setup-heading">Numbers to practice</h2>
+            <p class="setup-hint">One side uses your picks; the other is random 1–10.</p>
+          </div>
+
+          <div class="groups" role="group" aria-label="Number groups">
+            <button type="button" class="group-btn" data-group="all">All 1–10</button>
+            <button type="button" class="group-btn" data-group="small">1–5</button>
+            <button type="button" class="group-btn" data-group="big">6–10</button>
+          </div>
+
+          <div class="number-picks" id="number-picks" role="group" aria-label="Choose numbers 1 to 10"></div>
+          <div class="setup-row">
+            <label class="apple-toggle">
+              <input type="checkbox" id="show-apples" checked>
+              <span>Show apples</span>
+            </label>
+            <div class="lesson-size" role="group" aria-label="Cards this lesson">
+              <span class="lesson-size-label">Cards</span>
+              <button type="button" class="size-btn" data-size="10">10</button>
+              <button type="button" class="size-btn" data-size="20">20</button>
+              <button type="button" class="size-btn" data-size="30">30</button>
+            </div>
+          </div>
+          <p class="setup-status" id="setup-status" role="status"></p>
+        </section>
+
+        <section class="play" aria-label="Practice">
+          <div class="play-bar">
+            <p class="lesson-progress" id="lesson-progress" aria-live="polite">Lesson: 0 of 10</p>
+            <section class="stats" aria-live="polite">
+              <div>
+                <span class="label">Streak</span>
+                <strong id="streak">0</strong>
+              </div>
+              <div>
+                <span class="label">First right</span>
+                <strong id="first-right">0</strong>
+              </div>
+              <div>
+                <span class="label">First wrong</span>
+                <strong id="first-wrong">0</strong>
+              </div>
+            </section>
+          </div>
+
+          <section class="card" id="flash-card" aria-live="polite">
+            <div class="equation" id="equation" aria-label="3 plus 4 equals ?">
+              <div class="term">
+                <span class="num" id="num-a">3</span>
+                <span class="apples" id="apples-a" aria-hidden="true"></span>
+              </div>
+              <span class="op" aria-hidden="true">+</span>
+              <div class="term">
+                <span class="num" id="num-b">4</span>
+                <span class="apples" id="apples-b" aria-hidden="true"></span>
+              </div>
+              <span class="op" aria-hidden="true">=</span>
+              <span class="num result" id="num-sum">?</span>
+            </div>
+            <p class="feedback" id="feedback" role="status"></p>
+          </section>
+
+          <section class="choices" aria-label="Answer choices">
+            <button type="button" class="choice" data-choice></button>
+            <button type="button" class="choice" data-choice></button>
+            <button type="button" class="choice" data-choice></button>
+            <button type="button" class="choice" data-choice></button>
+          </section>
+
+          <div class="actions">
+            <button type="button" class="cta new-card" id="btn-next">Next card</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js?v=22"></script>
+</body>
+</html>

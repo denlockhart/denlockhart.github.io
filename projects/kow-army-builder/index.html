@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kings of War — Army Builder</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <header>
@@ -78,6 +78,9 @@
             <p class="hint">Each battalion needs 1 Commander and 2 Core. Core unlocks Aux and Specialist. Every pair of Core and/or Specialist unlocks 1 Support and 1 Commander (max 4 Specialist / Support / Commanders). 4 Core unlocks another battalion. One Warlord per battalion.</p>
             <div id="battalion-list"></div>
             <button type="button" id="btn-add-battalion">+ Add Battalion</button>
+            <div id="list-special-rules"></div>
+            <div id="list-spells"></div>
+            <div id="list-artefacts"></div>
           </div>
           <div class="panel" id="orders-panel">
             <h2>Command Orders</h2>
@@ -115,7 +118,7 @@
         <select id="add-artefact"></select>
       </label>
       <fieldset id="spell-fieldset" class="hidden">
-        <legend>Arcane Library <span class="meta">[U]</span></legend>
+        <legend>Spells</legend>
         <div id="spell-list"></div>
       </fieldset>
       <p class="cost-line">Cost: <strong id="add-cost">0</strong> pts</p>
@@ -127,11 +130,11 @@
     </form>
   </dialog>
 
-  <section id="print-sheet" class="print-sheet" aria-hidden="true"></section>
+  <section id="print-sheet" class="print-sheet"></section>
 
   <footer>
     <p><a href="/">denlockhart.com</a> · Unofficial fan tool for <a href="https://www.manticgames.com/games/kings-of-war/" target="_blank" rel="noopener">Mantic Kings of War 4th Edition</a>. Verify lists against the <a href="https://companion.manticgames.com/kings-of-war-4th-edition-list-builder/" target="_blank" rel="noopener">Mantic Companion</a>.</p>
   </footer>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=22"></script>
 </body>
 </html>
