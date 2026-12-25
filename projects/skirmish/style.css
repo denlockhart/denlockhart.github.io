@@ -469,6 +469,11 @@ button {
   color: var(--gold);
 }
 
+.mod:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .totals-box {
   margin-top: 1rem;
   padding: 0.95rem 0.9rem 1rem;
@@ -655,5 +660,4 @@ button {
     grid-template-columns: repeat(4, 1fr);
   }
 }
-
 

@@ -119,6 +119,7 @@
     if (!bout) return;
     const result = Rules.applyIntent(bout, tuning, intent);
     if (!result.ok && result.error) setStatus(result.error, "warn");
+    else if (result.note) setStatus(result.note, "warn");
     afterHostChange();
   }
 
@@ -306,14 +307,16 @@
     const w = state.warriors[slot];
     const weapon = tuning.weapons[w.weapon];
     const acting = state.phase === "act" && state.active === slot && w.hp > 0;
+    const pending = state.pendingCombat;
+    const inCombatAttack = state.phase === "combat" && pending?.attacker === slot && w.hp > 0;
     return {
       moveMax: w.moveMax,
       canMove: acting && !state.attackedThisAction,
       canFace: acting && !state.attackedThisAction,
-      canFullAttack: acting && !state.attackedThisAction,
-      canWeakAttack: acting && !state.attackedThisAction,
+      canFullAttack: (acting && !state.attackedThisAction) || inCombatAttack,
+      canWeakAttack: (acting && !state.attackedThisAction) || inCombatAttack,
       canRest: acting,
-      canParry: Boolean(weapon?.parry) && state.pendingCombat?.defender === slot,
+      canParry: Boolean(weapon?.parry) && pending?.defender === slot && pending?.arc === "front",
       canReact: state.phase === "reaction" && state.pendingReaction?.defender === slot,
     };
   }
@@ -409,15 +412,22 @@
     const controlAttack = canControl(attacker.slot);
     const controlDefend = canControl(defender.slot);
     const table = mode === "local" || tableControl;
+    const atkAfford = affordFor(attacker.slot);
+    const defAfford = affordFor(defender.slot);
+    const canParryOn = pending.arc === "front" && tuning.weapons[defender.weapon]?.parry && (pending.parry || defAfford.canParry);
     $("#action-body").innerHTML = `
       <div class="mod-row">
-        <button type="button" class="mod" data-style="full" aria-pressed="${pending.style === "full"}">Full Attack</button>
-        <button type="button" class="mod" data-style="weak" aria-pressed="${pending.style === "weak"}">Weak Attack</button>
+        <button type="button" class="mod" data-style="full" aria-pressed="${pending.style === "full"}" ${
+          atkAfford.canFullAttack ? "" : "disabled"
+        }>Full Attack</button>
+        <button type="button" class="mod" data-style="weak" aria-pressed="${pending.style === "weak"}" ${
+          atkAfford.canWeakAttack ? "" : "disabled"
+        }>Weak Attack</button>
         <button type="button" class="mod" data-arc="front" aria-pressed="${pending.arc === "front"}">Front</button>
         <button type="button" class="mod" data-arc="flank" aria-pressed="${pending.arc === "flank"}">Flank</button>
         <button type="button" class="mod" data-arc="rear" aria-pressed="${pending.arc === "rear"}">Rear</button>
         <button type="button" class="mod" id="btn-parry" aria-pressed="${pending.parry}" ${
-          pending.arc === "front" && tuning.weapons[defender.weapon]?.parry ? "" : "disabled"
+          canParryOn ? "" : "disabled"
         }>Parry</button>
       </div>
       <p class="label">${escapeHtml(attacker.name)} d10</p>
@@ -716,7 +726,9 @@
         }
         if (intent.slot != null && intent.slot !== actorSeat && actorSeat !== "tv") return;
         if (intent.type === "choose-order" && bout?.initiativeWinner !== actorSeat) return;
-        Rules.applyIntent(bout, tuning, intent);
+        const result = Rules.applyIntent(bout, tuning, intent);
+        if (!result.ok && result.error) setStatus(result.error, "warn");
+        else if (result.note) setStatus(result.note, "warn");
         afterHostChange();
         return;
       }
@@ -898,6 +910,7 @@
       return;
     }
     if (t.dataset.style) {
+      if (t.disabled) return;
       sendIntent({ type: "combat-style", style: t.dataset.style });
       return;
     }
@@ -932,6 +945,7 @@
     } else if (id === "btn-rest") {
       sendIntent({ type: "rest", slot: viewState().active });
     } else if (id === "btn-parry") {
+      if (t.disabled) return;
       const on = viewState().pendingCombat?.parry;
       sendIntent({ type: "parry", on: !on });
     } else if (id === "btn-roll-atk") {
@@ -1072,5 +1086,4 @@
   openChannel();
   bootFromQuery();
 })();
-
 

@@ -66,8 +66,8 @@
         weakStamina: 10,
         attack: 1,
         parry: true,
-        parryBonus: 3,
-        parryStamina: 12,
+        parryBonus: 2,
+        parryStamina: 20,
         twoHand: false,
         vsHeavy: 0,
       },
@@ -291,19 +291,24 @@
     const weapon = weaponOf(tuning, w);
     const moveMax = affordableMove(w, tuning);
     const acting = bout.phase === "act" && bout.active === slot && w.hp > 0;
+    const pending = bout.pendingCombat;
+    const inCombatAttack = bout.phase === "combat" && pending && pending.attacker === slot && w.hp > 0;
     return {
       moveMax,
       canMove: acting && !bout.attackedThisAction && moveMax > 0,
       canFace: acting && !bout.attackedThisAction && canAfford(w, tuning.faceStamina),
-      canFullAttack: acting && !bout.attackedThisAction && canAfford(w, weapon.fullStamina),
-      canWeakAttack: acting && !bout.attackedThisAction && canAfford(w, weapon.weakStamina),
+      canFullAttack:
+        ((acting && !bout.attackedThisAction) || inCombatAttack) && canAfford(w, weapon.fullStamina),
+      canWeakAttack:
+        ((acting && !bout.attackedThisAction) || inCombatAttack) && canAfford(w, weapon.weakStamina),
       canRest: acting,
       canParry:
         weapon.parry &&
         w.hp > 0 &&
         canAfford(w, weapon.parryStamina) &&
-        bout.pendingCombat &&
-        bout.pendingCombat.defender === slot,
+        pending &&
+        pending.defender === slot &&
+        pending.arc === "front",
       canReact:
         bout.phase === "reaction" &&
         bout.pendingReaction &&
@@ -658,7 +663,12 @@
 
   function setCombatStyle(bout, tuning, style) {
     if (bout.phase !== "combat" || !bout.pendingCombat) return { ok: false };
-    bout.pendingCombat.style = style === "weak" ? "weak" : "full";
+    const next = style === "weak" ? "weak" : "full";
+    const attacker = bout.warriors[bout.pendingCombat.attacker];
+    const weapon = weaponOf(tuning, attacker);
+    const cost = next === "weak" ? weapon.weakStamina : weapon.fullStamina;
+    if (!canAfford(attacker, cost)) return { ok: false, error: "Too spent for that attack." };
+    bout.pendingCombat.style = next;
     bout.pendingCombat.modifiers = combatModifiers(bout, tuning, bout.pendingCombat);
     return { ok: true };
   }
@@ -690,8 +700,31 @@
     const defender = bout.warriors[pending.defender];
     const weapon = weaponOf(tuning, attacker);
     const defWeapon = weaponOf(tuning, defender);
+    const notes = [];
+    const fullOk = canAfford(attacker, weapon.fullStamina);
+    const weakOk = canAfford(attacker, weapon.weakStamina);
+    if (pending.style === "full" && !fullOk && weakOk) {
+      pending.style = "weak";
+      notes.push("Too spent for Full — using Weak.");
+      logLine(bout, `${attacker.name} is too spent for a full attack and strikes weakly instead.`);
+    } else if (pending.style === "weak" && !weakOk && fullOk) {
+      pending.style = "full";
+      notes.push("Too spent for Weak — using Full.");
+      logLine(bout, `${attacker.name} cannot make a weak attack and strikes fully instead.`);
+    } else if ((pending.style === "full" && !fullOk) || (pending.style === "weak" && !weakOk)) {
+      bout.pendingCombat = null;
+      bout.phase = "act";
+      logLine(bout, `${attacker.name} is too spent to finish the attack.`);
+      maybeFinishAction(bout, tuning);
+      return { ok: true, cancelled: true, note: "Too spent to finish the attack." };
+    }
+    if (pending.parry && (!defWeapon.parry || pending.arc !== "front" || !canAfford(defender, defWeapon.parryStamina))) {
+      pending.parry = false;
+      notes.push("Parry dropped.");
+      logLine(bout, `${defender.name} cannot parry this blow.`);
+    }
+    pending.modifiers = combatModifiers(bout, tuning, pending);
     const cost = pending.style === "weak" ? weapon.weakStamina : weapon.fullStamina;
-    if (!canAfford(attacker, cost)) return { ok: false, error: "Too spent for that attack." };
     spendStamina(attacker, cost, tuning);
     shiftInitiative(attacker, pending.style === "weak" ? -tuning.attackInitWeak : -tuning.attackInitFull, tuning);
     if (pending.parry && defWeapon.parry && pending.arc === "front") {
@@ -722,10 +755,11 @@
       );
     }
     bout.pendingCombat = null;
-    if (endIfNeeded(bout)) return { ok: true, hit, damage, attackTotal, defendTotal };
+    const note = notes.length ? notes.join(" ") : undefined;
+    if (endIfNeeded(bout)) return { ok: true, hit, damage, attackTotal, defendTotal, note };
     bout.phase = "act";
     finishAction(bout, tuning);
-    return { ok: true, hit, damage, attackTotal, defendTotal };
+    return { ok: true, hit, damage, attackTotal, defendTotal, note };
   }
 
   function applyRest(bout, tuning, slot) {
@@ -817,5 +851,4 @@
     combatPreview,
   };
 })(window);
-
 
