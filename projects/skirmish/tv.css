@@ -24,6 +24,13 @@ body {
   color: var(--cream);
 }
 
+body.tv-live {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
 .tv-top {
   display: flex;
   justify-content: space-between;
@@ -119,6 +126,46 @@ button.secondary {
   align-items: stretch;
 }
 
+body.tv-live .tv-top {
+  padding: 0.7rem 1.25rem 0.45rem;
+}
+
+body.tv-live h1 {
+  font-size: clamp(1.4rem, 2.4vw, 2.1rem);
+}
+
+body.tv-live .tv-status {
+  padding: 0.35rem 1.25rem;
+  font-size: 0.9rem;
+}
+
+body.tv-live .tv-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 0.75rem;
+  padding: 0.55rem 1.1rem 0.4rem;
+}
+
+.tv-side {
+  min-width: 0;
+  min-height: 0;
+}
+
+.tv-side-list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+body.tv-live .tv-side,
+body.tv-live .tv-side-list {
+  height: 100%;
+}
+
+body.tv-live .tv-side-list {
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 0.4rem;
+}
+
 .tv-fighter {
   background: var(--panel);
   border: 2px solid var(--line);
@@ -126,6 +173,82 @@ button.secondary {
   padding: 1.25rem 1.4rem;
   min-height: 18rem;
   color: var(--cream);
+}
+
+body.tv-live .tv-fighter {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tv-fighter.active {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.tv-side-list.count-2 .tv-fighter,
+.tv-side-list.count-3 .tv-fighter {
+  min-height: 0;
+  padding: 0.85rem 1rem;
+}
+
+.tv-side-list.count-2 .tv-fighter h2,
+.tv-side-list.count-3 .tv-fighter h2 {
+  font-size: clamp(1.3rem, 2.2vw, 2rem);
+}
+
+.tv-side-list.count-4 .tv-fighter,
+.tv-side-list.count-5 .tv-fighter {
+  min-height: 0;
+  padding: 0.4rem 0.7rem;
+  border-radius: 12px;
+}
+
+.tv-side-list.count-4 .slot-label,
+.tv-side-list.count-5 .slot-label {
+  margin: 0;
+  font-size: 0.68rem;
+}
+
+.tv-side-list.count-4 .tv-fighter h2,
+.tv-side-list.count-5 .tv-fighter h2 {
+  font-size: clamp(1rem, 1.7vw, 1.35rem);
+}
+
+.tv-side-list.count-4 .loadout,
+.tv-side-list.count-5 .loadout {
+  font-size: 0.82rem;
+  margin: 0.1rem 0 0.25rem;
+}
+
+.tv-side-list.count-4 .hp-pips,
+.tv-side-list.count-5 .hp-pips {
+  margin-bottom: 0.2rem;
+  gap: 0.22rem;
+}
+
+.tv-side-list.count-4 .pip,
+.tv-side-list.count-5 .pip {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+.tv-side-list.count-4 .stamina-orb,
+.tv-side-list.count-5 .stamina-orb {
+  font-size: 0.92rem;
+  gap: 0.4rem;
+}
+
+.tv-side-list.count-4 .orb,
+.tv-side-list.count-5 .orb {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.tv-side-list.count-5 {
+  gap: 0.35rem;
 }
 
 .tv-fighter.band-green {
@@ -262,18 +385,75 @@ button.secondary {
 
 .tv-banner {
   margin: 0.6rem 0 0;
-  font-size: 1.25rem;
-  max-width: 12rem;
+  font-size: 1.15rem;
+  max-width: 16rem;
+}
+
+.tv-order {
+  margin-top: 0.7rem;
+}
+
+.tv-order ol {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem;
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+}
+
+.tv-order-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.tv-order-chip.band-green { background: #2c8a58; color: #f4fff8; }
+.tv-order-chip.band-yellow { background: #d4b03a; color: #1a1408; }
+.tv-order-chip.band-red { background: #b44538; color: #fff6f4; }
+.tv-order-chip.band-dead,
+.tv-order-chip.dead { background: #2a2622; color: #9a9186; }
+
+.tv-order-chip.current {
+  outline: 2px solid var(--gold);
+}
+
+.tv-order-chip.acted:not(.current) {
+  opacity: 0.6;
+}
+
+.tv-order-tie {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
 }
 
 .tv-log-wrap {
   padding: 0 1.75rem 1.5rem;
 }
 
+body.tv-live .tv-log-wrap {
+  flex: 0 0 auto;
+  max-height: 5.6rem;
+  overflow: hidden;
+  padding: 0.15rem 1.1rem 0.55rem;
+}
+
 .tv-log-wrap h2 {
   margin: 0 0 0.5rem;
   color: var(--gold);
   font-size: 1.1rem;
+}
+
+body.tv-live .tv-log-wrap h2 {
+  margin: 0 0 0.2rem;
+  font-size: 0.9rem;
 }
 
 .tv-log {
@@ -283,7 +463,15 @@ button.secondary {
   font-size: 1.05rem;
 }
 
+body.tv-live .tv-log {
+  font-size: 0.88rem;
+}
+
 .tv-log li { margin: 0.28rem 0; }
+
+body.tv-live .tv-log li { margin: 0.12rem 0; }
+
+body.tv-live .tv-log li:nth-child(n+3) { display: none; }
 
 [hidden] { display: none !important; }
 
@@ -291,6 +479,33 @@ button.secondary {
   .tv-stage {
     grid-template-columns: 1fr;
   }
+
+  body.tv-live {
+    height: auto;
+    overflow: auto;
+  }
 }
 
+@media (max-height: 800px) {
+  body.tv-live .tv-side-list.count-4 .tv-fighter,
+  body.tv-live .tv-side-list.count-5 .tv-fighter {
+    padding: 0.28rem 0.55rem 0.32rem;
+  }
 
+  body.tv-live .tv-side-list.count-5 .slot-label {
+    display: none;
+  }
+
+  body.tv-live .tv-side-list.count-5 .orb {
+    box-shadow: none;
+  }
+
+  body.tv-live .tv-center {
+    min-width: 6.5rem;
+  }
+
+  body.tv-live .tv-banner {
+    font-size: 0.95rem;
+    max-width: 12rem;
+  }
+}

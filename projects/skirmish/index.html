@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#14110e">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314110e'/%3E%3Cpath d='M16 3l11 4v8c0 7-4.5 12-11 14C9.5 27 5 22 5 15V7z' fill='%23c9a227'/%3E%3C/svg%3E">
   <title>Skirmish — denlockhart.com</title>
-  <meta name="description" content="Man-to-man medieval combat tracker for a physical hex grid. Hidden stamina and opposed d10 fights.">
-  <link rel="stylesheet" href="style.css?v=9">
+  <meta name="description" content="Medieval skirmish tracker for a physical hex grid. Hidden stamina and opposed d10 fights, up to 5 warriors per side.">
+  <link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
   <header class="top">
@@ -15,7 +15,7 @@
     <div class="title-row">
       <div>
         <h1>Skirmish</h1>
-        <p class="tagline">Medieval man-to-man combat on a physical hex grid.</p>
+        <p class="tagline">Medieval skirmish combat on a physical hex grid, up to 5 warriors per side.</p>
       </div>
       <div class="top-actions">
         <button type="button" class="ghost" id="btn-tv">TV view</button>
@@ -50,7 +50,7 @@
       <div class="setup-bar panel">
         <div>
           <h2>Arm the warriors</h2>
-          <p class="hint">Each fighter starts at 10 HP. Unarmored is reserved for a later list.</p>
+          <p class="hint">Pick 1 to 5 warriors per side. Each fighter starts at 10 HP. Armor is Heavy or Medium. Names stay Red1–Red5 and Blue1–Blue5.</p>
         </div>
         <div class="room-chip hidden" id="setup-room">
           <span class="label">Room</span>
@@ -80,6 +80,7 @@
           <strong id="play-code">----</strong>
           <button type="button" class="ghost small" id="btn-copy-play">Copy link</button>
         </div>
+        <button type="button" class="ghost" id="btn-back" hidden>Back</button>
       </div>
 
       <div class="fighters" id="fighters"></div>
@@ -104,7 +105,7 @@
       <h2>GM tuning</h2>
       <button type="button" class="ghost small" id="btn-gm-close">Close</button>
     </div>
-    <p class="hint">These numbers stay on this device. Players never see exact Stamina or Initiative.</p>
+    <p class="hint">These numbers stay on this device. Players never see exact Stamina or Initiative. Starting Initiative defaults to 100.</p>
     <form id="gm-form" class="gm-form"></form>
     <div class="stack">
       <button type="submit" form="gm-form" class="cta">Save tuning</button>
@@ -124,9 +125,7 @@
   </div>
 
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-  <script src="rules.js?v=9"></script>
-  <script src="app.js?v=10"></script>
+  <script src="rules.js?v=35"></script>
+  <script src="app.js?v=35"></script>
 </body>
 </html>
-
-
