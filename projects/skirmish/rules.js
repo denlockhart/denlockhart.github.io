@@ -3,10 +3,10 @@
  * Each living warrior rolls Initiative - d100 and takes their own place in the
  * activation order. Ties after all modifiers are broken by a uniform random pick.
  * A warrior at 0 HP is out of the game and leaves the remaining Initiative order.
- * A Move records hexes and stays on the action screen. Move Melee uses the same
- * hex cost and stays on the action screen, with no Reaction prompt.
- * Facing, pivoting, and adjacency stay on the table. Attack arc is declared on
- * the action screen as Front, Flank, or Rear.
+ * A Move records hexes and stays on the action screen. Disengage leaves combat
+ * by 1 hex; chosen adjacent enemies then take free Flank attacks. Shift tries
+ * to move 1 hex while staying adjacent. Facing, pivoting, and adjacency stay
+ * on the table. Attack arc is declared on the action screen as Front, Flank, or Rear.
  * A Spent warrior (Red band) cannot attack, may move at most 1 hex this
  * activation, and must Rest to finish. Parry is automatic on a Front attack
  * when the defender's weapon can parry. Parry costs Initiative and no Stamina.
@@ -37,6 +37,7 @@
     flankAttackBonus: 2,
     rearAttackBonus: 3,
     windedAttackMod: -1,
+    shiftFailStamina: 4,
     armor: {
       heavy: {
         id: "heavy",
@@ -45,6 +46,7 @@
         move: 2,
         defense: 2,
         initStart: 100,
+        shiftChance: 45,
       },
       medium: {
         id: "medium",
@@ -53,6 +55,7 @@
         move: 3,
         defense: 1,
         initStart: 100,
+        shiftChance: 60,
       },
     },
     weapons: {
@@ -452,11 +455,17 @@
     migrateLegacyTurnOrder(bout, tuning);
     migrateRemovedReaction(bout, tuning);
     settleFallenWarriors(bout, tuning);
+    if (bout.pendingDisengage == null) bout.pendingDisengage = null;
+    if (bout.pendingShift == null) bout.pendingShift = null;
+    if (bout.phase === "choose-disengage" || bout.phase === "choose-shift" || bout.phase === "shift-result") {
+      if (bout.phase === "shift-result" && !bout.pendingShift) bout.phase = "act";
+      if (bout.phase !== "shift-result" && !bout.pendingTarget) bout.phase = "act";
+    }
     if (bout.phase === "combat" && bout.pendingCombat) {
       if (!bout.pendingCombat.attackDie) bout.pendingCombat.attackDie = d(10);
       if (!bout.pendingCombat.defendDie) bout.pendingCombat.defendDie = d(10);
       if (bout.pendingCombat.parryDie == null) bout.pendingCombat.parryDie = d(100);
-      bout.pendingCombat.style = "full";
+      if (!bout.pendingCombat.freeAttack) bout.pendingCombat.style = "full";
       snapshotAttackerBand(bout, tuning, bout.pendingCombat);
       applyAutoParry(bout, tuning, bout.pendingCombat);
     }
@@ -598,6 +607,8 @@
       initiativeTied: false,
       pendingCombat: null,
       pendingTarget: null,
+      pendingDisengage: null,
+      pendingShift: null,
       winner: null,
       log: [],
     };
@@ -645,6 +656,8 @@
         moveMax: 0,
         canMove: false,
         canMeleeMove: false,
+        canDisengage: false,
+        canShift: false,
         canFace: false,
         canFullAttack: false,
         canRest: false,
@@ -663,6 +676,13 @@
       moveMax,
       canMove: acting && !bout.attackedThisAction && moveMax > 0,
       canMeleeMove: acting && !bout.attackedThisAction && moveMax > 0,
+      canDisengage: acting && !bout.attackedThisAction && moveMax > 0 && foeAlive,
+      canShift:
+        acting &&
+        !bout.attackedThisAction &&
+        moveMax > 0 &&
+        foeAlive &&
+        canAfford(w, tuning.moveStaminaPerHex),
       canFace: acting && !bout.attackedThisAction && canAfford(w, tuning.faceStamina),
       canFullAttack:
         foeAlive &&
@@ -738,6 +758,7 @@
             attackDie: bout.pendingCombat.attackDie,
             defendDie: bout.pendingCombat.defendDie,
             parryDie: bout.pendingCombat.parryDie,
+            freeAttack: Boolean(bout.pendingCombat.freeAttack),
             modifiers: combatModifiers(bout, tuning, bout.pendingCombat),
             preview: combatPreview(bout, tuning, bout.pendingCombat),
           }
@@ -746,6 +767,23 @@
         ? {
             attacker: bout.pendingTarget.attacker,
             arc: normalizeArc(bout.pendingTarget.arc),
+            kind: bout.pendingTarget.kind || "attack",
+          }
+        : null,
+      pendingDisengage: bout.pendingDisengage
+        ? {
+            mover: bout.pendingDisengage.mover,
+            attackers: (bout.pendingDisengage.attackers || []).slice(),
+            index: bout.pendingDisengage.index || 0,
+          }
+        : null,
+      pendingShift: bout.pendingShift
+        ? {
+            mover: bout.pendingShift.mover,
+            opponent: bout.pendingShift.opponent,
+            roll: bout.pendingShift.roll,
+            chance: bout.pendingShift.chance,
+            success: Boolean(bout.pendingShift.success),
           }
         : null,
       winner: bout.winner,
@@ -960,6 +998,8 @@
     bout.attackedThisAction = false;
     bout.pendingCombat = null;
     bout.pendingTarget = null;
+    bout.pendingDisengage = null;
+    bout.pendingShift = null;
     bout.phase = "act";
   }
 
@@ -1000,7 +1040,20 @@
       const attacker = bout.warriors[bout.pendingTarget.attacker];
       if (!attacker || attacker.hp <= 0) {
         bout.pendingTarget = null;
-        if (bout.phase === "choose-target") bout.phase = "act";
+        if (bout.phase === "choose-target" || bout.phase === "choose-disengage" || bout.phase === "choose-shift") {
+          bout.phase = "act";
+        }
+      }
+    }
+    if (bout.pendingDisengage) {
+      const mover = bout.warriors[bout.pendingDisengage.mover];
+      if (!mover || mover.hp <= 0) bout.pendingDisengage = null;
+    }
+    if (bout.pendingShift) {
+      const mover = bout.warriors[bout.pendingShift.mover];
+      if (!mover || mover.hp <= 0) {
+        bout.pendingShift = null;
+        if (bout.phase === "shift-result") bout.phase = "act";
       }
     }
 
@@ -1028,7 +1081,13 @@
     if (
       activeFallen ||
       bout.phase === "choose-actor" ||
-      ((bout.phase === "act" || bout.phase === "combat" || bout.phase === "choose-target") && bout.active == null)
+      ((bout.phase === "act" ||
+        bout.phase === "combat" ||
+        bout.phase === "choose-target" ||
+        bout.phase === "choose-disengage" ||
+        bout.phase === "choose-shift" ||
+        bout.phase === "shift-result") &&
+        bout.active == null)
     ) {
       if (beginNextActivation(bout, tuning)) return bout;
       if (bout.phase !== "ended") startNextTurn(bout, tuning);
@@ -1099,11 +1158,205 @@
     return { ok: true };
   }
 
+  function livingFoeSlots(bout, slot) {
+    return opposingLiving(bout, slot).map((w) => w.slot);
+  }
+
+  function normalizeTargetList(bout, slot, targets) {
+    const allowed = new Set(livingFoeSlots(bout, slot));
+    const seen = new Set();
+    const list = [];
+    for (const raw of Array.isArray(targets) ? targets : []) {
+      const foe = Math.floor(Number(raw));
+      if (!allowed.has(foe) || seen.has(foe)) continue;
+      seen.add(foe);
+      list.push(foe);
+    }
+    return list;
+  }
+
+  function canTakeFreeAttack(bout, tuning, slot) {
+    const w = bout.warriors[slot];
+    if (!w || w.hp <= 0) return false;
+    if (isSpent(w, tuning)) return false;
+    return canAfford(w, weaponOf(tuning, w).fullStamina);
+  }
+
+  function beginDisengagePick(bout, tuning, slot) {
+    if (bout.phase !== "act" || bout.active !== slot) return { ok: false, error: "Not your action." };
+    const afford = affordances(bout, tuning, slot);
+    if (!afford.canDisengage) return { ok: false, error: "That warrior cannot disengage." };
+    const foes = livingFoeSlots(bout, slot);
+    if (!foes.length) return { ok: false, error: "No living opposing warrior." };
+    if (foes.length === 1) return applyDisengage(bout, tuning, slot, foes);
+    bout.pendingTarget = { attacker: slot, kind: "disengage" };
+    bout.phase = "choose-disengage";
+    logLine(bout, `${bout.warriors[slot].name} chooses who gets a free attack.`);
+    return { ok: true };
+  }
+
+  function applyDisengage(bout, tuning, slot, targets) {
+    if (
+      (bout.phase !== "act" && bout.phase !== "choose-disengage") ||
+      bout.active !== slot
+    ) {
+      return { ok: false, error: "Not your action." };
+    }
+    const w = bout.warriors[slot];
+    if (!w || w.hp <= 0) return { ok: false, error: "That warrior cannot act." };
+    const afford = affordances(bout, tuning, slot);
+    if (bout.phase === "act" && !afford.canDisengage) {
+      return { ok: false, error: "That warrior cannot disengage." };
+    }
+    if (isSpent(w, tuning) && bout.movedThisAction) {
+      return { ok: false, error: "Spent warriors cannot move again this activation." };
+    }
+    if (activationMoveMax(bout, tuning, w) < 1) {
+      return { ok: false, error: "That march is too far for armor or wind." };
+    }
+    const attackers = normalizeTargetList(bout, slot, targets);
+    if (!attackers.length) return { ok: false, error: "Pick at least one adjacent enemy." };
+    spendStamina(w, tuning.moveStaminaPerHex, tuning);
+    shiftInitiative(w, -tuning.moveInitPerHex, tuning);
+    bout.movedThisAction = true;
+    bout.pendingTarget = null;
+    bout.pendingDisengage = { mover: slot, attackers, index: 0 };
+    logLine(bout, `${w.name} disengages 1 hex.`);
+    nextDisengageAttack(bout, tuning);
+    return { ok: true };
+  }
+
+  function nextDisengageAttack(bout, tuning) {
+    const pending = bout.pendingDisengage;
+    if (!pending) {
+      bout.phase = "act";
+      maybeFinishAction(bout, tuning);
+      return false;
+    }
+    const mover = bout.warriors[pending.mover];
+    if (!mover || mover.hp <= 0) {
+      bout.pendingDisengage = null;
+      bout.pendingCombat = null;
+      settleFallenWarriors(bout, tuning);
+      return false;
+    }
+    while (pending.index < pending.attackers.length) {
+      const slot = pending.attackers[pending.index];
+      pending.index += 1;
+      const attacker = bout.warriors[slot];
+      if (!attacker || attacker.hp <= 0) continue;
+      if (!canTakeFreeAttack(bout, tuning, slot)) {
+        logLine(
+          bout,
+          isSpent(attacker, tuning)
+            ? `${attacker.name} is Spent and cannot take the free attack.`
+            : `${attacker.name} is too spent for the free attack.`
+        );
+        continue;
+      }
+      openCombat(bout, tuning, slot, pending.mover, "flank");
+      bout.pendingCombat.freeAttack = true;
+      bout.pendingCombat.style = "disengage";
+      logLine(bout, `${attacker.name} takes a free Flank attack on ${mover.name}.`);
+      return true;
+    }
+    bout.pendingDisengage = null;
+    if (endIfNeeded(bout)) return false;
+    bout.phase = "act";
+    maybeFinishAction(bout, tuning);
+    return false;
+  }
+
+  function beginShiftPick(bout, tuning, slot) {
+    if (bout.phase !== "act" || bout.active !== slot) return { ok: false, error: "Not your action." };
+    const afford = affordances(bout, tuning, slot);
+    if (!afford.canShift) return { ok: false, error: "That warrior cannot shift." };
+    const foes = livingFoeSlots(bout, slot);
+    if (!foes.length) return { ok: false, error: "No living opposing warrior." };
+    if (foes.length === 1) return applyShift(bout, tuning, slot, foes[0]);
+    bout.pendingTarget = { attacker: slot, kind: "shift" };
+    bout.phase = "choose-shift";
+    logLine(bout, `${bout.warriors[slot].name} chooses who to shift around.`);
+    return { ok: true };
+  }
+
+  function shiftChanceOf(tuning, warrior) {
+    const armor = armorOf(tuning, warrior);
+    const value = Number(armor && armor.shiftChance);
+    if (Number.isFinite(value)) return clamp(value, 0, 100);
+    return armor && armor.id === "heavy" ? 45 : 60;
+  }
+
+  function shiftFailCost(tuning) {
+    const value = Number(tuning && tuning.shiftFailStamina);
+    return Number.isFinite(value) ? Math.max(0, value) : 4;
+  }
+
+  function applyShift(bout, tuning, slot, target) {
+    if ((bout.phase !== "act" && bout.phase !== "choose-shift") || bout.active !== slot) {
+      return { ok: false, error: "Not your action." };
+    }
+    const w = bout.warriors[slot];
+    if (!w || w.hp <= 0) return { ok: false, error: "That warrior cannot act." };
+    if (isSpent(w, tuning) && bout.movedThisAction) {
+      return { ok: false, error: "Spent warriors cannot move again this activation." };
+    }
+    if (!canAfford(w, tuning.moveStaminaPerHex) || activationMoveMax(bout, tuning, w) < 1) {
+      return { ok: false, error: "Too spent to shift." };
+    }
+    const foes = livingFoeSlots(bout, slot);
+    let opponentSlot = target;
+    if (opponentSlot == null && foes.length === 1) opponentSlot = foes[0];
+    const opponent = bout.warriors[opponentSlot];
+    if (!opponent || opponent.hp <= 0 || opponent.side === w.side) {
+      return { ok: false, error: "Choose a living opposing warrior." };
+    }
+    const chance = shiftChanceOf(tuning, w);
+    const roll = d(100);
+    const success = roll <= chance;
+    shiftInitiative(w, -tuning.moveInitPerHex, tuning);
+    if (success) {
+      spendStamina(w, tuning.moveStaminaPerHex, tuning);
+      bout.movedThisAction = true;
+      logLine(bout, `${w.name} shifts 1 hex. Shift Roll ${roll} vs ${chance}%.`);
+    } else {
+      const failCost = shiftFailCost(tuning);
+      spendStamina(w, failCost, tuning);
+      spendStamina(opponent, failCost, tuning);
+      logLine(bout, `${w.name} fails the shift. Shift Roll ${roll} vs ${chance}%.`);
+    }
+    bout.pendingTarget = null;
+    bout.pendingShift = {
+      mover: slot,
+      opponent: opponent.slot,
+      roll,
+      chance,
+      success,
+    };
+    bout.phase = "shift-result";
+    return { ok: true };
+  }
+
+  function continueShift(bout, tuning) {
+    if (bout.phase !== "shift-result" || !bout.pendingShift) {
+      return { ok: false, error: "No shift result to continue." };
+    }
+    const success = Boolean(bout.pendingShift.success);
+    bout.pendingShift = null;
+    bout.phase = "act";
+    if (!success) {
+      finishAction(bout, tuning);
+      return { ok: true };
+    }
+    maybeFinishAction(bout, tuning);
+    return { ok: true };
+  }
+
   function hasRemainingAction(bout, tuning) {
     if (bout.phase !== "act" || bout.active == null) return false;
     const afford = affordances(bout, tuning, bout.active);
     return Boolean(
-      afford.canMove || afford.canMeleeMove || afford.canFullAttack || afford.canRest
+      afford.canMove || afford.canDisengage || afford.canShift || afford.canFullAttack || afford.canRest
     );
   }
 
@@ -1372,20 +1625,24 @@
     const attacker = bout.warriors[pending.attacker];
     const defender = bout.warriors[pending.defender];
     if (!attacker || attacker.hp <= 0 || !defender || defender.hp <= 0) {
+      const freeAttack = Boolean(pending.freeAttack);
       bout.pendingCombat = null;
       bout.phase = "act";
-      settleFallenWarriors(bout, tuning);
+      if (freeAttack) nextDisengageAttack(bout, tuning);
+      else settleFallenWarriors(bout, tuning);
       return { ok: false, error: "That warrior is out of the game." };
     }
     const weapon = weaponOf(tuning, attacker);
     const defWeapon = weaponOf(tuning, defender);
-    pending.style = "full";
+    pending.style = pending.freeAttack ? "disengage" : "full";
     if (isSpent(attacker, tuning) || !canAfford(attacker, weapon.fullStamina)) {
+      const freeAttack = Boolean(pending.freeAttack);
       bout.pendingCombat = null;
       bout.phase = "act";
       const note = isSpent(attacker, tuning) ? "Spent warriors cannot attack." : "Too spent to finish the attack.";
       logLine(bout, `${attacker.name} cannot finish the attack. ${note}`);
-      maybeFinishAction(bout, tuning);
+      if (freeAttack) nextDisengageAttack(bout, tuning);
+      else maybeFinishAction(bout, tuning);
       return { ok: true, cancelled: true, note };
     }
     if (pending.parryDie == null) pending.parryDie = d(100);
@@ -1411,7 +1668,6 @@
       logLine(bout, `${defender.name} falls and is out of the game.`);
       dropFallenFromInitiative(bout);
     }
-    bout.attackedThisAction = true;
     const arcName = arcLabel(pending.arc);
     if (pending.parry) {
       const parryChance = parryChanceOf(defWeapon);
@@ -1441,8 +1697,15 @@
         `${defender.name} turns the blow from the ${arcName.toLowerCase()} (${defendTotal} vs ${attackTotal}). Damage 0.`
       );
     }
+    const freeAttack = Boolean(pending.freeAttack);
     bout.pendingCombat = null;
     if (endIfNeeded(bout)) return { ok: true, hit, damage, attackTotal, defendTotal };
+    if (freeAttack) {
+      bout.phase = "act";
+      nextDisengageAttack(bout, tuning);
+      return { ok: true, hit, damage, attackTotal, defendTotal };
+    }
+    bout.attackedThisAction = true;
     bout.phase = "act";
     finishAction(bout, tuning);
     return { ok: true, hit, damage, attackTotal, defendTotal };
@@ -1491,6 +1754,14 @@
         return applyMove(bout, tuning, intent.slot, intent.hexes, false);
       case "melee-move":
         return applyMove(bout, tuning, intent.slot, intent.hexes, true);
+      case "disengage":
+        if (Array.isArray(intent.targets)) return applyDisengage(bout, tuning, intent.slot, intent.targets);
+        return beginDisengagePick(bout, tuning, intent.slot);
+      case "shift":
+        if (intent.target != null) return applyShift(bout, tuning, intent.slot, intent.target);
+        return beginShiftPick(bout, tuning, intent.slot);
+      case "shift-continue":
+        return continueShift(bout, tuning);
       case "choose-reactor":
       case "skip-reaction":
       case "react":
@@ -1562,6 +1833,8 @@
     livingActivationOrder,
     dropFallenFromInitiative,
     applyIntent,
+    shiftChanceOf,
+    shiftFailCost,
     combatModifiers,
     combatOutcome,
     combatPreview,

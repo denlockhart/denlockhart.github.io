@@ -56,14 +56,12 @@
 
   function fighterHtml(w, active) {
     return `
-      <article class="tv-fighter slot-${w.side} band-${w.staminaBand}${active ? " active" : ""}">
-        <p class="slot-label">${w.side === 1 ? "Blue" : "Red"}</p>
+      <article class="tv-fighter slot-${w.side} band-${w.staminaBand}${active ? " active" : ""}" aria-label="${escapeHtml(w.name)}, ${escapeHtml(w.staminaLabel)}, ${w.hp} hit points">
         <h2>${escapeHtml(w.name)}</h2>
-        <p class="loadout">${escapeHtml(w.armorLabel)} · ${escapeHtml(w.weaponLabel)}${w.shield ? " · Shield" : " · No shield"}${
+        <p class="loadout">${escapeHtml(w.armorLabel)} · ${escapeHtml(w.weaponLabel)}${w.shield ? " · Shield" : ""}${
           w.shieldAttackBonus ? ` · +${w.shieldAttackBonus} vs shields` : ""
         }</p>
         <div class="hp-pips" aria-label="${w.hp} hit points">${pips(w.hp, w.hpStart)}</div>
-        <div class="stamina-orb ${w.staminaBand}"><span class="orb" aria-hidden="true"></span>${escapeHtml(w.staminaLabel)}</div>
       </article>`;
   }
 
@@ -102,8 +100,8 @@
         return `<li class="${classes}"><span>${index + 1}</span>${escapeHtml(warrior.name)}</li>`;
       })
       .join("");
-    const tie = s.initiativeTied ? `<p class="tv-order-tie">Tied Initiative ordered at random</p>` : "";
-    return `<div class="tv-order"><p class="label">Initiative order</p><ol>${items}</ol>${tie}</div>`;
+    const tie = s.initiativeTied ? `<p class="tv-order-tie">Tied. Order picked at random.</p>` : "";
+    return `<div class="tv-order"><p class="label">Order</p><ol>${items}</ol>${tie}</div>`;
   }
 
   function phaseBanner(s) {
@@ -122,6 +120,16 @@
     if (s.phase === "choose-target" && s.pendingTarget) {
       return `${warriorBySlot(s, s.pendingTarget.attacker).name} chooses a target`;
     }
+    if (s.phase === "choose-disengage" && s.pendingTarget) {
+      return `${warriorBySlot(s, s.pendingTarget.attacker).name} disengages`;
+    }
+    if (s.phase === "choose-shift" && s.pendingTarget) {
+      return `${warriorBySlot(s, s.pendingTarget.attacker).name} shifts`;
+    }
+    if (s.phase === "shift-result" && s.pendingShift) {
+      const mover = warriorBySlot(s, s.pendingShift.mover);
+      return `${mover ? mover.name : "Shift"} · ${s.pendingShift.success ? "Shift succeeded" : "Shift failed"} · Roll ${s.pendingShift.roll}`;
+    }
     if (s.phase === "act") {
       const actor = warriorBySlot(s, s.active);
       if (actor && actor.staminaBand === "red") {
@@ -139,9 +147,10 @@
       const vsShield = preview && Array.isArray(preview.attackMods)
         ? preview.attackMods.find((mod) => mod.id === "vs-shield" && mod.value)
         : null;
+      const free = pending && (pending.freeAttack || pending.style === "disengage") ? "Free Flank · " : "";
       const rolls =
         pending && pending.attackDie && pending.defendDie
-          ? `${attacker ? attacker.name : "Attack"} Attack Roll ${pending.attackDie} · ${defender ? defender.name : "Defense"} Defense Roll ${pending.defendDie}${
+          ? `${free}${attacker ? attacker.name : "Attack"} Attack Roll ${pending.attackDie} · ${defender ? defender.name : "Defense"} Defense Roll ${pending.defendDie}${
               vsShield ? ` · vs Shield +${vsShield.value}` : ""
             }${
               preview && preview.parry && (preview.parryChance || 0) > 0
@@ -192,7 +201,7 @@
     $("#tv-join").hidden = true;
     $("#tv-stage").hidden = true;
     $("#tv-log-wrap").hidden = true;
-    $("#tv-title").textContent = "Waiting for a bout";
+    $("#tv-title").textContent = "Waiting";
     $("#tv-turn").textContent = "—";
     $("#tv-phase").textContent = "Setup";
     $("#tv-log").innerHTML = "";
@@ -200,7 +209,7 @@
     $("#tv-blue").innerHTML = "";
     $("#tv-red").className = "tv-side slot-0";
     $("#tv-blue").className = "tv-side slot-1";
-    setStatus("The bout was reset. Waiting for the next fight.");
+    setStatus("Bout reset. Waiting.");
   }
 
   function applyPublic(next, nextRoom) {
@@ -214,7 +223,7 @@
     }
     state = next;
     render();
-    setStatus("Live — Stamina shows as color only.");
+    setStatus("Live");
   }
 
   function watchLocal() {
@@ -224,7 +233,7 @@
       if (ev.data?.type === "state") applyPublic(ev.data.publicState, ev.data.room);
     };
     channel.postMessage({ type: "tv-hello" });
-    setStatus("Watching the local table.");
+    setStatus("Watching local.");
     $("#tv-room").textContent = "Local";
   }
 

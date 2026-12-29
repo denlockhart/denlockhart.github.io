@@ -28,12 +28,16 @@
   let channel = null;
   let tableControl = true;
   let movePick = 1;
+  let disengagePicks = [];
   const UNDO_LIMIT = 40;
   const UNDO_TYPES = new Set([
     "choose-order",
     "choose-actor",
     "move",
     "melee-move",
+    "disengage",
+    "shift",
+    "shift-continue",
     "attack",
     "choose-target",
     "resolve-combat",
@@ -45,6 +49,43 @@
   function setStatus(msg, kind = "") {
     statusEl.textContent = msg;
     statusEl.dataset.kind = kind;
+  }
+
+  const screens = [lobbyEl, waitingEl, setupEl, playEl];
+  const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let sheetTimer = 0;
+
+  function showScreen(active) {
+    for (const el of screens) {
+      const on = el === active;
+      el.classList.toggle("hidden", !on);
+      el.classList.toggle("is-active", on);
+    }
+    syncResetButton();
+  }
+
+  function openSheet(sheet, veil) {
+    window.clearTimeout(sheetTimer);
+    sheet.hidden = false;
+    veil.hidden = false;
+    requestAnimationFrame(() => {
+      sheet.classList.add("is-open");
+      veil.classList.add("is-open");
+    });
+  }
+
+  function closeSheet(sheet, veil) {
+    sheet.classList.remove("is-open");
+    veil.classList.remove("is-open");
+    const finish = () => {
+      if (!sheet.classList.contains("is-open")) {
+        sheet.hidden = true;
+        veil.hidden = true;
+      }
+    };
+    window.clearTimeout(sheetTimer);
+    if (reduceMotion()) finish();
+    else sheetTimer = window.setTimeout(finish, 220);
   }
 
   function roomAlphabet() {
@@ -186,7 +227,7 @@
     if (!undoStack.length) return;
     bout = Rules.normalizeBout(undoStack.pop(), tuning);
     afterHostChange();
-    setStatus("Stepped back to the previous action.", "ok");
+        setStatus("Undid last action", "ok");
   }
 
   function sendIntent(intent) {
@@ -262,36 +303,20 @@
   }
 
   function showLobby() {
-    lobbyEl.classList.remove("hidden");
-    waitingEl.classList.add("hidden");
-    setupEl.classList.add("hidden");
-    playEl.classList.add("hidden");
-    syncResetButton();
+    showScreen(lobbyEl);
   }
 
   function showWaiting() {
-    lobbyEl.classList.add("hidden");
-    waitingEl.classList.remove("hidden");
-    setupEl.classList.add("hidden");
-    playEl.classList.add("hidden");
-    syncResetButton();
+    showScreen(waitingEl);
   }
 
   function showSetup() {
-    lobbyEl.classList.add("hidden");
-    waitingEl.classList.add("hidden");
-    setupEl.classList.remove("hidden");
-    playEl.classList.add("hidden");
-    syncResetButton();
+    showScreen(setupEl);
     renderSetup();
   }
 
   function showPlay() {
-    lobbyEl.classList.add("hidden");
-    waitingEl.classList.add("hidden");
-    setupEl.classList.add("hidden");
-    playEl.classList.remove("hidden");
-    syncResetButton();
+    showScreen(playEl);
   }
 
   function weaponDisablesShield(weaponId) {
@@ -308,10 +333,18 @@
     if (twoHand) spec.shield = false;
     const name = Rules.warriorName(side, index);
     const selectedWeapon = tuning.weapons[spec.weapon] || {};
+    const weaponNote = [
+      selectedWeapon.special && selectedWeapon.special !== "None" ? selectedWeapon.special : "",
+      selectedWeapon.parry ? parryHint(selectedWeapon) : "",
+      shieldAttackHint(selectedWeapon),
+    ]
+      .filter(Boolean)
+      .join(" · ");
     return `
         <article class="warrior-card slot-${side}">
           <h3>${name}</h3>
-          <div class="field">Armor
+          <div class="field">
+            <span class="field-label">Armor</span>
             <div class="chip-row">
               ${["heavy", "medium"]
                 .map(
@@ -321,7 +354,8 @@
                 .join("")}
             </div>
           </div>
-          <div class="field">Weapon
+          <div class="field">
+            <span class="field-label">Weapon</span>
             <div class="chip-row">
               ${Object.values(tuning.weapons)
                 .map(
@@ -330,22 +364,13 @@
                 )
                 .join("")}
             </div>
-            <p class="weapon-detail">Special: ${escapeHtml(selectedWeapon.special || "None")}</p>
-            ${
-              selectedWeapon.parry
-                ? `<p class="weapon-detail">Parry: ${escapeHtml(parryHint(selectedWeapon))}</p>`
-                : ""
-            }
-            ${
-              shieldAttackHint(selectedWeapon)
-                ? `<p class="weapon-detail">${escapeHtml(shieldAttackHint(selectedWeapon))}</p>`
-                : ""
-            }
+            <p class="weapon-detail">${escapeHtml(weaponNote)}</p>
           </div>
-          <div class="field">Shield
+          <div class="field">
+            <span class="field-label">Shield</span>
             <div class="chip-row">
               <button type="button" class="chip" data-setup-shield="${side}:${index}" aria-pressed="${spec.shield && !twoHand}" ${twoHand ? "disabled" : ""}>${
-                twoHand ? "Shield unavailable" : spec.shield ? "Shield ready" : "No shield"
+                twoHand ? "No shield" : spec.shield ? "Shield" : "No shield"
               }</button>
             </div>
           </div>
@@ -360,11 +385,11 @@
       <section class="side-setup slot-${side}">
         <div class="side-setup-head">
           <h3>${label}</h3>
-          <div class="count-row" role="group" aria-label="${label} warrior count">
+          <div class="seg" role="group" aria-label="${label} warrior count">
             ${[1, 2, 3, 4, 5]
               .map(
                 (n) =>
-                  `<button type="button" class="chip count-chip" data-setup-count="${side}:${n}" aria-pressed="${list.length === n}">${n}</button>`
+                  `<button type="button" class="seg-btn" data-setup-count="${side}:${n}" aria-pressed="${list.length === n}">${n}</button>`
               )
               .join("")}
           </div>
@@ -404,36 +429,15 @@
   function fighterCard(state, w) {
     const active = state.active === w.slot ? "active" : "";
     const acted = state.acted?.[w.slot] && w.hp > 0 ? "acted" : "";
-    const afford = state.affordances?.[w.slot];
-    const moveShown =
-      state.active === w.slot && afford
-        ? afford.moveMax
-        : w.staminaBand === "red"
-          ? Math.min(1, w.moveMax)
-          : w.moveMax;
     return `
-        <article class="fighter slot-${w.side} band-${w.staminaBand} ${active} ${acted}">
-          <div class="fighter-head">
+        <article class="fighter slot-${w.side} band-${w.staminaBand} ${active} ${acted}" aria-label="${escapeHtml(w.name)}, ${escapeHtml(w.staminaLabel)}, ${w.hp} hit points">
+          <div class="fighter-row">
             <div>
-              <p class="slot-label">${escapeHtml(Rules.sideLabel(w.side))}</p>
               <h3>${escapeHtml(w.name)}</h3>
-              <p class="loadout">${w.armorLabel} · ${w.weaponLabel}${w.shield ? " · Shield" : " · No shield"}</p>
-              <p class="weapon-special">Special: ${escapeHtml(w.weaponSpecial || tuning.weapons[w.weapon]?.special || "None")}</p>
-              ${
-                tuning.weapons[w.weapon]?.parry
-                  ? `<p class="weapon-special">Parry: ${escapeHtml(parryHint(tuning.weapons[w.weapon]))}</p>`
-                  : ""
-              }
-              ${
-                shieldAttackHint(tuning.weapons[w.weapon])
-                  ? `<p class="weapon-special">${escapeHtml(shieldAttackHint(tuning.weapons[w.weapon]))}</p>`
-                  : ""
-              }
+              <p class="loadout">${w.armorLabel} · ${w.weaponLabel}${w.shield ? " · Shield" : ""}</p>
             </div>
-            <span class="stamina-pill ${w.staminaBand}">${w.staminaLabel}</span>
           </div>
           <div class="hp-row" aria-label="${w.hp} hit points">${pips(w.hp, w.hpStart)}</div>
-          <p class="facing-line">Move up to ${moveShown}${state.acted?.[w.slot] && w.hp > 0 ? " · Acted" : ""}</p>
         </article>`;
   }
 
@@ -470,14 +474,13 @@
       })
       .join("");
     const tieNote = state.initiativeTied
-      ? `<p class="hint order-tie">Initiative tied after modifiers. Tied warriors were ordered at random.</p>`
+      ? `<p class="order-tie">Tied. Order picked at random.</p>`
       : "";
     return `
-      <section class="order-strip panel" aria-label="Initiative order">
-        <p class="label">Initiative order</p>
+      <section class="order-strip" aria-label="Initiative order">
+        <p class="label">Order</p>
         <ol class="order-list">${chips}</ol>
         ${tieNote}
-        <p class="hint">Exact Initiative stays hidden. Each living warrior takes their own place in this order.</p>
       </section>`;
   }
 
@@ -511,6 +514,8 @@
       moveMax,
       canMove: acting && !state.attackedThisAction && moveMax > 0,
       canMeleeMove: acting && !state.attackedThisAction && moveMax > 0,
+      canDisengage: acting && !state.attackedThisAction && moveMax > 0,
+      canShift: acting && !state.attackedThisAction && moveMax > 0,
       canFace: acting && !state.attackedThisAction,
       canFullAttack: !spent && ((acting && !state.attackedThisAction) || inCombatAttack),
       canRest: acting,
@@ -533,10 +538,13 @@
     $("#turn-label").textContent = String(state.turn);
     $("#phase-label").textContent = phaseName(state);
     hint.hidden = false;
+    $("#action-panel > #btn-accept")?.remove();
+    $("#action-panel > #btn-shift-continue")?.remove();
 
     if (state.phase === "ended") {
       title.textContent = winnerLabel(state);
-      hint.textContent = "Start a new bout from the lobby when the table is ready.";
+      hint.textContent = "";
+      hint.hidden = true;
       body.innerHTML = `<button type="button" class="cta" id="btn-new">New bout</button>`;
       $("#btn-new")?.addEventListener("click", resetToLobby);
       return;
@@ -544,13 +552,9 @@
 
     if (state.phase === "initiative" || state.phase === "choose-order") {
       const winner = initiativeHolder(state);
-      const order = livingOrderSlots(state)
-        .map((slot) => warriorBySlot(state, slot)?.name)
-        .filter(Boolean);
-      title.textContent = `${winner.name} is first in the Initiative order`;
-      hint.textContent = order.length
-        ? `Exact Initiative stays hidden. Order: ${order.join(" → ")}. ${winner.name} may go first or defer to the end of this turn.`
-        : "Exact Initiative stays hidden. Each living warrior rolled their own Initiative.";
+      title.textContent = `${winner.name} first`;
+      hint.textContent = "";
+      hint.hidden = true;
       if (canChooseOrder()) {
         body.innerHTML = `
           <div class="action-grid">
@@ -558,8 +562,67 @@
             <button type="button" class="cta secondary" data-order="defer">Defer</button>
           </div>`;
       } else {
-        body.innerHTML = `<p class="hint">Waiting for ${escapeHtml(winner.name)} to choose.</p>`;
+        body.innerHTML = `<p class="hint">Waiting for ${escapeHtml(winner.name)}.</p>`;
       }
+      return;
+    }
+
+    if (state.phase === "choose-disengage" && state.pendingTarget) {
+      const mover = warriorBySlot(state, state.pendingTarget.attacker);
+      const foes = livingOpponents(state, mover.slot);
+      title.textContent = `${mover.name} disengages`;
+      hint.textContent = "Pick who gets a free Flank attack.";
+      hint.hidden = false;
+      if (!canControl(mover.slot)) {
+        body.innerHTML = `<p class="hint">Waiting on ${escapeHtml(mover.name)}.</p>`;
+        return;
+      }
+      body.innerHTML = `
+        <div class="pick-grid">
+          ${foes
+            .map((w) => {
+              const on = disengagePicks.includes(w.slot);
+              return `<button type="button" class="cta pick-btn band-${w.staminaBand}" data-disengage-pick="${w.slot}" aria-pressed="${on}">${escapeHtml(w.name)}</button>`;
+            })
+            .join("")}
+        </div>
+        <button type="button" class="cta" id="btn-disengage-go" ${disengagePicks.length ? "" : "disabled"}>Confirm</button>`;
+      return;
+    }
+
+    if (state.phase === "choose-shift" && state.pendingTarget) {
+      const mover = warriorBySlot(state, state.pendingTarget.attacker);
+      const foes = livingOpponents(state, mover.slot);
+      title.textContent = `${mover.name} shifts`;
+      hint.textContent = "Pick who to shift around.";
+      hint.hidden = false;
+      if (!canControl(mover.slot)) {
+        body.innerHTML = `<p class="hint">Waiting on ${escapeHtml(mover.name)}.</p>`;
+        return;
+      }
+      body.innerHTML = `
+        <div class="pick-grid">
+          ${foes
+            .map(
+              (w) =>
+                `<button type="button" class="cta pick-btn band-${w.staminaBand}" data-shift-pick="${w.slot}">${escapeHtml(w.name)}</button>`
+            )
+            .join("")}
+        </div>`;
+      return;
+    }
+
+    if (state.phase === "shift-result" && state.pendingShift) {
+      title.textContent = "";
+      hint.textContent = "";
+      hint.hidden = true;
+      body.innerHTML = "";
+      const go = document.createElement("button");
+      go.type = "button";
+      go.className = "cta";
+      go.id = "btn-shift-continue";
+      go.textContent = "Continue";
+      $("#action-panel").appendChild(go);
       return;
     }
 
@@ -568,10 +631,10 @@
       const foes = livingOpponents(state, attacker.slot);
       const arc = Rules.normalizeArc ? Rules.normalizeArc(state.pendingTarget.arc) : state.pendingTarget.arc || "front";
       const arcName = Rules.arcLabel ? Rules.arcLabel(arc) : arc === "flank" ? "Flank" : arc === "rear" ? "Rear" : "Front";
-      title.textContent = `${attacker.name} chooses a target`;
-      hint.textContent = `Pick which living opposing warrior to strike with a ${arcName} attack. The app then rolls Attack and Defense.`;
+      title.textContent = `${attacker.name} target`;
+      hint.textContent = `${arcName} attack`;
       if (!canControl(attacker.slot)) {
-        body.innerHTML = `<p class="hint">Waiting on ${escapeHtml(attacker.name)} to choose a target.</p>`;
+        body.innerHTML = `<p class="hint">Waiting on ${escapeHtml(attacker.name)}.</p>`;
         return;
       }
       body.innerHTML = `
@@ -579,7 +642,7 @@
           ${foes
             .map(
               (w) =>
-                `<button type="button" class="cta pick-btn band-${w.staminaBand}" data-choose-target="${w.slot}">${escapeHtml(w.name)} · ${escapeHtml(w.staminaLabel)}</button>`
+                `<button type="button" class="cta pick-btn band-${w.staminaBand}" data-choose-target="${w.slot}">${escapeHtml(w.name)}</button>`
             )
             .join("")}
         </div>`;
@@ -595,20 +658,16 @@
     const actor = warriorBySlot(state, slot);
     if (!actor) {
       title.textContent = "Waiting";
-      hint.textContent = "The Initiative order is set. Exact Initiative stays hidden.";
+      hint.textContent = "";
+      hint.hidden = true;
       body.innerHTML = "";
       return;
     }
-    const remaining = livingOrderSlots(state)
-      .filter((orderSlot) => !state.acted?.[orderSlot] && orderSlot !== slot)
-      .map((orderSlot) => warriorBySlot(state, orderSlot).name);
     title.textContent = `${actor.name} acts`;
+    hint.textContent = "";
+    hint.hidden = true;
     const affordPreview = affordFor(slot);
     const spentNote = spentHint(actor, affordPreview, state.movedThisAction);
-    const baseHint = remaining.length
-      ? `Move, Move Melee, strike, or rest. Next in Initiative order: ${remaining.join(", ")}. Atk is Front, Atk Flank is +2 Attack with no Shield or Parry, and Atk Rear is +3 Attack with no Shield or Parry. Facing and adjacency stay on the table. Partial movement is allowed when wind is short.`
-      : "Move, Move Melee, strike, or rest. Atk is Front, Atk Flank is +2 Attack with no Shield or Parry, and Atk Rear is +3 Attack with no Shield or Parry. Facing and adjacency stay on the table. Partial movement is allowed when wind is short.";
-    hint.textContent = baseHint;
     if (!canControl(slot)) {
       body.innerHTML = `${spentNote ? `<p class="spent-hint">${escapeHtml(spentNote)}</p>` : ""}<p class="hint">Waiting on ${escapeHtml(actor.name)}.</p>`;
       return;
@@ -617,19 +676,21 @@
     movePick = Math.min(Math.max(1, movePick), Math.max(1, afford.moveMax || 1));
     body.innerHTML = `
       ${spentNote ? `<p class="spent-hint">${escapeHtml(spentNote)}</p>` : ""}
-      <p class="label">Move hexes</p>
       <div class="stepper">
-        <button type="button" class="ghost" id="btn-move-minus">−</button>
+        <button type="button" class="ghost" id="btn-move-minus" aria-label="Fewer hexes">−</button>
         <output id="move-out">${afford.moveMax ? movePick : 0}</output>
-        <button type="button" class="ghost" id="btn-move-plus">+</button>
+        <button type="button" class="ghost" id="btn-move-plus" aria-label="More hexes">+</button>
       </div>
       <div class="action-grid">
-        <button type="button" class="cta move" id="btn-move" ${afford.canMove ? "" : "disabled"}>Move</button>
-        <button type="button" class="cta move" id="btn-melee-move" ${afford.canMeleeMove ? "" : "disabled"}>Move Melee</button>
-        <button type="button" class="cta atk" data-arc-attack="front" ${afford.canFullAttack ? "" : "disabled"}>Atk</button>
-        <button type="button" class="cta atk" data-arc-attack="flank" ${afford.canFullAttack ? "" : "disabled"}>Atk Flank</button>
-        <button type="button" class="cta atk" data-arc-attack="rear" ${afford.canFullAttack ? "" : "disabled"}>Atk Rear</button>
-        <button type="button" class="cta rest" id="btn-rest" ${afford.canRest ? "" : "disabled"}>Rest</button>
+        <button type="button" class="cta move span-2" id="btn-move" ${afford.canMove ? "" : "disabled"}>Move</button>
+        <button type="button" class="cta move" id="btn-disengage" ${afford.canDisengage ? "" : "disabled"}>Disengage</button>
+        <button type="button" class="cta move" id="btn-shift" ${afford.canShift ? "" : "disabled"}>Shift</button>
+        <div class="atk-row">
+          <button type="button" class="cta atk" data-arc-attack="front" ${afford.canFullAttack ? "" : "disabled"}>Atk</button>
+          <button type="button" class="cta atk" data-arc-attack="flank" ${afford.canFullAttack ? "" : "disabled"}>Atk Flank</button>
+          <button type="button" class="cta atk" data-arc-attack="rear" ${afford.canFullAttack ? "" : "disabled"}>Atk Rear</button>
+        </div>
+        <button type="button" class="cta rest span-2" id="btn-rest" ${afford.canRest ? "" : "disabled"}>Rest</button>
       </div>`;
   }
 
@@ -639,22 +700,19 @@
     const defender = warriorBySlot(state, pending.defender);
     const arc = pending.arc || "front";
     const arcSuffix = arc === "flank" || arc === "rear" ? ` (${arc === "flank" ? "Flank" : "Rear"})` : "";
-    $("#action-title").textContent = `Melee: ${attacker.name} strikes ${defender.name}${arcSuffix}`;
+    $("#action-title").textContent = "";
     const hint = $("#action-hint");
     hint.textContent = "";
     hint.hidden = true;
-    $("#action-body").innerHTML = `
-      <div class="roll-readouts" aria-live="polite">
-        <div class="roll-readout">
-          <p class="label">Attack Roll</p>
-          <output class="roll-value" aria-label="${escapeHtml(attacker.name)} Attack Roll">${pending.attackDie || "—"}</output>
-        </div>
-        <div class="roll-readout">
-          <p class="label">Defense Roll</p>
-          <output class="roll-value" aria-label="${escapeHtml(defender.name)} Defense Roll">${pending.defendDie || "—"}</output>
-        </div>
-      </div>
-      ${combatTotalsBox(state, pending)}`;
+    $("#action-body").innerHTML = "";
+    const preview = combatPreviewFor(state, pending);
+    const accept = document.createElement("button");
+    accept.type = "button";
+    accept.className = "cta";
+    accept.id = "btn-accept";
+    accept.disabled = !preview.ready;
+    accept.textContent = "Accept";
+    $("#action-panel").appendChild(accept);
   }
 
   function parryHint(weapon) {
@@ -754,9 +812,128 @@
     const rows = [`<li><span>${dieLabel}</span><strong>${dieText}</strong></li>`];
     for (const mod of mods) {
       const shown = mod.id === "parry" ? (mod.value >= 0 ? `+${mod.value}` : String(mod.value)) : fmt(mod.value);
-      rows.push(`<li><span>${escapeHtml(modLabel(mod))}</span><strong>${shown}</strong></li>`);
+      const label = mod.id === "parry" && mod.roll != null ? `${modLabel(mod)} · roll ${mod.roll}` : modLabel(mod);
+      rows.push(`<li><span>${escapeHtml(label)}</span><strong>${shown}</strong></li>`);
     }
     return rows.join("");
+  }
+
+  function combatBreakdown(state, pending) {
+    const preview = combatPreviewFor(state, pending);
+    const defendMods = (preview.defendMods || []).map((mod) =>
+      mod.id === "parry" ? { ...mod, roll: preview.parryDie } : mod
+    );
+    return combatTotalsBox(state, pending, defendMods);
+  }
+
+  function signedCost(n) {
+    const value = Number(n) || 0;
+    return value > 0 ? `−${value}` : "0";
+  }
+
+  function latestLogMatch(state, pattern) {
+    return (state.log || []).find((line) => pattern.test(line.text || ""));
+  }
+
+  function movementResultHtml(state) {
+    if (state.phase === "shift-result" && state.pendingShift) {
+      const mover = warriorBySlot(state, state.pendingShift.mover);
+      const opponent = warriorBySlot(state, state.pendingShift.opponent);
+      const ok = Boolean(state.pendingShift.success);
+      const moveCost = tuning.moveStaminaPerHex;
+      const failCost = tuning.shiftFailStamina ?? 4;
+      const initCost = tuning.moveInitPerHex;
+      return `
+        <section class="play-result-card" aria-live="polite">
+          <h2>${ok ? "Shift succeeded" : "Shift failed"}</h2>
+          <ul class="totals-lines">
+            <li><span>Hexes</span><strong>${ok ? 1 : 0}</strong></li>
+            <li><span>Shift Roll</span><strong>${state.pendingShift.roll} vs ${state.pendingShift.chance}%</strong></li>
+            <li><span>Around</span><strong>${escapeHtml(opponent ? opponent.name : "—")}</strong></li>
+            <li><span>${escapeHtml(mover ? mover.name : "Mover")} Stamina</span><strong>${signedCost(ok ? moveCost : failCost)}</strong></li>
+            <li><span>${escapeHtml(mover ? mover.name : "Mover")} Initiative</span><strong>${signedCost(initCost)}</strong></li>
+            <li><span>${escapeHtml(opponent ? opponent.name : "Opponent")} Stamina</span><strong>${ok ? "0" : signedCost(failCost)}</strong></li>
+            <li class="totals-sum"><span>Result</span><strong>${ok ? "Success" : "Fail"}</strong></li>
+          </ul>
+        </section>`;
+    }
+    if (state.phase !== "act" || !state.movedThisAction) return "";
+    const moveLine = latestLogMatch(state, / moves \d+ hex| disengages 1 hex| shifts 1 hex/);
+    if (!moveLine) return "";
+    const text = moveLine.text;
+    const hexMatch = text.match(/(\d+) hex/);
+    const hexes = hexMatch ? Number(hexMatch[1]) : 1;
+    const kind = text.includes("disengages") ? "Disengage" : text.includes("shifts") ? "Shift" : "Move";
+    const stamina = hexes * tuning.moveStaminaPerHex;
+    const initiative = hexes * tuning.moveInitPerHex;
+    const freeLines = (state.log || [])
+      .filter((line) => /free Flank attack|hits |turns the blow|falls and is out/.test(line.text || ""))
+      .slice(0, 6)
+      .map((line) => `<li>${escapeHtml(line.text)}</li>`)
+      .join("");
+    return `
+      <section class="play-result-card" aria-live="polite">
+        <h2>${kind}</h2>
+        <ul class="totals-lines">
+          <li><span>Hexes</span><strong>${hexes}</strong></li>
+          <li><span>Stamina</span><strong>${signedCost(stamina)}</strong></li>
+          <li><span>Initiative</span><strong>${signedCost(initiative)}</strong></li>
+        </ul>
+        ${kind === "Disengage" && freeLines ? `<ul class="result-notes">${freeLines}</ul>` : ""}
+      </section>`;
+  }
+
+  function renderPlayResult(state) {
+    const root = $("#play-result");
+    if (!root) return;
+    let html = "";
+    if (state.phase === "combat" && state.pendingCombat) {
+      const pending = state.pendingCombat;
+      const attacker = warriorBySlot(state, pending.attacker);
+      const defender = warriorBySlot(state, pending.defender);
+      const arc = pending.arc || "front";
+      const arcSuffix = arc === "flank" || arc === "rear" ? ` (${arc === "flank" ? "Flank" : "Rear"})` : "";
+      const free = pending.freeAttack || pending.style === "disengage" ? "Free attack · " : "";
+      html = `
+        <section class="play-result-card" aria-live="polite">
+          <h2>${escapeHtml(`${free}${attacker.name} vs ${defender.name}${arcSuffix}`)}</h2>
+          ${combatBreakdown(state, pending)}
+        </section>`;
+    } else {
+      html = movementResultHtml(state);
+    }
+    const show = Boolean(html);
+    root.hidden = !show;
+    root.innerHTML = html;
+    playEl.classList.toggle("has-result", show);
+    playEl.classList.toggle("is-combat", state.phase === "combat" || state.phase === "shift-result");
+  }
+
+  function combatResultCard(preview, defender) {
+    if (!preview.ready) {
+      return `<p class="totals-wait">Waiting for the rolls.</p>`;
+    }
+    const status = preview.hpAfter <= 0 ? "Dead" : defender.staminaLabel;
+    const outcome = preview.hit
+      ? `Hit · ${preview.damage} damage`
+      : "Miss · 0 damage";
+    const parryLine = preview.parry
+      ? `<li><span>Parry</span><strong>${
+          preview.parrySucceeded
+            ? `${escapeHtml(preview.defenderWeaponLabel || "Weapon")} +${preview.parryBonusApplied || 0}`
+            : `${escapeHtml(preview.defenderWeaponLabel || "Weapon")} failed`
+        }</strong></li>`
+      : "";
+    return `
+      <section class="result-card" aria-live="polite">
+        <p class="totals-callout ${preview.hit ? "hit" : "miss"}">${escapeHtml(outcome)}</p>
+        <ul class="totals-lines">
+          <li><span>Attack vs Defense</span><strong>${preview.attackTotal} vs ${preview.defendTotal}</strong></li>
+          ${parryLine}
+          <li class="totals-sum"><span>${escapeHtml(preview.defenderName)} HP</span><strong>${preview.defenderHp} → ${preview.hpAfter}</strong></li>
+          <li><span>${escapeHtml(preview.defenderName)} status</span><strong>${escapeHtml(status)}</strong></li>
+        </ul>
+      </section>`;
   }
 
   function resultSummary(preview) {
@@ -782,14 +959,16 @@
       </ul>`;
   }
 
-  function combatTotalsBox(state, pending) {
+  function combatTotalsBox(state, pending, defendMods) {
     const preview = combatPreviewFor(state, pending);
     const attackTotal = preview.attackTotal == null ? "—" : String(preview.attackTotal);
     const defendTotal = preview.defendTotal == null ? "—" : String(preview.defendTotal);
+    const defenseMods = defendMods || preview.defendMods;
+    const status = preview.hpAfter <= 0 ? "Dead" : warriorBySlot(state, pending.defender)?.staminaLabel || "";
     return `
       <section class="totals-box" aria-live="polite">
-        <h3>Melee Results</h3>
         ${resultSummary(preview)}
+        ${status ? `<p class="result-status">${escapeHtml(preview.defenderName)} status · ${escapeHtml(status)}</p>` : ""}
         <div class="totals-grid">
           <div>
             <p class="label">Attack</p>
@@ -797,18 +976,15 @@
               ${breakdownRows("Attack d10", preview.attackDie, preview.attackMods)}
               <li class="totals-sum"><span>Attack Total</span><strong>${attackTotal}</strong></li>
             </ul>
-            <p class="totals-formula">${escapeHtml(formulaText(preview.attackDie, preview.attackMods, preview.attackTotal))}</p>
           </div>
           <div>
             <p class="label">Defense</p>
             <ul class="totals-lines">
-              ${breakdownRows("Defense d10", preview.defendDie, preview.defendMods)}
+              ${breakdownRows("Defense d10", preview.defendDie, defenseMods)}
               <li class="totals-sum"><span>Defense Total</span><strong>${defendTotal}</strong></li>
             </ul>
-            <p class="totals-formula">${escapeHtml(formulaText(preview.defendDie, preview.defendMods, preview.defendTotal))}</p>
           </div>
         </div>
-        <button type="button" class="cta" id="btn-accept" ${preview.ready ? "" : "disabled"}>Accept</button>
       </section>`;
   }
 
@@ -824,6 +1000,9 @@
       return warrior ? `${warrior.name} next` : "Initiative";
     }
     if (state.phase === "choose-target") return "Choose target";
+    if (state.phase === "choose-disengage") return "Disengage";
+    if (state.phase === "choose-shift") return "Shift";
+    if (state.phase === "shift-result") return "Shift";
     if (state.phase === "act") return `${warriorBySlot(state, state.active).name} acts`;
     if (state.phase === "combat") return "Melee";
     if (state.phase === "ended") return "Ended";
@@ -851,6 +1030,7 @@
       return;
     }
     showPlay();
+    playEl.classList.toggle("is-combat", state.phase === "combat" || state.phase === "shift-result");
     const roomBox = $("#play-room");
     if (roomCode) {
       roomBox.classList.remove("hidden");
@@ -859,10 +1039,11 @@
       roomBox.classList.add("hidden");
     }
     renderFighters(state);
+    renderPlayResult(state);
     renderActions(state);
     renderLog(state);
     const backBtn = $("#btn-back");
-    if (backBtn) backBtn.hidden = !canUndoNow();
+    if (backBtn) backBtn.disabled = !canUndoNow();
   }
 
   function startBout() {
@@ -886,19 +1067,18 @@
     localStorage.removeItem(LOCAL_KEY_V1);
     teardownPeer();
     showLobby();
-    setStatus("Local table — no network needed.");
+    setStatus("Local table");
   }
 
   function openResetModal() {
     if (mode === "lobby") return;
-    resetModal.hidden = false;
-    resetVeil.hidden = false;
+    if (!gmDrawer.hidden) closeGm();
+    openSheet(resetModal, resetVeil);
     $("#btn-reset-cancel").focus();
   }
 
   function closeResetModal() {
-    resetModal.hidden = true;
-    resetVeil.hidden = true;
+    closeSheet(resetModal, resetVeil);
   }
 
   function applyReset() {
@@ -1118,6 +1298,7 @@
       ["flankAttackBonus", "Flank attack bonus"],
       ["rearAttackBonus", "Rear attack bonus"],
       ["windedAttackMod", "Winded attack modifier"],
+      ["shiftFailStamina", "Shift fail Stamina cost"],
     ];
     for (const [key, label] of scalars) {
       rows.push(`<label>${label}<input type="number" name="${key}" value="${tuning[key]}"></label>`);
@@ -1127,6 +1308,7 @@
       rows.push(`<label>Move<input type="number" name="armor.${armor.id}.move" value="${armor.move}"></label>`);
       rows.push(`<label>Defense<input type="number" name="armor.${armor.id}.defense" value="${armor.defense}"></label>`);
       rows.push(`<label>Starting Initiative<input type="number" name="armor.${armor.id}.initStart" value="${armor.initStart}"></label>`);
+      rows.push(`<label>Shift chance %<input type="number" name="armor.${armor.id}.shiftChance" value="${armor.shiftChance ?? (armor.id === "heavy" ? 45 : 60)}"></label>`);
     }
     for (const weapon of Object.values(tuning.weapons)) {
       rows.push(`<h3>${weapon.label}</h3>`);
@@ -1159,14 +1341,13 @@
   }
 
   function openGm() {
+    if (!resetModal.hidden) closeResetModal();
     renderGm();
-    gmDrawer.hidden = false;
-    gmVeil.hidden = false;
+    openSheet(gmDrawer, gmVeil);
   }
 
   function closeGm() {
-    gmDrawer.hidden = true;
-    gmVeil.hidden = true;
+    closeSheet(gmDrawer, gmVeil);
   }
 
   document.body.addEventListener("click", (ev) => {
@@ -1221,6 +1402,17 @@
       sendIntent({ type: "choose-target", slot: Number(t.dataset.chooseTarget) });
       return;
     }
+    if (t.dataset.disengagePick != null) {
+      const slot = Number(t.dataset.disengagePick);
+      if (disengagePicks.includes(slot)) disengagePicks = disengagePicks.filter((n) => n !== slot);
+      else disengagePicks = disengagePicks.concat(slot);
+      render();
+      return;
+    }
+    if (t.dataset.shiftPick != null) {
+      sendIntent({ type: "shift", slot: viewState().active, target: Number(t.dataset.shiftPick) });
+      return;
+    }
     if (t.dataset.order) {
       sendIntent({ type: "choose-order", goFirst: t.dataset.order === "first" });
       return;
@@ -1240,8 +1432,15 @@
       render();
     } else if (id === "btn-move") {
       sendIntent({ type: "move", slot: viewState().active, hexes: movePick });
-    } else if (id === "btn-melee-move") {
-      sendIntent({ type: "melee-move", slot: viewState().active, hexes: movePick });
+    } else if (id === "btn-disengage") {
+      disengagePicks = [];
+      sendIntent({ type: "disengage", slot: viewState().active });
+    } else if (id === "btn-shift") {
+      sendIntent({ type: "shift", slot: viewState().active });
+    } else if (id === "btn-disengage-go") {
+      sendIntent({ type: "disengage", slot: viewState().active, targets: disengagePicks.slice() });
+    } else if (id === "btn-shift-continue") {
+      sendIntent({ type: "shift-continue" });
     } else if (id === "btn-rest") {
       sendIntent({ type: "rest", slot: viewState().active });
     } else if (id === "btn-accept") {
@@ -1255,7 +1454,7 @@
     tableControl = true;
     roomCode = null;
     openChannel();
-    setStatus("Local bout on this device.", "ok");
+    setStatus("Local bout", "ok");
     showSetup();
   });
 
@@ -1269,7 +1468,7 @@
     setStatus(`Opening room ${roomCode}…`, "warn");
     try {
       await startHostPeer(roomCode);
-      setStatus(`Hosting ${roomCode}. Share the code or Copy link. Table control is on.`, "ok");
+      setStatus(`Hosting ${roomCode}`, "ok");
     } catch (err) {
       setStatus(`Room ${roomCode} is local-only until PeerJS connects. ${err.message || ""}`.trim(), "warn");
     }
@@ -1307,6 +1506,7 @@
   resetVeil.addEventListener("click", closeResetModal);
   document.addEventListener("keydown", (ev) => {
     if (ev.key === "Escape" && !resetModal.hidden) closeResetModal();
+    if (ev.key === "Escape" && !gmDrawer.hidden) closeGm();
   });
   $("#btn-copy-setup").addEventListener("click", () => copyLink(roomCode));
   $("#btn-copy-play").addEventListener("click", () => copyLink(roomCode));
