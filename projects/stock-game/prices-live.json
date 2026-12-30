@@ -1,293 +1,293 @@
 {
-  "fetchedAt": "2026-12-30T04:48:47.206Z",
+  "fetchedAt": "2026-12-30T15:57:50.643Z",
   "source": "yahoo-direct",
-  "session": "post",
+  "session": "regular",
   "liveCount": 40,
   "total": 40,
   "refreshMinutes": 15,
   "quotes": {
-    "COST": {
-      "regular": 1056.83,
-      "pre": 1052,
-      "post": 1056.53,
-      "previousClose": 1053.08
-    },
-    "CVX": {
-      "regular": 215.13,
-      "pre": 214.03,
-      "post": 215.22,
-      "previousClose": 213.21
-    },
     "EOG": {
-      "regular": 150.44,
-      "pre": 148.39,
-      "post": 150.44,
-      "previousClose": 148.39
+      "regular": 150.19,
+      "pre": 149,
+      "post": null,
+      "previousClose": 150.44
     },
     "TGT": {
-      "regular": 161.96,
-      "pre": 161.53,
-      "post": 162,
-      "previousClose": 162.17
+      "regular": 159.72,
+      "pre": 161.46,
+      "post": null,
+      "previousClose": 161.96
     },
-    "WMT": {
-      "regular": 124.61,
-      "pre": 124.28,
-      "post": 124.71,
-      "previousClose": 124.33
-    },
-    "COP": {
-      "regular": 139.56,
-      "pre": 137.63,
-      "post": 139.56,
-      "previousClose": 137.63
-    },
-    "XOM": {
-      "regular": 162.84,
-      "pre": 161.71,
-      "post": 162.98,
-      "previousClose": 161.4
+    "CVX": {
+      "regular": 214.11,
+      "pre": 213.54,
+      "post": null,
+      "previousClose": 215.13
     },
     "SLB": {
-      "regular": 47.66,
-      "pre": 47.8,
-      "post": 47.66,
-      "previousClose": 47.4
+      "regular": 47.37,
+      "pre": 47.5,
+      "post": null,
+      "previousClose": 47.66
     },
-    "AVGO": {
-      "regular": 397.98,
-      "pre": 400.04,
-      "post": 399.01,
-      "previousClose": 404.12
+    "COP": {
+      "regular": 139.53,
+      "pre": 138.33,
+      "post": null,
+      "previousClose": 139.56
     },
-    "LOW": {
-      "regular": 220,
-      "pre": null,
-      "post": 220,
-      "previousClose": 219.73
+    "WMT": {
+      "regular": 124.03,
+      "pre": 124.3,
+      "post": null,
+      "previousClose": 124.61
     },
-    "HD": {
-      "regular": 330.36,
-      "pre": 329.47,
-      "post": 329.96,
-      "previousClose": 331.55
+    "COST": {
+      "regular": 1051.36,
+      "pre": 1054.98,
+      "post": null,
+      "previousClose": 1056.83
     },
-    "MSFT": {
-      "regular": 461.84,
-      "pre": 465.13,
-      "post": 462.07,
-      "previousClose": 463.73
-    },
-    "UNH": {
-      "regular": 353.85,
-      "pre": 355.07,
-      "post": 353.91,
-      "previousClose": 355.21
-    },
-    "AAPL": {
-      "regular": 343.4,
-      "pre": 344.27,
-      "post": 343.39,
-      "previousClose": 343.76
+    "XOM": {
+      "regular": 162.26,
+      "pre": 161.41,
+      "post": null,
+      "previousClose": 162.84
     },
     "ORCL": {
-      "regular": 115.26,
-      "pre": 117.72,
-      "post": 115,
-      "previousClose": 117.71
+      "regular": 114.58,
+      "pre": 116.14,
+      "post": null,
+      "previousClose": 115.26
+    },
+    "LOW": {
+      "regular": 217.45,
+      "pre": 219.62,
+      "post": null,
+      "previousClose": 220
+    },
+    "AVGO": {
+      "regular": 397.1,
+      "pre": 399.83,
+      "post": null,
+      "previousClose": 397.98
+    },
+    "AAPL": {
+      "regular": 340.26,
+      "pre": 342.06,
+      "post": null,
+      "previousClose": 343.4
+    },
+    "HD": {
+      "regular": 327.02,
+      "pre": 328.98,
+      "post": null,
+      "previousClose": 330.36
+    },
+    "UNH": {
+      "regular": 352.02,
+      "pre": 352.77,
+      "post": null,
+      "previousClose": 353.85
     },
     "NVDA": {
-      "regular": 140.11,
-      "pre": 141.84,
-      "post": 139.84,
-      "previousClose": 141.85
+      "regular": 137.41,
+      "pre": 140.43,
+      "post": null,
+      "previousClose": 140.11
     },
-    "BAC": {
-      "regular": 47.19,
-      "pre": 47.28,
-      "post": 47.19,
-      "previousClose": 47.23
-    },
-    "PFE": {
-      "regular": 26.67,
-      "pre": 26.66,
-      "post": 26.64,
-      "previousClose": 26.72
-    },
-    "JNJ": {
-      "regular": 259.8,
-      "pre": 258.46,
-      "post": 259.91,
-      "previousClose": 259.13
+    "MSFT": {
+      "regular": 463.74,
+      "pre": 460.66,
+      "post": null,
+      "previousClose": 461.84
     },
     "ABBV": {
-      "regular": 295.04,
-      "pre": 293.12,
-      "post": 295.25,
-      "previousClose": 293.21
+      "regular": 294.41,
+      "pre": 294.97,
+      "post": null,
+      "previousClose": 295.04
     },
-    "V": {
-      "regular": 446.89,
-      "pre": 446.1,
-      "post": 446.83,
-      "previousClose": 447.08
+    "BAC": {
+      "regular": 46.82,
+      "pre": 47.1,
+      "post": null,
+      "previousClose": 47.19
     },
-    "GS": {
-      "regular": 813.62,
-      "pre": 816.78,
-      "post": 812.84,
-      "previousClose": 817.37
+    "JNJ": {
+      "regular": 259.06,
+      "pre": 259.35,
+      "post": null,
+      "previousClose": 259.8
     },
     "LLY": {
-      "regular": 1350.39,
-      "pre": 1343.46,
-      "post": 1351.8,
-      "previousClose": 1346.24
+      "regular": 1348.76,
+      "pre": 1346.13,
+      "post": null,
+      "previousClose": 1350.39
     },
     "JPM": {
-      "regular": 311.19,
-      "pre": 311.41,
-      "post": 311.13,
-      "previousClose": 311.42
+      "regular": 309.23,
+      "pre": 312.06,
+      "post": null,
+      "previousClose": 311.19
     },
-    "MCD": {
-      "regular": 290.14,
-      "pre": 287.1,
-      "post": 289.97,
-      "previousClose": 287.81
+    "V": {
+      "regular": 446.48,
+      "pre": 445.75,
+      "post": null,
+      "previousClose": 446.89
     },
-    "SBUX": {
-      "regular": 107.82,
-      "pre": 107.86,
-      "post": 107.87,
-      "previousClose": 107.89
+    "GS": {
+      "regular": 805.81,
+      "pre": 815.32,
+      "post": null,
+      "previousClose": 813.62
     },
-    "PEP": {
-      "regular": 141.85,
-      "pre": 141.49,
-      "post": 141.85,
-      "previousClose": 141.34
-    },
-    "MA": {
-      "regular": 683.18,
-      "pre": 681.72,
-      "post": 683.76,
-      "previousClose": 682.01
-    },
-    "CAT": {
-      "regular": 584,
-      "pre": 584,
-      "post": 584.53,
-      "previousClose": 586.31
+    "PFE": {
+      "regular": 26.72,
+      "pre": 26.59,
+      "post": null,
+      "previousClose": 26.67
     },
     "KO": {
-      "regular": 94.7,
-      "pre": 94.74,
-      "post": 94.71,
-      "previousClose": 94.86
+      "regular": 94.44,
+      "pre": 94.31,
+      "post": null,
+      "previousClose": 94.7
     },
-    "NKE": {
-      "regular": 33.42,
-      "pre": 33.58,
-      "post": 33.3,
-      "previousClose": 33.69
+    "MCD": {
+      "regular": 289.79,
+      "pre": 289.5,
+      "post": null,
+      "previousClose": 290.14
+    },
+    "MA": {
+      "regular": 681.63,
+      "pre": 682,
+      "post": null,
+      "previousClose": 683.18
     },
     "GE": {
-      "regular": 354.47,
-      "pre": 358.75,
-      "post": 354.33,
-      "previousClose": 359.23
+      "regular": 351.56,
+      "pre": 354.25,
+      "post": null,
+      "previousClose": 354.47
     },
-    "BA": {
-      "regular": 160.87,
-      "pre": 161.39,
-      "post": 160.6,
-      "previousClose": 161.74
+    "NKE": {
+      "regular": 32.84,
+      "pre": 33.27,
+      "post": null,
+      "previousClose": 33.42
     },
-    "UPS": {
-      "regular": 115.86,
-      "pre": 115.2,
-      "post": 115.86,
-      "previousClose": 115.39
+    "SBUX": {
+      "regular": 108.24,
+      "pre": 107.59,
+      "post": null,
+      "previousClose": 107.82
     },
-    "DIS": {
-      "regular": 135.5,
-      "pre": 135.1,
-      "post": 135.2,
-      "previousClose": 135.3
+    "PEP": {
+      "regular": 140.38,
+      "pre": null,
+      "post": null,
+      "previousClose": 141.85
     },
-    "T": {
-      "regular": 24.41,
-      "pre": 24.53,
-      "post": 24.4,
-      "previousClose": 24.48
-    },
-    "NFLX": {
-      "regular": 63.03,
-      "pre": 64.34,
-      "post": 63.11,
-      "previousClose": 64.6
-    },
-    "GOOGL": {
-      "regular": 285.55,
-      "pre": 289.04,
-      "post": 284.65,
-      "previousClose": 290.16
-    },
-    "META": {
-      "regular": 722.07,
-      "pre": 726.7,
-      "post": 720.9,
-      "previousClose": 729.11
+    "CAT": {
+      "regular": 576.95,
+      "pre": 585.72,
+      "post": null,
+      "previousClose": 584
     },
     "HON": {
-      "regular": 236.18,
-      "pre": null,
-      "post": 236.18,
-      "previousClose": 234.9
+      "regular": 234.79,
+      "pre": 235.48,
+      "post": null,
+      "previousClose": 236.18
+    },
+    "UPS": {
+      "regular": 115.46,
+      "pre": 115.68,
+      "post": null,
+      "previousClose": 115.86
+    },
+    "DIS": {
+      "regular": 135.56,
+      "pre": 135.11,
+      "post": null,
+      "previousClose": 135.5
+    },
+    "GOOGL": {
+      "regular": 281.88,
+      "pre": 284.8,
+      "post": null,
+      "previousClose": 285.55
+    },
+    "T": {
+      "regular": 24.34,
+      "pre": 24.34,
+      "post": null,
+      "previousClose": 24.41
+    },
+    "NFLX": {
+      "regular": 62.6,
+      "pre": 62.85,
+      "post": null,
+      "previousClose": 63.03
+    },
+    "META": {
+      "regular": 709.17,
+      "pre": 721.01,
+      "post": null,
+      "previousClose": 722.07
+    },
+    "BA": {
+      "regular": 160.23,
+      "pre": 160.77,
+      "post": null,
+      "previousClose": 160.87
     }
   },
   "prices": {
-    "COST": 1056.53,
-    "CVX": 215.22,
-    "EOG": 150.44,
-    "TGT": 162,
-    "WMT": 124.71,
-    "COP": 139.56,
-    "XOM": 162.98,
-    "SLB": 47.66,
-    "AVGO": 399.01,
-    "LOW": 220,
-    "HD": 329.96,
-    "MSFT": 462.07,
-    "UNH": 353.91,
-    "AAPL": 343.39,
-    "ORCL": 115,
-    "NVDA": 139.84,
-    "BAC": 47.19,
-    "PFE": 26.64,
-    "JNJ": 259.91,
-    "ABBV": 295.25,
-    "V": 446.83,
-    "GS": 812.84,
-    "LLY": 1351.8,
-    "JPM": 311.13,
-    "MCD": 289.97,
-    "SBUX": 107.87,
-    "PEP": 141.85,
-    "MA": 683.76,
-    "CAT": 584.53,
-    "KO": 94.71,
-    "NKE": 33.3,
-    "GE": 354.33,
-    "BA": 160.6,
-    "UPS": 115.86,
-    "DIS": 135.2,
-    "T": 24.4,
-    "NFLX": 63.11,
-    "GOOGL": 284.65,
-    "META": 720.9,
-    "HON": 236.18
+    "EOG": 150.19,
+    "TGT": 159.72,
+    "CVX": 214.11,
+    "SLB": 47.37,
+    "COP": 139.53,
+    "WMT": 124.03,
+    "COST": 1051.36,
+    "XOM": 162.26,
+    "ORCL": 114.58,
+    "LOW": 217.45,
+    "AVGO": 397.1,
+    "AAPL": 340.26,
+    "HD": 327.02,
+    "UNH": 352.02,
+    "NVDA": 137.41,
+    "MSFT": 463.74,
+    "ABBV": 294.41,
+    "BAC": 46.82,
+    "JNJ": 259.06,
+    "LLY": 1348.76,
+    "JPM": 309.23,
+    "V": 446.48,
+    "GS": 805.81,
+    "PFE": 26.72,
+    "KO": 94.44,
+    "MCD": 289.79,
+    "MA": 681.63,
+    "GE": 351.56,
+    "NKE": 32.84,
+    "SBUX": 108.24,
+    "PEP": 140.38,
+    "CAT": 576.95,
+    "HON": 234.79,
+    "UPS": 115.46,
+    "DIS": 135.56,
+    "GOOGL": 281.88,
+    "T": 24.34,
+    "NFLX": 62.6,
+    "META": 709.17,
+    "BA": 160.23
   },
   "errors": []
 }
