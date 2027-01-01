@@ -191,6 +191,10 @@ body.tv-live .tv-fighter {
   outline-offset: 1px;
 }
 
+.tv-fighter.band-green.active { outline-color: #f4fff8; }
+.tv-fighter.band-yellow.active { outline-color: #1a1408; }
+.tv-fighter.band-red.active { outline-color: #fff6f4; }
+
 .tv-side-list.count-2 .tv-fighter,
 .tv-side-list.count-3 .tv-fighter {
   min-height: 0;
@@ -232,10 +236,15 @@ body.tv-live .tv-fighter {
   height: 0.65rem;
 }
 
+.tv-side-list.count-4 .hp-count,
+.tv-side-list.count-5 .hp-count {
+  font-size: 0.85rem;
+}
+
 .tv-side-list.count-5 { gap: 0.3rem; }
 
 .tv-fighter.band-green {
-  background: #2c8a58;
+  background: #2a7d50;
   color: #f4fff8;
 }
 
@@ -268,21 +277,39 @@ body.tv-live .tv-fighter {
 
 .hp-pips {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 0.35rem;
   margin-bottom: 0.35rem;
-  min-height: 0.7rem;
+  min-height: 1.15rem;
+}
+
+.hp-count {
+  margin-left: 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  color: inherit;
 }
 
 .pip {
   width: 1.15rem;
   height: 1.15rem;
+  flex: 0 0 auto;
+  box-sizing: border-box;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.28);
-  transition: background-color var(--ease);
+  border: 2px solid currentColor;
+  background: transparent;
+  transition: background-color var(--ease), border-color var(--ease);
 }
 
-.pip.on { background: currentColor; }
+.pip.on {
+  background: currentColor;
+  border-color: currentColor;
+}
 
 .tv-center {
   display: grid;
@@ -320,7 +347,7 @@ body.tv-live .tv-fighter {
   transition: background-color var(--ease), opacity var(--ease);
 }
 
-.tv-order-chip.band-green { background: #2c8a58; color: #f4fff8; }
+.tv-order-chip.band-green { background: #2a7d50; color: #f4fff8; }
 .tv-order-chip.band-yellow { background: #d4b03a; color: #1a1408; }
 .tv-order-chip.band-red { background: #b44538; color: #fff6f4; }
 .tv-order-chip.band-dead,

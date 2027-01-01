@@ -437,7 +437,7 @@
               <p class="loadout">${w.armorLabel} · ${w.weaponLabel}${w.shield ? " · Shield" : ""}</p>
             </div>
           </div>
-          <div class="hp-row" aria-label="${w.hp} hit points">${pips(w.hp, w.hpStart)}</div>
+          <div class="hp-row" aria-label="${w.hp} of ${w.hpStart} hit points">${pips(w.hp, w.hpStart)}<span class="hp-count">${w.hp}/${w.hpStart}</span></div>
         </article>`;
   }
 
@@ -509,7 +509,7 @@
     const pending = state.pendingCombat;
     const inCombatAttack = state.phase === "combat" && pending?.attacker === slot && w.hp > 0;
     const spent = w.staminaBand === "red";
-    const moveMax = spent ? (state.movedThisAction ? 0 : Math.min(1, w.moveMax || 0)) : w.moveMax;
+    const moveMax = spent ? 0 : w.moveMax;
     return {
       moveMax,
       canMove: acting && !state.attackedThisAction && moveMax > 0,
@@ -523,12 +523,9 @@
     };
   }
 
-  function spentHint(actor, afford, movedThisAction) {
+  function spentHint(actor) {
     if (!actor || actor.staminaBand !== "red") return "";
-    if (movedThisAction || !afford?.canMove) {
-      return `${actor.name} is Spent. They cannot attack, cannot move further this activation, and must Rest.`;
-    }
-    return `${actor.name} is Spent. They can move at most 1 hex, cannot attack, and must Rest.`;
+    return `${actor.name} is Spent. They cannot move or attack, and must Rest.`;
   }
 
   function renderActions(state) {
@@ -667,7 +664,7 @@
     hint.textContent = "";
     hint.hidden = true;
     const affordPreview = affordFor(slot);
-    const spentNote = spentHint(actor, affordPreview, state.movedThisAction);
+    const spentNote = spentHint(actor);
     if (!canControl(slot)) {
       body.innerHTML = `${spentNote ? `<p class="spent-hint">${escapeHtml(spentNote)}</p>` : ""}<p class="hint">Waiting on ${escapeHtml(actor.name)}.</p>`;
       return;
