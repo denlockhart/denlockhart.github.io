@@ -1,5 +1,6 @@
 (() => {
   const Rules = window.SkirmishRules;
+  const Seats = window.SkirmishSeats;
   const LOCAL_KEY = "skirmish-local-bout-v2";
   const LOCAL_KEY_V1 = "skirmish-local-bout-v1";
   const CHANNEL = "skirmish-sync";
@@ -156,9 +157,12 @@
   }
 
   function canControlSide(side) {
-    if (mode === "guest") return seat === side;
-    if (mode === "host" && !tableControl) return seat === side;
-    return true;
+    return Seats.canControlSide({ mode, seat, tableControl, side });
+  }
+
+  function refreshTableControl() {
+    if (mode !== "host") return;
+    tableControl = !Seats.playerGuestConnected([...guestConns.values()]);
   }
 
   function canControl(slot) {
@@ -271,9 +275,8 @@
     };
     if (channel) channel.postMessage(payload);
     if (mode === "host") {
-      const raw = JSON.stringify(payload);
       for (const conn of guestConns.values()) {
-        if (conn.open) conn.send(raw);
+        if (conn.open) conn.send(JSON.stringify({ ...payload, seat: conn.seat }));
       }
     }
   }
@@ -614,6 +617,11 @@
       hint.textContent = "";
       hint.hidden = true;
       body.innerHTML = "";
+      if (!canControl(state.pendingShift.mover)) {
+        const mover = warriorBySlot(state, state.pendingShift.mover);
+        body.innerHTML = `<p class="hint">Waiting on ${escapeHtml(mover ? mover.name : "the mover")}.</p>`;
+        return;
+      }
       const go = document.createElement("button");
       go.type = "button";
       go.className = "cta";
@@ -702,6 +710,10 @@
     hint.textContent = "";
     hint.hidden = true;
     $("#action-body").innerHTML = "";
+    if (!canControl(pending.attacker)) {
+      $("#action-body").innerHTML = `<p class="hint">Waiting on ${escapeHtml(attacker.name)}.</p>`;
+      return;
+    }
     const preview = combatPreviewFor(state, pending);
     const accept = document.createElement("button");
     accept.type = "button";
@@ -1136,11 +1148,8 @@
       }
       if (role === "host" && msg.type === "hello") {
         if (seat == null) seat = 0;
-        if (![...guestConns.values()].some((c) => c !== conn && c.seat === 1)) {
-          conn.seat = 1;
-        } else {
-          conn.seat = "tv";
-        }
+        conn.seat = Seats.assignGuestSeat([...guestConns.values()], msg, conn);
+        refreshTableControl();
         conn.send(
           JSON.stringify({
             type: "welcome",
@@ -1152,39 +1161,20 @@
           })
         );
         setStatus(`Guest joined · ${guestConns.size} linked`, "ok");
+        render();
         return;
       }
       if (role === "host" && msg.type === "intent") {
         const actorSeat = conn.seat;
-        if (actorSeat !== 0 && actorSeat !== 1 && !tableControl) return;
         const intent = msg.intent || {};
+        if (!Seats.intentAllowed({ actorSeat, tableControl, intent, bout })) return;
         if (intent.type === "reset") {
-          if (actorSeat === "tv") return;
           applyReset();
           return;
         }
         if (intent.type === "undo") {
-          if (actorSeat === "tv") return;
           applyUndo();
           return;
-        }
-        if (actorSeat !== "tv") {
-          if (intent.type === "choose-target") {
-            const attacker = bout?.warriors?.[bout.pendingTarget?.attacker];
-            if (attacker && attacker.side !== actorSeat) return;
-          } else if (intent.slot != null) {
-            const actorWarrior = bout?.warriors?.[intent.slot];
-            if (actorWarrior && actorWarrior.side !== actorSeat) return;
-          }
-        }
-        if (intent.type === "choose-order") {
-          const holder = bout?.warriors?.[bout.initiativeWarrior];
-          const holderSide = holder ? holder.side : bout?.initiativeWinner;
-          if (holderSide !== actorSeat) return;
-        }
-        if (intent.type === "choose-actor") {
-          const actorWarrior = bout?.warriors?.[intent.slot];
-          if (actorWarrior && actorWarrior.side !== actorSeat) return;
         }
         if (!bout) return;
         const snapshot = UNDO_TYPES.has(intent.type) ? Rules.clone(bout) : null;
@@ -1196,7 +1186,8 @@
         return;
       }
       if (role === "guest" && (msg.type === "welcome" || msg.type === "state")) {
-        if (msg.seat === 0 || msg.seat === 1) seat = msg.seat;
+        const nextSeat = Seats.readSeat(msg.seat);
+        if (nextSeat != null) seat = nextSeat;
         applyRemote({
           type: "state",
           publicState: msg.publicState,
@@ -1204,13 +1195,17 @@
           room: msg.room,
           canUndo: msg.canUndo,
         });
-        setStatus(seat === "tv" ? "Watching as guest" : `Linked as ${Rules.sideLabel(seat)}`, "ok");
+        if (seat === "tv") setStatus("Watching as guest", "ok");
+        else if (seat === 0 || seat === 1) setStatus(`Linked as ${Rules.sideLabel(seat)}`, "ok");
+        else setStatus("Linked. Waiting for a seat.", "warn");
       }
     });
     conn.on("close", () => {
       if (role === "host") {
         guestConns.delete(conn.peer);
+        refreshTableControl();
         setStatus("A phone left the room. Host stays live.", "warn");
+        render();
       } else {
         setStatus("Lost the host. Rejoin with the room code.", "bad");
       }
