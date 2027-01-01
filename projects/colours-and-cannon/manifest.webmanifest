@@ -1,0 +1,10 @@
+{
+  "name": "Colours & Cannon",
+  "short_name": "Colours & Cannon",
+  "description": "The illustrated tabletop rulebook and battle companion for 15 mm Napoleonic and Civil War battles.",
+  "start_url": "/projects/colours-and-cannon/",
+  "scope": "/projects/colours-and-cannon/",
+  "display": "standalone",
+  "theme_color": "#162636",
+  "background_color": "#faf6ec"
+}
