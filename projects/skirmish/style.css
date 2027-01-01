@@ -117,10 +117,6 @@ main {
 }
 
 #play.is-active {
-  overflow: auto;
-}
-
-#play.is-combat {
   overflow: hidden;
 }
 
@@ -418,6 +414,10 @@ button:active:not(:disabled) {
   border-top: 1px solid var(--line);
 }
 
+#setup .dock {
+  margin: 0.85rem -0.75rem -1rem;
+}
+
 .play-bar {
   display: flex;
   align-items: center;
@@ -459,16 +459,15 @@ button:active:not(:disabled) {
 }
 
 .play-scroll {
-  flex: 0 1 auto;
+  flex: 1 1 auto;
   min-height: 0;
   overflow: auto;
-  padding: 0.65rem 0.75rem 0.8rem;
+  padding: 0.65rem 0.75rem 0;
   -webkit-overflow-scrolling: touch;
 }
 
-#play.is-combat .play-scroll,
-#play.has-result .play-scroll {
-  flex: 1 1 auto;
+.play-scroll .action-dock {
+  margin: 0.55rem -0.75rem 0;
 }
 
 #play.has-result .log-panel,
@@ -564,7 +563,7 @@ button:active:not(:disabled) {
   transition: background-color var(--ease), color var(--ease), opacity var(--ease);
 }
 
-.order-chip.band-green { background: #2c8a58; color: #f4fff8; }
+.order-chip.band-green { background: #2a7d50; color: #f4fff8; }
 .order-chip.band-yellow { background: #d4b03a; color: #1a1408; }
 .order-chip.band-red { background: #b44538; color: #fff6f4; }
 .order-chip.band-dead,
@@ -618,7 +617,7 @@ button:active:not(:disabled) {
 .fighter.acted:not(.active) { opacity: 0.78; }
 
 .fighter.band-green {
-  background: #2c8a58;
+  background: #2a7d50;
   color: #f4fff8;
 }
 
@@ -642,6 +641,10 @@ button:active:not(:disabled) {
   outline-offset: 1px;
 }
 
+.fighter.band-green.active { outline-color: #f4fff8; }
+.fighter.band-yellow.active { outline-color: #1a1408; }
+.fighter.band-red.active { outline-color: #fff6f4; }
+
 .fighter-row {
   display: flex;
   justify-content: space-between;
@@ -661,25 +664,38 @@ button:active:not(:disabled) {
 
 .hp-row {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 0.22rem;
   margin-top: 0.4rem;
-  min-height: 0.7rem;
+  min-height: 0.85rem;
+}
+
+.hp-count {
+  margin-left: 0.18rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  color: inherit;
 }
 
 .pip {
   width: 0.72rem;
   height: 0.72rem;
+  flex: 0 0 auto;
+  box-sizing: border-box;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.32);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
-  transition: background-color var(--ease);
+  border: 1.5px solid currentColor;
+  background: transparent;
+  transition: background-color var(--ease), border-color var(--ease);
 }
 
-.pip.on { background: currentColor; box-shadow: none; }
-
-.fighter.band-yellow .pip {
-  background: rgba(26, 20, 8, 0.28);
-  box-shadow: inset 0 0 0 1px rgba(26, 20, 8, 0.25);
+.pip.on {
+  background: currentColor;
+  border-color: currentColor;
 }
 
 .action-dock {
@@ -688,6 +704,8 @@ button:active:not(:disabled) {
   overflow: visible;
   display: flex;
   flex-direction: column;
+  position: sticky;
+  bottom: 0;
 }
 
 .action-dock #action-body {
@@ -807,7 +825,7 @@ button:active:not(:disabled) {
   outline-offset: 1px;
 }
 
-.pick-btn.band-green { background: #2c8a58; color: #f4fff8; border-color: #1f6b42; }
+.pick-btn.band-green { background: #2a7d50; color: #f4fff8; border-color: #1f6b42; }
 .pick-btn.band-yellow { background: #d4b03a; color: #1a1408; border-color: #a88820; }
 .pick-btn.band-red { background: #b44538; color: #fff6f4; border-color: #8a3228; }
 .pick-btn.band-dead { background: #2a2622; color: #9a9186; border-color: #4a453e; }

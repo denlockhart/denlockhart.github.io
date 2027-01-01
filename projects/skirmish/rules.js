@@ -7,8 +7,8 @@
  * by 1 hex; chosen adjacent enemies then take free Flank attacks. Shift tries
  * to move 1 hex while staying adjacent. Facing, pivoting, and adjacency stay
  * on the table. Attack arc is declared on the action screen as Front, Flank, or Rear.
- * A Spent warrior (Red band) cannot attack, may move at most 1 hex this
- * activation, and must Rest to finish. Parry is automatic on a Front attack
+ * A Spent warrior (Red band) cannot attack or move, and must Rest to finish.
+ * Parry is automatic on a Front attack
  * when the defender's weapon can parry. Parry costs Initiative and no Stamina.
  * A Winded attacker (Yellow band) takes the Winded Attack modifier, judged
  * from the band before the attack's Stamina cost. */
@@ -635,13 +635,13 @@
     const armor = armorOf(tuning, warrior);
     const byStamina = Math.floor(warrior.stamina / Math.max(1, tuning.moveStaminaPerHex));
     const max = Math.max(0, Math.min(armor.move, byStamina));
-    if (isSpent(warrior, tuning)) return Math.min(1, max);
+    if (isSpent(warrior, tuning)) return 0;
     return max;
   }
 
   function activationMoveMax(bout, tuning, warrior) {
     if (!warrior) return 0;
-    if (isSpent(warrior, tuning) && bout && bout.movedThisAction) return 0;
+    if (isSpent(warrior, tuning)) return 0;
     return affordableMove(warrior, tuning);
   }
 
@@ -1138,12 +1138,8 @@
     const w = bout.warriors[slot];
     if (!w || w.hp <= 0) return { ok: false, error: "That warrior cannot act." };
     const n = Math.max(0, Math.floor(Number(hexes) || 0));
-    const spent = isSpent(w, tuning);
-    if (spent && bout.movedThisAction) {
-      return { ok: false, error: "Spent warriors cannot move again this activation." };
-    }
+    if (isSpent(w, tuning)) return { ok: false, error: "Spent warriors cannot move." };
     if (n < 1) return { ok: false, error: "Choose at least 1 hex." };
-    if (spent && n > 1) return { ok: false, error: "Spent warriors can move at most 1 hex." };
     const max = activationMoveMax(bout, tuning, w);
     if (n > max) return { ok: false, error: "That march is too far for armor or wind." };
     spendStamina(w, n * tuning.moveStaminaPerHex, tuning);
@@ -1208,9 +1204,7 @@
     if (bout.phase === "act" && !afford.canDisengage) {
       return { ok: false, error: "That warrior cannot disengage." };
     }
-    if (isSpent(w, tuning) && bout.movedThisAction) {
-      return { ok: false, error: "Spent warriors cannot move again this activation." };
-    }
+    if (isSpent(w, tuning)) return { ok: false, error: "Spent warriors cannot move." };
     if (activationMoveMax(bout, tuning, w) < 1) {
       return { ok: false, error: "That march is too far for armor or wind." };
     }
@@ -1298,9 +1292,7 @@
     }
     const w = bout.warriors[slot];
     if (!w || w.hp <= 0) return { ok: false, error: "That warrior cannot act." };
-    if (isSpent(w, tuning) && bout.movedThisAction) {
-      return { ok: false, error: "Spent warriors cannot move again this activation." };
-    }
+    if (isSpent(w, tuning)) return { ok: false, error: "Spent warriors cannot move." };
     if (!canAfford(w, tuning.moveStaminaPerHex) || activationMoveMax(bout, tuning, w) < 1) {
       return { ok: false, error: "Too spent to shift." };
     }

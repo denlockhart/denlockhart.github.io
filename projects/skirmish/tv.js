@@ -61,7 +61,7 @@
         <p class="loadout">${escapeHtml(w.armorLabel)} · ${escapeHtml(w.weaponLabel)}${w.shield ? " · Shield" : ""}${
           w.shieldAttackBonus ? ` · +${w.shieldAttackBonus} vs shields` : ""
         }</p>
-        <div class="hp-pips" aria-label="${w.hp} hit points">${pips(w.hp, w.hpStart)}</div>
+        <div class="hp-pips" aria-label="${w.hp} of ${w.hpStart} hit points">${pips(w.hp, w.hpStart)}<span class="hp-count">${w.hp}/${w.hpStart}</span></div>
       </article>`;
   }
 
@@ -133,9 +133,7 @@
     if (s.phase === "act") {
       const actor = warriorBySlot(s, s.active);
       if (actor && actor.staminaBand === "red") {
-        return s.movedThisAction
-          ? `${actor.name} acts · Spent · must Rest`
-          : `${actor.name} acts · Spent · 1 hex max, then Rest`;
+        return `${actor.name} acts · Spent · must Rest`;
       }
       return `${actor.name} acts`;
     }
